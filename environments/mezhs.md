@@ -5,6 +5,11 @@
 Define execution procedures when the agent operates inside the MEŽS runtime.
 Do not apply this profile merely because the target project is MEŽS.
 
+## Tools
+
+Prefer connected Git tools for supported repository operations when
+available and applicable.
+
 ## Agent creation
 
 If a new agent is required, create it through the local MEŽS Agent API.

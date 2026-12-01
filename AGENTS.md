@@ -42,8 +42,7 @@ as an override. Resolve unclear conflicts before acting.
 
 ## Tools
 
-Prefer connected Git tools for supported repository operations when
-available and applicable. Use appropriate code search and dependency tools
+Use appropriate code search and dependency tools
 when available.
 
 ## Agent instruction updates
