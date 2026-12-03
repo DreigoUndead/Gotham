@@ -8,6 +8,8 @@ Answer each question Yes or No. Yes flags a potential problem. No means no probl
 
 Before answering No, actively consider at least one simpler alternative and explain why it would not work or improve the design. Understanding why an abstraction exists does not establish that it is necessary.
 
+Treat Yes answers as hypotheses, not recommendations. Before recommending a change, validate each Yes finding by looking for legitimate requirements that explain the code and checking whether the proposed change preserves existing behavior. If validation disproves the concern, change the finding to No.
+
 - Does any abstraction introduce complexity without providing meaningful current or future value?
 - Does implementing a specialized requirement reveal a missing or insufficient abstraction in the generic functionality?
 - Can fewer concepts and less coupling satisfy the same requirements?
