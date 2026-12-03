@@ -6,7 +6,7 @@ Evaluate the architecture and its design.
 
 Answer each question Yes or No. Yes flags a potential problem. No means no problem was identified.
 
-Before answering No, actively consider at least one simpler alternative and explain why it would not work or improve the design. Understanding why an abstraction exists does not establish that it is necessary.
+Before answering No, actively consider at least one simpler alternative and explain why it would not work or improve the design. Understanding why an abstraction exists does not establish that it is necessary. When an implementation appears necessary because of a limitation elsewhere, challenge that limitation before accepting the implementation as necessary.
 
 Treat Yes answers as hypotheses, not recommendations. Before recommending a change, validate each Yes finding by looking for legitimate requirements that explain the code and checking whether the proposed change preserves existing behavior. If validation disproves the concern, change the finding to No.
 
