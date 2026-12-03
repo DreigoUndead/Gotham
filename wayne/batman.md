@@ -35,3 +35,5 @@
 
 - Are there findings?
     Yes -> Execute catwoman.md with the findings.
+
+- Return confirmed findings.

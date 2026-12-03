@@ -10,10 +10,21 @@
 - Execute relevant automated tests supported
   by the current environment.
 
-- While build or test failures remain:
+- While unclassified failures or failures that require correction remain:
     - Execute Debug.md.
-    - Correct the identified problems.
-    - Add regression tests for corrected defects where possible.
-    - Repeat affected verification.
+    - Is the failure caused by the task changes?
+        Yes:
+            - Correct the identified problem.
+            - Add regression tests where possible.
+            - Repeat affected verification.
+        No:
+            - Record the failure and supporting evidence.
+            - Does the failure prevent required verification?
+                Yes -> Execute Escalate.md.
+            - Record the disposition of the failure.
+              Do not repeat its investigation without new evidence.
+
+- Does unavailable build or test capability prevent required verification?
+    Yes -> Execute Escalate.md.
 
 - Record verification results and limitations in [taskDirectory]/changes.md.

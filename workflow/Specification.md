@@ -6,8 +6,6 @@
 - Write the specification in Simplified Technical English
   (ASD-STE100 principles) using the format below.
 
-- Commit and push the specification to the operating branch.
-
 ## Format
 
 # [Task name]

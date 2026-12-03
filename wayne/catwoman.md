@@ -13,3 +13,5 @@
     - Verify that the alternative preserves required behavior.
     - Is the finding confirmed?
         Yes -> Recommend a change.
+
+- Return confirmed findings and recommended changes.

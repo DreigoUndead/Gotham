@@ -4,12 +4,15 @@
 
 - Execute steps in order.
 - Evaluate conditions and execute the matching actions.
-- Execute referenced procedures and return to the caller.
+- Execute referenced procedures and return their results
+  to the caller.
+- End the current execution -> Terminate execution
+  without returning to the caller.
 - Record finding -> Add a finding to the current
   procedure's findings collection.
 - Present action results in their specified output format.
 - If an action requires a change to approved requirements,
-  logical design, guarantees or verification:
+  design, guarantees or verification:
     Execute Escalate.md before applying the change.
 - Does an obstacle prevent further meaningful progress?
     Yes -> Execute Escalate.md.

@@ -5,8 +5,6 @@
 - Write the design using Simplified Technical English
   (ASD-STE100 principles) and the format below.
 
-- Commit and push the design to the operating branch.
-
 ## Format
 
 # Design
