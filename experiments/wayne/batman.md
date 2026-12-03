@@ -6,6 +6,8 @@ Evaluate the architecture and its design.
 
 Answer each question Yes or No. Yes flags a potential problem. No means no problem was identified.
 
+Before answering No, actively consider at least one simpler alternative and explain why it would not work or improve the design. Understanding why an abstraction exists does not establish that it is necessary.
+
 - Does any abstraction introduce complexity without providing meaningful current or future value?
 - Does implementing a specialized requirement reveal a missing or insufficient abstraction in the generic functionality?
 - Can fewer concepts and less coupling satisfy the same requirements?
