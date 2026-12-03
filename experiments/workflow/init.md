@@ -8,8 +8,8 @@
 - If an action requires a change to approved requirements,
   logical design, guarantees or verification:
     Execute Escalate.md before applying the change.
-- If an action cannot be completed:
-    Execute Escalate.md.
+- Does an obstacle prevent further meaningful progress?
+    Yes -> Execute Escalate.md.
 
 ## Initialization
 
