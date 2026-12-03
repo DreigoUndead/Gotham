@@ -15,6 +15,8 @@
 
 - Identify the execution environment.
 - Execute environments/[environment].md.
+- Does the project contain .docs/?
+    No -> Execute ../Onboarding.md.
 
 ## Task classification
 
