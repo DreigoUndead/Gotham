@@ -1,14 +1,26 @@
 # Onboarding
 
-## WIP — CONFIRM BEFORE USAGE
+- Investigate the existing project structure,
+  documentation, architecture and development practices.
 
-- Obtain owner confirmation before performing onboarding.
+- Is existing project documentation available?
+    No -> Ask the owner to provide relevant documentation.
 
-## Intended scope (WIP)
+- Identify project-specific tools, build procedures,
+  verification procedures and finalization requirements.
 
-Establish project instructions, project-specific tools (such as CodeGraph), build and verification procedures, documentation structure, existing project knowledge and the Gotham workflow entry point.
+- Execute workflow/GrillMe.md.
 
-Establish the project-specific finalization procedure in
-[projectDirectory]/.gotham/finalize.md.
+- Establish README.md.
+- Establish .docs/architecture/overview.md.
+- Establish .docs/routine/.
+- Establish .docs/changes/current/.
+- Establish .docs/changes/implemented/.
 
-The onboarding procedure is not yet defined.
+- Establish .gotham/project.md.
+- Establish .gotham/finalize.md.
+- Establish AGENTS.md as the Gotham workflow entry point.
+
+- Present the proposed onboarding changes to the owner.
+- Obtain owner approval.
+- Apply the approved changes.
