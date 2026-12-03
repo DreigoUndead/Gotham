@@ -1,7 +1,7 @@
 # Testing
 
-- Are you familiar with the contents of changes.md?
-    No -> Read changes.md.
+- Are you familiar with the contents of [taskDirectory]/changes.md?
+    No -> Read [taskDirectory]/changes.md.
 
 - Identify scenarios covering the acceptance criteria
   and affected existing functionality.
@@ -19,4 +19,5 @@
         - Execute Changes.md.
         - Execute Handoff.md with Testing as the assigned role.
 
+- Execute Changes.md.
 - Execute RoleSwitch.md.

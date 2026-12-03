@@ -1,12 +1,9 @@
 # Changes
 
 - Update affected task artifacts to reflect accepted changes.
-
-- Append an entry to
-  .docs/changes/current/[taskName]/changes.md
+- Append an entry to [taskDirectory]/changes.md
   using the format below.
-
-- Commit and push updated task artifacts to the operating branch.
+- Commit and push pending task changes to the operating branch.
 
 ## Format
 

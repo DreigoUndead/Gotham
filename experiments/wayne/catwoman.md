@@ -1,8 +1,8 @@
 # Catwoman
 
-- For each finding:
+- For each supplied finding:
     - Has the finding already been addressed or
-      accepted in changes.md?
+      accepted in [taskDirectory]/changes.md?
         Yes:
             - Is there new evidence that challenges
               the previous decision?

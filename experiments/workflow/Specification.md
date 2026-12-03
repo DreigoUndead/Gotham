@@ -1,7 +1,7 @@
 # Specification
 
-- Create .docs/changes/current/[taskName]/specification.md
-  on the operating branch.
+- Set [taskDirectory] to .docs/changes/current/[taskName]/.
+- Create [taskDirectory]/specification.md on the operating branch.
 
 - Write the specification in Simplified Technical English
   (ASD-STE100 principles) using the format below.

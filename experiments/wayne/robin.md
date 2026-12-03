@@ -18,4 +18,4 @@
     Yes -> Record finding.
 
 - Are there findings?
-    Yes -> Execute catwoman.md.
+    Yes -> Execute catwoman.md with the findings.

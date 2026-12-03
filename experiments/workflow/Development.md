@@ -7,7 +7,5 @@
     Yes -> Correct identified code problems.
 
 - Execute AutomatedTests.md.
-
-- Commit and push changes to the operating branch.
-
+- Execute Changes.md.
 - Execute RoleSwitch.md.

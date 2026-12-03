@@ -5,6 +5,9 @@
 - Execute steps in order.
 - Evaluate conditions and execute the matching actions.
 - Execute referenced procedures and return to the caller.
+- Record finding -> Add a finding to the current
+  procedure's findings collection.
+- Present action results in their specified output format.
 - If an action requires a change to approved requirements,
   logical design, guarantees or verification:
     Execute Escalate.md before applying the change.
@@ -13,10 +16,20 @@
 
 ## Initialization
 
-- Identify the execution environment.
-- Execute environments/[environment].md.
+- Identify the target project and execution environment.
+- Resolve procedure references using the first matching
+  file in the following locations, preserving the procedure's
+  path relative to the Gotham workflow root:
+
+    1. [projectDirectory]/.gotham/
+    2. [gothamDirectory]/environments/[environment]/
+    3. [gothamDirectory]/
+
+- Prefer connected Git tools for supported repository
+  operations when available.
 - Does the project contain .docs/?
     No -> Execute ../Onboarding.md.
+- Read project instructions.
 
 ## Task classification
 
@@ -24,7 +37,9 @@
     1. New change -> Plan.md
     2. Assigned role
         - Identify the task and operating branch.
-        - Read the contents of .docs/changes/current/[taskName]/.
+        - Identify [taskDirectory] in .docs/changes/current/
+          or .docs/changes/implemented/.
+        - Read the contents of [taskDirectory]/.
         - Execute the assigned role.
     3. Bug fix -> Plan.md
     4. Research -> Research.md

@@ -1,8 +1,11 @@
 # Handoff
 
-- Create a new agent using the environment-specific
-  procedure and prompt format below.
-- Verify that the new agent was created.
+- Create a new independent agent using available capabilities
+  and the prompt format below.
+
+- Was the new agent created?
+    No -> Present the handoff prompt to the owner.
+
 - End the current execution.
 
 ## Prompt format

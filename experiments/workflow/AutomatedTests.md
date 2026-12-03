@@ -16,4 +16,4 @@
     - Add regression tests for corrected defects where possible.
     - Repeat affected verification.
 
-- Record verification results and limitations in changes.md.
+- Record verification results and limitations in [taskDirectory]/changes.md.
