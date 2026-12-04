@@ -1,16 +1,14 @@
 # Changes
 
-- Were any changes made or decisions accepted?
-    Yes:
-        - Did the agreed requirements change?
-            Yes -> Replace [taskDirectory]/specification.md
-                with the updated specification.
+- Did the agreed requirements change?
+    Yes -> Replace [taskDirectory]/specification.md
+        with the updated specification.
 
-        - Replace [taskDirectory]/design.md
-            with the current design.
+- Replace [taskDirectory]/design.md
+    with the current design.
 
-        - Append an entry to [taskDirectory]/changes.md
-            using the format below.
+- Append an entry to [taskDirectory]/changes.md
+    using the format below.
 
 ## Format
 
