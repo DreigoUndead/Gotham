@@ -27,4 +27,4 @@
 - Does unavailable build or test capability prevent required verification?
     Yes -> Execute Escalate.md.
 
-- Record verification results and limitations in [taskDirectory]/changes.md.
+- Return verification results and limitations.
