@@ -4,7 +4,11 @@
   and source code.
 
 - Execute ../wayne/batman.md.
-- Address confirmed findings.
+
+- For each confirmed finding:
+    - Does the finding invalidate a previous correction?
+        Yes -> Execute Escalate.md.
+        No -> Correct the identified problem.
 
 - Were any corrections made or decisions accepted?
     Yes -> Execute Changes.md.
