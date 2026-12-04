@@ -1,5 +1,6 @@
 # Reflection
 
+- Read [taskDirectory]/steps.md.
 - Read [taskDirectory]/changes.md.
 - Review execution history where available.
 
