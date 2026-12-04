@@ -1,14 +1,15 @@
 # PlanReview
 
-- Are you familiar with the contents of [taskDirectory]/changes.md?
-    No -> Read [taskDirectory]/changes.md.
-- Take previous decisions, corrections and accepted
-  risks into account when evaluating findings.
-
+- Read [taskDirectory]/specification.md and design.md.
+- Use relevant source code and technical evidence.
+- Do not read task history or previous review conclusions
+  before Batman records its findings.
 - Validate the proposed design against the specification
   and source code.
-
 - Execute ../wayne/batman.md.
+
+- Read the remaining task artifacts.
+- Preserve accepted owner decisions and verification obligations.
 - Address confirmed findings.
 
 - Do the corrections substantially change the logical design?
