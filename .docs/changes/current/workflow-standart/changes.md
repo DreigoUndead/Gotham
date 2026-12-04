@@ -15,3 +15,7 @@
 ### 2026-12-04 — Authoring standard references
 
 - Changed: Reference Standart.md in Onboarding before preparing project procedures and overrides, and in Reflection before recommending improvements.
+
+### 2026-12-04 — Simplify standard references
+
+- Changed: Incorporate the authoring standard into the existing onboarding preparation action. Read the standard during reflection only for findings caused by the workflow. Preserve recommendations for other findings.

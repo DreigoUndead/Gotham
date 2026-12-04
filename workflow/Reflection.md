@@ -19,11 +19,13 @@
     - Yes:
         - Do: Record finding.
 
-- Read: ../Standart.md in the Gotham repository.
-
 - For each finding:
     - Do: Identify the cause.
-    - Do: Recommend an improvement consistent with Standart.md.
+    - Ask: Is the finding caused by the workflow?
+        - Yes:
+            - Do: Identify the affected instructions.
+            - Read: ../Standart.md in the Gotham repository.
+    - Do: Recommend an improvement.
 
 - Do: Write findings and recommendations to reflection.md in the task directory.
 - Do: Persist reflection.md according to project instructions.
