@@ -14,7 +14,6 @@
 
 ## Prompt format
 
-Task: [taskName]
+[taskName] - [assigned role] - #[step]
 Repository: [repository]
 Operating branch: [branch]
-Role: [assigned role]
