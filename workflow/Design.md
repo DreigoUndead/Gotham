@@ -16,5 +16,4 @@
         - Address confirmed findings.
 
 - Execute DesignSpecification.md.
-- Execute Changes.md.
 - Execute RoleSwitch.md.
