@@ -1,19 +1,24 @@
 # Changes
 
-- Update affected task artifacts to reflect accepted changes.
-- Append an entry to [taskDirectory]/changes.md
-  using the format below.
-- Commit and push pending task changes to the operating branch.
+- Were any changes made?
+    Yes:
+        - Did the agreed requirements change?
+            Yes -> Replace [taskDirectory]/specification.md
+                with the updated specification.
+
+        - Replace [taskDirectory]/design.md
+            with the current design.
+
+        - Append an entry to [taskDirectory]/changes.md
+            using the format below.
 
 ## Format
 
-### [Date] — [Role]
+Use Simplified Technical English.
+Use one line per change.
 
-Execution: [execution identifier]
+### [Date] — [Step] — [Role]
 
-- Completed: [Meaningful work performed]
-- Changed: [Changes and their reasons]
-- Agreed: [Decisions and their reasons]
-- Findings: [Unresolved findings or limitations]
+Execution: [executionIdentifier]
 
-Include applicable fields only.
+- [Change and reason]
