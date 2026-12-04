@@ -5,7 +5,11 @@
 
 - Execute ../wayne/batman.md.
 - Execute ../wayne/joker.md.
-- Address confirmed findings.
+
+- For each confirmed finding:
+    - Does the finding invalidate a previous correction?
+        Yes -> Execute Escalate.md.
+        No -> Correct the identified problem.
 
 - Were code changes made?
     Yes -> Execute AutomatedTests.md.
