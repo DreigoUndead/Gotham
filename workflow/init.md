@@ -44,8 +44,11 @@
         - Identify the task and operating branch.
         - Identify [taskDirectory] in .docs/changes/current/
           or .docs/changes/implemented/.
-        - Read the contents of [taskDirectory]/.
-        - Execute the assigned role.
+        - Is the assigned role PlanReview?
+            Yes -> Execute PlanReview.md without reading task history.
+            No:
+                - Read the contents of [taskDirectory]/.
+                - Execute the assigned role.
     3. Bug fix -> Plan.md
     4. Research -> Research.md
     5. Other -> Respond directly.
