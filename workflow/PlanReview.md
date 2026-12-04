@@ -5,7 +5,9 @@
 
 - Execute ../wayne/batman.md.
 - Address confirmed findings.
-- Execute Changes.md.
+
+- Were any corrections made or decisions accepted?
+    Yes -> Execute Changes.md.
 
 - Do the corrections substantially change the logical design?
     Yes:
