@@ -7,6 +7,6 @@
   to .docs/changes/implemented/[taskName]/.
 
 - Update [taskDirectory].
-- Execute Changes.md.
+- Commit and push pending task changes to the operating branch.
 - Execute [projectDirectory]/.gotham/finalize.md.
 - Execute RoleSwitch.md.
