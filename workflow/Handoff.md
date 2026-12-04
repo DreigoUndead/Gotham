@@ -4,6 +4,8 @@
   without new evidence or meaningful progress?
     Yes -> Execute Escalate.md before proceeding with the handoff.
 
+- Increment [step].
+
 - Create a new independent agent using available capabilities
   and the prompt format below.
 
