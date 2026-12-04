@@ -19,3 +19,7 @@
 ### 2026-12-04 — Simplify standard references
 
 - Changed: Incorporate the authoring standard into the existing onboarding preparation action. Read the standard during reflection only for findings caused by the workflow. Preserve recommendations for other findings.
+
+### 2026-12-04 — Avoid repeated reads
+
+- Changed: Identify finding causes before recommending improvements. Read Standart.md once if any finding is caused by the workflow, outside the recommendation loop.
