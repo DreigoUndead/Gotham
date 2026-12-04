@@ -8,6 +8,7 @@
         - Execute GrillMe.md to clarify any unresolved feedback.
         - Apply the owner's feedback.
         - Execute Changes.md.
+        - Execute Commit.md.
         - Execute Handoff.md with the current role
           as the assigned role.
 
