@@ -1,8 +1,5 @@
 # Testing
 
-- Are you familiar with the contents of [taskDirectory]/changes.md?
-    No -> Read [taskDirectory]/changes.md.
-
 - Is live application testing applicable to this project?
     No -> Execute Escalate.md.
 
@@ -19,13 +16,15 @@
                 - Correct the identified problems.
                 - Execute AutomatedTests.md.
 
+        - Were any corrections made or decisions accepted?
+            Yes -> Execute Changes.md.
+
         - Do the corrections require further live verification?
             Yes:
-                - Execute Changes.md.
+                - Execute Commit.md.
                 - Execute Handoff.md with Testing as the assigned role.
     No:
         - Do not proceed without explicit owner approval
           to omit live application testing.
 
-- Execute Changes.md.
 - Execute RoleSwitch.md.
