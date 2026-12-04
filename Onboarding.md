@@ -11,6 +11,9 @@
 
 - Execute: workflow/GrillMe.md
 
+- Read: Standart.md in the Gotham repository.
+- Do: Follow Standart.md when writing project workflow procedures and overrides.
+
 - Do: Prepare changes to establish README.md, .docs/architecture/overview.md,
       .docs/routine/, .docs/changes/current/, .docs/changes/implemented/,
       .gotham/project.md, .gotham/finalize.md, AGENTS.md as the Gotham workflow
