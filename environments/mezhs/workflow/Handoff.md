@@ -4,6 +4,8 @@
   without new evidence or meaningful progress?
     Yes -> Execute Escalate.md before proceeding with the handoff.
 
+- Increment [step].
+
 - Read the Agent API address from the running environment's
   agent.yaml configuration (server.listen).
 - Get the current execution's policyId using
@@ -19,7 +21,6 @@
 
 ## Prompt format
 
-Task: [taskName]
+[taskName] - [assigned role] - #[step]
 Repository: [repository]
 Operating branch: [branch]
-Role: [assigned role]
