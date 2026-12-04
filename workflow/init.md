@@ -39,13 +39,22 @@
 ## Task classification
 
 - What type of task is this?
-    1. New change -> Plan.md
+    1. New change:
+        - Set [step] to 1.
+        - Set [role] to Plan.
+        - Execute Plan.md.
     2. Assigned role
-        - Identify the task and operating branch.
+        - Identify [taskName], [branch], [role] and [step]
+          from the handoff prompt.
         - Identify [taskDirectory] in .docs/changes/current/
           or .docs/changes/implemented/.
-        - Read the contents of [taskDirectory]/.
+        - Read [taskDirectory]/specification.md.
+        - Does [taskDirectory]/design.md exist?
+            Yes -> Read [taskDirectory]/design.md.
         - Execute the assigned role.
-    3. Bug fix -> Plan.md
+    3. Bug fix:
+        - Set [step] to 1.
+        - Set [role] to Plan.
+        - Execute Plan.md.
     4. Research -> Research.md
     5. Other -> Respond directly.
