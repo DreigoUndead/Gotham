@@ -25,7 +25,7 @@
                 - Execute: Changes.md
                 - Execute: Handoff.md with Testing as the assigned role.
     - No:
-        - Do: Do not proceed without explicit owner approval to omit live application testing.
+        - Do: Require explicit owner approval before omitting live application testing.
 
 - Execute: Changes.md
 - Execute: RoleSwitch.md
