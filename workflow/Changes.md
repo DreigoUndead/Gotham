@@ -1,6 +1,6 @@
 # Changes
 
-- Were any changes made?
+- Were any changes made or decisions accepted?
     Yes:
         - Did the agreed requirements change?
             Yes -> Replace [taskDirectory]/specification.md
@@ -15,10 +15,10 @@
 ## Format
 
 Use Simplified Technical English.
-Use one line per change.
+Use one line per change or accepted decision.
 
 ### [Date] — [Step] — [Role]
 
 Execution: [executionIdentifier]
 
-- [Change and reason]
+- [Change or accepted decision and reason]
