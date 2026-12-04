@@ -4,8 +4,9 @@
     Yes -> Replace [taskDirectory]/specification.md
         with the updated specification.
 
-- Replace [taskDirectory]/design.md
-    with the current design.
+- Did the technical design change?
+    Yes -> Replace [taskDirectory]/design.md
+        with the updated design.
 
 - Append an entry to [taskDirectory]/changes.md
     using the format below.
