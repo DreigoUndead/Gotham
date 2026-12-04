@@ -1,6 +1,6 @@
 # RoleSwitch
 
-- Commit and push pending task changes to the operating branch.
+- Execute Commit.md.
 
 - Identify the next role from Workflow.md.
 
