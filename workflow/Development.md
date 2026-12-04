@@ -7,5 +7,8 @@
     Yes -> Correct identified code problems.
 
 - Execute AutomatedTests.md.
-- Execute Changes.md.
+
+- Were any corrections made or decisions accepted?
+    Yes -> Execute Changes.md.
+
 - Execute RoleSwitch.md.
