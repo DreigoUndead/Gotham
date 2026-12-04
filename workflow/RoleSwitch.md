@@ -12,4 +12,6 @@
   information irrelevant to the next role?
     Yes -> Execute Handoff.md with the next role as the assigned role.
 
+- Increment [step].
+- Set [role] to the next role.
 - Execute the next role.
