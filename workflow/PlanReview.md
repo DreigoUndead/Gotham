@@ -1,6 +1,6 @@
 # PlanReview
 
-- Read [taskDirectory]/specification.md and design.md.
+- Read [taskDirectory]/specification.md and [taskDirectory]/design.md.
 - Use relevant source code and technical evidence.
 - Do not read task history or previous review conclusions
   before Batman records its findings.
