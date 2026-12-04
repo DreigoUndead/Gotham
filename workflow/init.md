@@ -33,7 +33,7 @@
   operations when available.
 - Does the project contain .docs/?
     No -> Execute ../Onboarding.md.
-- Read [projectDirectory]/.gotham/project.md if it exists.
+- Read [projectDirectory]/.gotham/project.md.
 - Apply other project instructions referenced by the target project's AGENTS.md.
 
 ## Task classification
@@ -49,8 +49,7 @@
         - Identify [taskDirectory] in .docs/changes/current/
           or .docs/changes/implemented/.
         - Read [taskDirectory]/specification.md.
-        - Does [taskDirectory]/design.md exist?
-            Yes -> Read [taskDirectory]/design.md.
+        - Read [taskDirectory]/design.md.
         - Execute the assigned role.
     3. Bug fix:
         - Set [step] to 1.
