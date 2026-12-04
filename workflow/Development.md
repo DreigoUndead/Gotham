@@ -1,11 +1,12 @@
 # Development
 
-- Implement the approved design.
+- Do: Implement the approved design.
 
-- Execute ../wayne/joker.md within the implemented changes.
-- Are there findings?
-    Yes -> Correct identified code problems.
+- Execute: ../wayne/joker.md within the implemented changes.
+- Ask: Are there findings?
+    - Yes:
+        - Do: Correct identified code problems.
 
-- Execute AutomatedTests.md.
-- Execute Changes.md.
-- Execute RoleSwitch.md.
+- Execute: AutomatedTests.md
+- Execute: Changes.md
+- Execute: RoleSwitch.md

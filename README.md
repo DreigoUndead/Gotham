@@ -28,6 +28,7 @@ See [Workflow](workflow/Workflow.md) for the role order and
 
 | Location | Responsibility |
 | --- | --- |
+| Standart.md | Authoring and review standard for workflow procedures |
 | workflow/ | Workflow roles and procedures |
 | wayne/ | Technical challenge and finding validation |
 | environments/ | Environment-specific procedure overrides |

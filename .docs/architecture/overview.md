@@ -3,6 +3,7 @@
 Gotham is a repository of reusable AI development procedures.
 
 - AGENTS.md is the entry point.
+- Standart.md defines the authoring standard, not runtime instructions.
 - workflow/init.md defines execution and procedure resolution.
 - workflow/Workflow.md defines role order.
 - workflow/ contains individual roles and shared procedures.

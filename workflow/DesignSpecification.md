@@ -1,12 +1,11 @@
 # DesignSpecification
 
-- Create [taskDirectory]/design.md on the operating branch.
-
-- Write the design using Simplified Technical English
-  (ASD-STE100 principles) and the format below.
+- Do: Create design.md in the task directory on the operating branch.
+- Do: Write the design using Simplified Technical English (ASD-STE100 principles) and the format below.
 
 ## Format
 
+```markdown
 # Design
 
 ## Structural changes
@@ -27,3 +26,4 @@ Illustrate data and control flow using code fragments.
 - Added elements:
 - Modified elements:
 - Removed elements:
+```

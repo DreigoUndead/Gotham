@@ -1,12 +1,8 @@
 # Finalize
 
-- Update project documentation affected by the changes.
+- Do: Update project documentation affected by the changes.
 
-- Move the task directory from
-  .docs/changes/current/[taskName]/
-  to .docs/changes/implemented/[taskName]/.
-
-- Update [taskDirectory].
-- Execute Changes.md.
-- Execute [projectDirectory]/.gotham/finalize.md.
-- Execute RoleSwitch.md.
+- Do: Move the current task directory to .docs/changes/implemented/.
+- Execute: Changes.md
+- Execute: The project's .gotham/finalize.md
+- Execute: RoleSwitch.md

@@ -1,7 +1,7 @@
 # Research
 
-- Execute GrillMe.md.
-- Identify information sources relevant to the request.
-- Investigate the research questions.
-- Evaluate the reliability of the evidence.
-- Present findings, supporting evidence and uncertainties.
+- Execute: GrillMe.md
+- Do: Identify information sources relevant to the request.
+- Do: Investigate the research questions.
+- Do: Evaluate the reliability of the evidence.
+- Do: Present findings, supporting evidence and uncertainties.

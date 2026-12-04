@@ -1,13 +1,11 @@
 # Specification
 
-- Set [taskDirectory] to .docs/changes/current/[taskName]/.
-- Create [taskDirectory]/specification.md on the operating branch.
-
-- Write the specification in Simplified Technical English
-  (ASD-STE100 principles) using the format below.
+- Do: Create specification.md in the current task directory on the operating branch.
+- Do: Write the specification in Simplified Technical English (ASD-STE100 principles) using the format below.
 
 ## Format
 
+```markdown
 # [Task name]
 
 ## What
@@ -28,3 +26,4 @@ Identified risks relevant to the task.
 
 ## Acceptance criteria
 Observable conditions that establish task completion.
+```

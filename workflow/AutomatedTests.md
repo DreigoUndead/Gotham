@@ -1,30 +1,32 @@
 # AutomatedTests
 
-- Identify automated tests relevant to the changes.
-- Add or update tests to cover changed behavior.
-- Add regression tests for identified defects where possible.
+- Do: Identify automated tests relevant to the changes.
+- Do: Add or update tests to cover changed behavior.
+- Do: Add regression tests for identified defects where possible.
 
-- Can the project be built in the current environment?
-    Yes -> Build the project.
+- Ask: Can the project be built in the current environment?
+    - Yes:
+        - Do: Build the project.
 
-- Execute relevant automated tests supported
-  by the current environment.
+- Do: Execute relevant automated tests supported by the current environment.
 
-- While unclassified failures or failures that require correction remain:
-    - Execute Debug.md.
-    - Is the failure caused by the task changes?
-        Yes:
-            - Correct the identified problem.
-            - Add regression tests where possible.
-            - Repeat affected verification.
-        No:
-            - Record the failure and supporting evidence.
-            - Does the failure prevent required verification?
-                Yes -> Execute Escalate.md.
-            - Record the disposition of the failure.
-              Do not repeat its investigation without new evidence.
+- While: Unclassified failures or failures that require correction remain.
+    - Execute: Debug.md
+    - Ask: Is the failure caused by the task changes?
+        - Yes:
+            - Do: Correct the identified problem.
+            - Do: Add regression tests where possible.
+            - Do: Repeat affected verification.
+        - No:
+            - Do: Record the failure and supporting evidence.
+            - Ask: Does the failure prevent required verification?
+                - Yes:
+                    - Execute: Escalate.md
+            - Do: Record the disposition of the failure.
+                  Do not repeat its investigation without new evidence.
 
-- Does unavailable build or test capability prevent required verification?
-    Yes -> Execute Escalate.md.
+- Ask: Does unavailable build or test capability prevent required verification?
+    - Yes:
+        - Execute: Escalate.md
 
-- Record verification results and limitations in [taskDirectory]/changes.md.
+- Do: Record verification results and limitations in the task's changes.md.

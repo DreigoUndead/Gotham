@@ -1,29 +1,28 @@
 # Reflection
 
-- Read [taskDirectory]/changes.md.
-- Review execution history where available.
+- Read: changes.md in the task directory.
+- Do: Review execution history where available.
 
-- Did the workflow cause unnecessary work,
-  context consumption or repeated investigations?
-    Yes -> Record finding.
+- Ask: Did the workflow cause unnecessary work, context consumption or repeated investigations?
+    - Yes:
+        - Do: Record finding.
 
-- Did any instruction cause incorrect or
-  unexpected behavior?
-    Yes -> Record finding.
+- Ask: Did any instruction cause incorrect or unexpected behavior?
+    - Yes:
+        - Do: Record finding.
 
-- Did any missing instruction or project information
-  cause difficulties?
-    Yes -> Record finding.
+- Ask: Did any missing instruction or project information cause difficulties?
+    - Yes:
+        - Do: Record finding.
 
-- Did repeated reviews or handoffs fail to
-  provide meaningful value?
-    Yes -> Record finding.
+- Ask: Did repeated reviews or handoffs fail to provide meaningful value?
+    - Yes:
+        - Do: Record finding.
 
 - For each finding:
-    - Identify the cause.
-    - Recommend an improvement.
+    - Do: Identify the cause.
+    - Do: Recommend an improvement.
 
-- Write findings and recommendations to
-  [taskDirectory]/reflection.md.
-- Persist reflection.md according to project instructions.
-- Present the recommendations to the owner.
+- Do: Write findings and recommendations to reflection.md in the task directory.
+- Do: Persist reflection.md according to project instructions.
+- Do: Present the recommendations to the owner.

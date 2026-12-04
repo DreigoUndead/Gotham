@@ -1,31 +1,31 @@
 # Testing
 
-- Are you familiar with the contents of [taskDirectory]/changes.md?
-    No -> Read [taskDirectory]/changes.md.
+- Ask: Are you familiar with the task's changes.md?
+    - No:
+        - Read: changes.md in the task directory.
 
-- Is live application testing applicable to this project?
-    No -> Execute Escalate.md.
+- Ask: Is live application testing applicable to this project?
+    - No:
+        - Execute: Escalate.md
 
-- Is live application testing applicable after any escalation?
-    Yes:
-        - Identify scenarios covering the acceptance criteria
-          and affected existing functionality.
-        - Start the application in the test environment.
-        - Execute the scenarios using the running application.
+- Ask: Is live application testing applicable after any escalation?
+    - Yes:
+        - Do: Identify scenarios covering the acceptance criteria and affected existing functionality.
+        - Do: Start the application in the test environment.
+        - Do: Execute the scenarios using the running application.
 
-        - Are there problems?
-            Yes:
-                - Execute Debug.md.
-                - Correct the identified problems.
-                - Execute AutomatedTests.md.
+        - Ask: Are there problems?
+            - Yes:
+                - Execute: Debug.md
+                - Do: Correct the identified problems.
+                - Execute: AutomatedTests.md
 
-        - Do the corrections require further live verification?
-            Yes:
-                - Execute Changes.md.
-                - Execute Handoff.md with Testing as the assigned role.
-    No:
-        - Do not proceed without explicit owner approval
-          to omit live application testing.
+        - Ask: Do the corrections require further live verification?
+            - Yes:
+                - Execute: Changes.md
+                - Execute: Handoff.md with Testing as the assigned role.
+    - No:
+        - Do: Do not proceed without explicit owner approval to omit live application testing.
 
-- Execute Changes.md.
-- Execute RoleSwitch.md.
+- Execute: Changes.md
+- Execute: RoleSwitch.md

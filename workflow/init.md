@@ -1,51 +1,61 @@
-# Development workflow
+# init
 
 ## Execution
 
-- Execute steps in order.
-- Evaluate conditions and execute the matching actions.
-- Execute referenced procedures and return their results
-  to the caller.
-- End the current execution -> Terminate execution
-  without returning to the caller.
-- Record finding -> Add a finding to the current
-  procedure's findings collection.
-- Present action results in their specified output format.
-- If an action requires a change to approved requirements,
-  design, guarantees or verification:
-    Execute Escalate.md before applying the change.
-- Does an obstacle prevent further meaningful progress?
-    Yes -> Execute Escalate.md.
+Execute instructions in order and execute only matching branches.
+A known outcome without a branch requires no action.
+Return from completed procedures to the caller.
+End execution terminates the entire execution.
+
+Resolve unsuccessful actions and unknown decisions before continuing
+unless explicitly handled. Suspend execution while a required owner
+decision is pending. A negative result from a completed action is not
+an inability to perform the action.
+
+Record findings in the current procedure's findings collection.
+Present results in the specified output format.
+Execute Escalate.md before changing approved requirements, design,
+guarantees or verification, or when an obstacle prevents meaningful progress.
+
+Resolve procedure references using the first matching file below.
+Preserve the path relative to the Gotham repository root. Resolve relative
+references against the calling procedure's logical path.
+
+1. .gotham/ in the target project.
+2. environments/ for the identified environment in Gotham.
+3. Gotham repository root.
+
+The current task directory is .docs/changes/current/ followed by the
+task name. After archival, use the same task's directory in
+.docs/changes/implemented/. Use project paths relative to the target project.
 
 ## Initialization
 
-- Identify the target project and execution environment.
-- Resolve procedure references using the first matching
-  file in the following locations, preserving the procedure's
-  path relative to the Gotham repository root. Resolve a relative
-  reference against the calling procedure's logical path:
+- Do: Identify the target project and execution environment.
+- Do: Prefer connected Git tools for supported repository operations when available.
 
-    1. [projectDirectory]/.gotham/
-    2. [gothamDirectory]/environments/[environment]/
-    3. [gothamDirectory]/
+- Ask: Does the project contain .docs/?
+    - No:
+        - Execute: ../Onboarding.md
 
-- Prefer connected Git tools for supported repository
-  operations when available.
-- Does the project contain .docs/?
-    No -> Execute ../Onboarding.md.
-- Read [projectDirectory]/.gotham/project.md if it exists.
-- Apply other project instructions referenced by the target project's AGENTS.md.
+- Ask: Does the project contain .gotham/project.md?
+    - Yes:
+        - Read: .gotham/project.md
+- Do: Apply other project instructions referenced by the target project's AGENTS.md.
 
 ## Task classification
 
-- What type of task is this?
-    1. New change -> Plan.md
-    2. Assigned role
-        - Identify the task and operating branch.
-        - Identify [taskDirectory] in .docs/changes/current/
-          or .docs/changes/implemented/.
-        - Read the contents of [taskDirectory]/.
-        - Execute the assigned role.
-    3. Bug fix -> Plan.md
-    4. Research -> Research.md
-    5. Other -> Respond directly.
+- Ask: What type of task is this? (New change, Assigned role, Bug fix, Research, Other)
+    - New change:
+        - Execute: Plan.md
+    - Assigned role:
+        - Do: Identify the task and operating branch.
+        - Do: Locate the task directory in .docs/changes/current/ or .docs/changes/implemented/.
+        - Read: The contents of the task directory.
+        - Execute: The assigned role.
+    - Bug fix:
+        - Execute: Plan.md
+    - Research:
+        - Execute: Research.md
+    - Other:
+        - Do: Respond directly.
