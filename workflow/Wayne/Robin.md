@@ -1,4 +1,4 @@
-# robin
+# Robin
 
 - Ask: Is the first invalid state or the reason it was allowed to occur still unknown?
     - Yes:
@@ -19,6 +19,6 @@
 
 - Ask: Are there findings?
     - Yes:
-        - Execute: [workflow]/wayne/catwoman.md with the findings.
+        - Execute: [workflow]/Wayne/Catwoman.md with the findings.
 
 - Return: Confirmed findings.

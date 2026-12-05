@@ -1,4 +1,4 @@
-# joker
+# Joker
 
 - Do: Inspect method bodies within the supplied scope.
 

@@ -57,7 +57,7 @@ Specify only branches that require instructions.
 - Execute: [procedure]
 - Execute: [procedure] with [arguments]
 
-Use logical path roots defined in init.md.
+Use logical path roots defined in [workflow]/init.md.
 
 ### Paths
 
@@ -87,7 +87,7 @@ Use logical path roots for file references.
 - Avoid mutable variables and explicit execution state management.
 - Keep project-specific instructions in project overrides.
 - Keep environment-specific instructions in environment overrides.
-- Use [workflow]/Changes.md to record meaningful changes and decisions.
+- Use [workflow]/Documents/Changes.md to record meaningful changes and decisions.
 - Use existing escalation and approval procedures.
 - Do not duplicate global execution rules.
 - Do not introduce unnecessary abstractions or defensive instructions.

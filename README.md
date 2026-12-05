@@ -21,18 +21,23 @@ project instructions and finalization. Onboarding requires owner approval.
 7. Finalize
 8. Reflection
 
-See [Workflow](workflow/Workflow.md) for the role order and
+See [Role order](workflow/Roles/Order.md) for the role order and
 [Initialization](workflow/init.md) for execution instructions.
 
 ## Repository structure
 
 | Location | Responsibility |
 | --- | --- |
-| Standart.md | Authoring and review standard for workflow procedures |
-| workflow/ | Workflow roles and procedures |
-| wayne/ | Technical challenge and finding validation |
+| workflow/Standart.md | Authoring and review standard for workflow procedures |
+| workflow/Onboarding.md | Project setup |
+| workflow/Roles/ | Role entry points and role order |
+| workflow/Documents/ | Task document maintenance |
+| workflow/Wayne/ | Technical challenge and finding validation |
+| workflow/Owner/ | Owner decisions |
+| workflow/Execution/ | Role and agent transitions |
+| workflow/Repository/ | Repository operations and step persistence |
+| workflow/Analysis/ | Investigation and verification |
 | environments/ | Environment-specific procedure overrides |
-| Onboarding.md | Project setup |
 | .gotham/ | Gotham's own project instructions |
 | .docs/ | Gotham's own documentation |
 

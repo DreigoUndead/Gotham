@@ -14,7 +14,7 @@ Wait for required owner decisions.
 Record findings in the current procedure.
 Present results in the specified output format.
 
-Execute [workflow]/Escalate.md before changing approved
+Execute [workflow]/Owner/Escalate.md before changing approved
 requirements, design, guarantees or verification,
 or when an obstacle prevents meaningful progress.
 
@@ -51,16 +51,16 @@ Reuse this information throughout execution.
 - Ask: What type of task is this? (New change, Assigned role, Bug fix, Research, Other)
     - New change:
         - Do: Begin step 1 with Plan as the current role.
-        - Execute: [workflow]/Plan.md
+        - Execute: [workflow]/Roles/Plan.md
     - Assigned role:
         - Do: Identify the task, operating branch, assigned role and step number from the handoff prompt.
         - Read: [operating]/specification.md
         - Read: [operating]/design.md if present.
-        - Execute: Assigned role in [workflow]/.
+        - Execute: Assigned role in [workflow]/Roles/.
     - Bug fix:
         - Do: Begin step 1 with Plan as the current role.
-        - Execute: [workflow]/Plan.md
+        - Execute: [workflow]/Roles/Plan.md
     - Research:
-        - Execute: [workflow]/Research.md
+        - Execute: [workflow]/Roles/Research.md
     - Other:
         - Do: Respond directly.

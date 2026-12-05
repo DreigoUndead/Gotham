@@ -1,4 +1,4 @@
-# batman
+# Batman
 
 - Ask: Does any existing or proposed logic, state or abstraction introduce complexity
        that is unnecessary to satisfy established requirements?
@@ -35,6 +35,6 @@
 
 - Ask: Are there findings?
     - Yes:
-        - Execute: [workflow]/wayne/catwoman.md with the findings.
+        - Execute: [workflow]/Wayne/Catwoman.md with the findings.
 
 - Return: Confirmed findings.

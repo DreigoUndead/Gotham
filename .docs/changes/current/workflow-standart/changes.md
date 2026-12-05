@@ -38,3 +38,9 @@
 - Changed: Use numbered role steps and synchronized handoff prompts without generic Set or Increment instructions. Escalate review findings that invalidate previous corrections. Remove the incoming branch's rejected handoff progress checks.
 - Changed: Preserve immediate persistence of owner escalation decisions after Changes.md no longer commits. Allow absent design and correction history in their legitimate initial-task cases.
 - Findings: The directory migration and external MEŽS override migration remain pending. A Joker-only CodeReview finding can need correction history when Catwoman has not loaded it. Review this case before deployment. Review Finalize step persistence against project-specific release rules. The pre-existing failed MEŽS handoff and unresolved Debug cause risks remain open. No live execution was tested.
+
+### 2026-12-05 — Directory restructuring
+
+- Agreed: Owner approved Roles/Order.md, Documents/Design.md, and the Roles, Documents, Wayne, Owner, Execution, Repository and Analysis groups.
+- Changed: Move procedures to the approved directories, including the MEŽS environment Handoff override. Update logical references, active design and documentation links. Retain the root legacy workflow.md entry point.
+- Findings: External project override paths and syntax still require migration before deployment. No live execution was tested.

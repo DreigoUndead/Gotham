@@ -1,4 +1,4 @@
-# catwoman
+# Catwoman
 
 - Read: [operating]/changes.md if present.
 

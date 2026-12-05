@@ -4,7 +4,7 @@
     - Yes:
         - Ask: Is there new evidence or an untested hypothesis that can materially advance the investigation?
             - No:
-                - Execute: [workflow]/Escalate.md
+                - Execute: [workflow]/Owner/Escalate.md
 
 - Do: Identify expected and observed behavior.
 - Do: Reproduce the problem using available tests or runtime execution.
@@ -13,6 +13,6 @@
 
 - Ask: Is the cause established?
     - No:
-        - Execute: [workflow]/Escalate.md
+        - Execute: [workflow]/Owner/Escalate.md
 
 - Do: Identify other occurrences of the same root cause.

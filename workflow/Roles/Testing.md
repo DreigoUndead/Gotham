@@ -2,7 +2,7 @@
 
 - Ask: Is live application testing applicable to this project?
     - No:
-        - Execute: [workflow]/Escalate.md
+        - Execute: [workflow]/Owner/Escalate.md
 
 - Ask: Is live application testing applicable after any escalation?
     - Yes:
@@ -12,19 +12,19 @@
 
         - Ask: Are there problems?
             - Yes:
-                - Execute: [workflow]/Debug.md
+                - Execute: [workflow]/Analysis/Debug.md
                 - Do: Correct the identified problems.
-                - Execute: [workflow]/AutomatedTests.md
+                - Execute: [workflow]/Analysis/AutomatedTests.md
 
         - Ask: Were any corrections made or decisions accepted?
             - Yes:
-                - Execute: [workflow]/Changes.md
+                - Execute: [workflow]/Documents/Changes.md
 
         - Ask: Do the corrections require further live verification?
             - Yes:
-                - Execute: [workflow]/Commit.md
-                - Execute: [workflow]/Handoff.md with Testing as the assigned role.
+                - Execute: [workflow]/Repository/Commit.md
+                - Execute: [workflow]/Execution/Handoff.md with Testing as the assigned role.
     - No:
         - Do: Require explicit owner approval before omitting live application testing.
 
-- Execute: [workflow]/RoleSwitch.md
+- Execute: [workflow]/Execution/RoleSwitch.md

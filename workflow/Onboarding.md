@@ -9,7 +9,7 @@
 - Do: Identify project-specific tools, build procedures, verification procedures and finalization requirements.
 - Do: Identify required workflow procedure overrides.
 
-- Execute: [workflow]/GrillMe.md
+- Execute: [workflow]/Owner/GrillMe.md
 
 - Do: Prepare changes to establish [project]/README.md, [project]/.docs/architecture/overview.md,
       [project]/.docs/routine/, [project]/.docs/changes/current/, [project]/.docs/changes/implemented/,

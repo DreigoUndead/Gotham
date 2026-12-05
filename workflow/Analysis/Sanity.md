@@ -10,7 +10,7 @@
 
 - Ask: Are there unresolved requirements or assumptions?
     - Yes:
-        - Execute: [workflow]/GrillMe.md
+        - Execute: [workflow]/Owner/GrillMe.md
 
 - Ask: Are there substantial risks?
     - Yes:
