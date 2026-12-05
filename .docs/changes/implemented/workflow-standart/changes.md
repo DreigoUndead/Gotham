@@ -44,3 +44,10 @@
 - Agreed: Owner approved Roles/Order.md, Documents/Design.md, and the Roles, Documents, Wayne, Owner, Execution, Repository and Analysis groups.
 - Changed: Move procedures to the approved directories, including the MEŽS environment Handoff override. Update logical references, active design and documentation links. Retain the root legacy workflow.md entry point.
 - Findings: External project override paths and syntax still require migration before deployment. No live execution was tested.
+
+### 2026-12-05 — Finalization approval
+
+- Agreed: Owner approved integration into Gotham main.
+- Completed: Static directory and reference checks passed across 32 workflow files and 78 logical references. Six entry-point and documentation files checked without unresolved references. Context-narrowing branch is included in the candidate history.
+- Changed: Archive the task records in the implemented directory.
+- Findings: Live agent execution was not tested. External project overrides still need migration. Previously recorded behavioral risks remain open. No version, changelog or release tag is required for Gotham.
