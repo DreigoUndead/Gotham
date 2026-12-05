@@ -1,5 +1,5 @@
-# Development workflow
+# workflow
 
-Execute [workflow/init.md](workflow/init.md).
+- Execute: [workflow/init.md](workflow/init.md)
 
-See [workflow/Workflow.md](workflow/Workflow.md) for role order.
+See [workflow/Roles/Order.md](workflow/Roles/Order.md) for role order.
