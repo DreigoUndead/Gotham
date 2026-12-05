@@ -1,9 +1,6 @@
 # Handoff
 
-- Ask: Does the handoff repeat a previous investigation without new evidence or meaningful progress?
-    - Yes:
-        - Execute: [workflow]/Escalate.md
-
+- Do: Use the next step number in the handoff prompt.
 - Do: Create a new independent agent using available capabilities and the prompt format below.
 
 - Ask: Was the new agent created?
@@ -14,7 +11,6 @@
 
 ## Prompt format
 
-Task: [taskName]
+[taskName] - [assigned role] - #[nextStep]
 Repository: [repository]
 Operating branch: [branch]
-Role: [assigned role]

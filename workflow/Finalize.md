@@ -3,6 +3,6 @@
 - Do: Update project documentation affected by the changes.
 
 - Do: Move [operating]/ to [project]/.docs/changes/implemented/.
-- Execute: [workflow]/Changes.md
+- Do: Commit and push pending task changes to the operating branch.
 - Execute: [project]/.gotham/finalize.md
 - Execute: [workflow]/RoleSwitch.md

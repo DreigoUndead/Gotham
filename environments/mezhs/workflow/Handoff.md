@@ -1,8 +1,6 @@
 # Handoff
 
-- Ask: Does the handoff repeat a previous investigation without new evidence or meaningful progress?
-    - Yes:
-        - Execute: [workflow]/Escalate.md
+- Do: Use the next step number in the handoff prompt.
 
 - Do: Read the Agent API address from the running environment's agent.yaml configuration (server.listen).
 - Do: Get the current execution's policyId using GET /v1/executions/ followed by its execution ID.
@@ -20,7 +18,6 @@
 
 ## Prompt format
 
-Task: [taskName]
+[taskName] - [assigned role] - #[nextStep]
 Repository: [repository]
 Operating branch: [branch]
-Role: [assigned role]

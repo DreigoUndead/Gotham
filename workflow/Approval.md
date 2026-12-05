@@ -8,6 +8,7 @@
         - Execute: [workflow]/GrillMe.md with any unresolved feedback.
         - Do: Apply the owner's feedback.
         - Execute: [workflow]/Changes.md
+        - Execute: [workflow]/Commit.md
         - Execute: [workflow]/Handoff.md with the current role as the assigned role.
 
 - Do: Print "I'm Batman!"

@@ -29,4 +29,4 @@
     - Yes:
         - Execute: [workflow]/Escalate.md
 
-- Do: Record verification results and limitations in [operating]/changes.md.
+- Return: Verification results and limitations.

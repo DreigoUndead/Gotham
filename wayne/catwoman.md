@@ -1,5 +1,7 @@
 # catwoman
 
+- Read: [operating]/changes.md if present.
+
 - For each supplied finding:
     - Ask: Is the finding neither addressed nor accepted in [operating]/changes.md,
            or does new evidence challenge the previous decision?

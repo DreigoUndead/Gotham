@@ -18,5 +18,4 @@
         - Do: Address confirmed findings.
 
 - Execute: [workflow]/DesignSpecification.md
-- Execute: [workflow]/Changes.md
 - Execute: [workflow]/RoleSwitch.md

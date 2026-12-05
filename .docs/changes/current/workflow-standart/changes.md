@@ -29,3 +29,12 @@
 - Agreed: Owner approved the new init.md and Standart.md path rules. Retain separate New change and Bug fix classifications. Migrate references before physical directory moves.
 - Changed: Use [workflow], [operating] and [project] for explicit procedure and file references. Identify overrides once. Require connected Git tools for supported operations when available. Preserve concrete bootstrap links, dynamically identified file references and historical task records.
 - Findings: Onboarding.md, Standart.md and wayne/ still reside outside the new workflow root. The intermediate branch is not ready for execution until those files move and physical documentation links are updated. External project overrides, including MEŽS Testing.md, require separate migration. No live verification performed.
+
+### 2026-12-05 — Merge workflow context narrowing
+
+- Agreed: Merge fix/workflow-context-narrowing into workflow-standart. Retain the approved syntax and logical path roots.
+- Changed: Separate correction history in changes.md from execution history in steps.md. Add Commit.md and persist step results before role transitions and recursive handoffs. Return automated test results to the caller.
+- Changed: Load only the specification and existing design during assigned-role initialization. Load correction history during finding validation, and both histories during Reflection. Keep the approved conditional, single read of Standart.md.
+- Changed: Use numbered role steps and synchronized handoff prompts without generic Set or Increment instructions. Escalate review findings that invalidate previous corrections. Remove the incoming branch's rejected handoff progress checks.
+- Changed: Preserve immediate persistence of owner escalation decisions after Changes.md no longer commits. Allow absent design and correction history in their legitimate initial-task cases.
+- Findings: The directory migration and external MEŽS override migration remain pending. A Joker-only CodeReview finding can need correction history when Catwoman has not loaded it. Review this case before deployment. Review Finalize step persistence against project-specific release rules. The pre-existing failed MEŽS handoff and unresolved Debug cause risks remain open. No live execution was tested.

@@ -1,6 +1,7 @@
 # Reflection
 
-- Read: [operating]/changes.md
+- Read: [operating]/steps.md
+- Read: [operating]/changes.md if present.
 - Do: Review execution history where available.
 
 - Ask: Did the workflow cause unnecessary work, context consumption or repeated investigations?

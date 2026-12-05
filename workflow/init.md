@@ -50,12 +50,15 @@ Reuse this information throughout execution.
 
 - Ask: What type of task is this? (New change, Assigned role, Bug fix, Research, Other)
     - New change:
+        - Do: Begin step 1 with Plan as the current role.
         - Execute: [workflow]/Plan.md
     - Assigned role:
-        - Do: Identify the task and operating branch.
-        - Read: [operating]/
+        - Do: Identify the task, operating branch, assigned role and step number from the handoff prompt.
+        - Read: [operating]/specification.md
+        - Read: [operating]/design.md if present.
         - Execute: Assigned role in [workflow]/.
     - Bug fix:
+        - Do: Begin step 1 with Plan as the current role.
         - Execute: [workflow]/Plan.md
     - Research:
         - Execute: [workflow]/Research.md

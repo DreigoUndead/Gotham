@@ -8,5 +8,9 @@
         - Do: Correct identified code problems.
 
 - Execute: [workflow]/AutomatedTests.md
-- Execute: [workflow]/Changes.md
+
+- Ask: Were any corrections made or decisions accepted?
+    - Yes:
+        - Execute: [workflow]/Changes.md
+
 - Execute: [workflow]/RoleSwitch.md

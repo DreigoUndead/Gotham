@@ -1,18 +1,22 @@
 # Changes
 
-- Do: Update affected task artifacts to reflect accepted changes.
+- Ask: Did the agreed requirements change?
+    - Yes:
+        - Do: Replace [operating]/specification.md with the updated specification.
+
+- Ask: Did the technical design change?
+    - Yes:
+        - Do: Replace [operating]/design.md with the updated design.
+
 - Do: Append an entry to [operating]/changes.md using the format below.
-- Do: Commit and push pending task changes to the operating branch.
 
 ## Format
 
-### [Date] — [Role]
+Use Simplified Technical English.
+Use one line per change or accepted decision.
 
-Execution: [execution identifier]
+### [Date] — [Step] — [Role]
 
-- Completed: [Meaningful work performed]
-- Changed: [Changes and their reasons]
-- Agreed: [Decisions and their reasons]
-- Findings: [Unresolved findings or limitations]
+Execution: [executionIdentifier]
 
-Include applicable fields only.
+- [Change or accepted decision and reason]
