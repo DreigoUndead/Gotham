@@ -1,9 +1,5 @@
 # Handoff
 
-- Does the handoff repeat a previous investigation
-  without new evidence or meaningful progress?
-    Yes -> Execute Escalate.md before proceeding with the handoff.
-
 - Increment [step].
 
 - Read the Agent API address from the running environment's
