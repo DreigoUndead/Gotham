@@ -1,6 +1,6 @@
 # Reflection
 
-- Read: changes.md in the task directory.
+- Read: [operating]/changes.md
 - Do: Review execution history where available.
 
 - Ask: Did the workflow cause unnecessary work, context consumption or repeated investigations?
@@ -24,11 +24,11 @@
 - Ask: Are any findings caused by the workflow?
     - Yes:
         - Do: Identify the affected instructions.
-        - Read: ../Standart.md in the Gotham repository.
+        - Read: [workflow]/Standart.md
 
 - For each finding:
     - Do: Recommend an improvement.
 
-- Do: Write findings and recommendations to reflection.md in the task directory.
-- Do: Persist reflection.md according to project instructions.
+- Do: Write findings and recommendations to [operating]/reflection.md.
+- Do: Persist [operating]/reflection.md according to project instructions.
 - Do: Present the recommendations to the owner.

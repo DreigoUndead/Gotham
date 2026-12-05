@@ -7,7 +7,7 @@ A reusable development workflow for AI coding agents and their owners.
 Add a reference to [Gotham's agent instructions](https://github.com/DreigoUndead/Gotham/blob/main/AGENTS.md)
 in the target project's AGENTS.md.
 
-Execute [Onboarding.md](Onboarding.md) to establish project documentation,
+After initialization, execute `[workflow]/Onboarding.md` to establish project documentation,
 project instructions and finalization. Onboarding requires owner approval.
 
 ## Workflow
@@ -37,8 +37,9 @@ See [Workflow](workflow/Workflow.md) for the role order and
 | .docs/ | Gotham's own documentation |
 
 Project procedure overrides take precedence over environment overrides,
-which take precedence over default Gotham procedures. Preserve the path
-relative to the Gotham repository root.
+which take precedence over default Gotham procedures. Resolve `[workflow]`
+references against the three workflow roots defined in initialization.
+The `[project]` and `[operating]` roots refer to the target project and task directory.
 
 The previous workflow is preserved on the
 [backup/workflow-v1](https://github.com/DreigoUndead/Gotham/tree/backup/workflow-v1)

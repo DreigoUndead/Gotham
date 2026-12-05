@@ -1,7 +1,7 @@
 # catwoman
 
 - For each supplied finding:
-    - Ask: Is the finding neither addressed nor accepted in the task's changes.md,
+    - Ask: Is the finding neither addressed nor accepted in [operating]/changes.md,
            or does new evidence challenge the previous decision?
         - Yes:
             - Do: Investigate supporting evidence.

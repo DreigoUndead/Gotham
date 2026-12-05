@@ -2,60 +2,62 @@
 
 ## Execution
 
-Execute instructions in order and execute only matching branches.
-A known outcome without a branch requires no action.
-Return from completed procedures to the caller.
+Execute instructions in order.
+Execute only matching branches.
+Return to the caller when a procedure completes.
 End execution terminates the entire execution.
 
-Resolve unsuccessful actions and unknown decisions before continuing
-unless explicitly handled. Suspend execution while a required owner
-decision is pending. A negative result from a completed action is not
-an inability to perform the action.
+Resolve unsuccessful actions and unknown decisions
+unless explicitly handled.
+Wait for required owner decisions.
 
-Record findings in the current procedure's findings collection.
+Record findings in the current procedure.
 Present results in the specified output format.
-Execute Escalate.md before changing approved requirements, design,
-guarantees or verification, or when an obstacle prevents meaningful progress.
 
-Resolve procedure references using the first matching file below.
-Preserve the path relative to the Gotham repository root. Resolve relative
-references against the calling procedure's logical path.
+Execute [workflow]/Escalate.md before changing approved
+requirements, design, guarantees or verification,
+or when an obstacle prevents meaningful progress.
 
-1. .gotham/ in the target project.
-2. environments/ for the identified environment in Gotham.
-3. Gotham repository root.
+## Paths
 
-The current task directory is .docs/changes/current/ followed by the
-task name. After archival, use the same task's directory in
-.docs/changes/implemented/. Use project paths relative to the target project.
+[project] - Target project root.
+
+[operating] - Task directory in [project]/.docs/changes/current/.
+After archival, use the directory in [project]/.docs/changes/implemented/.
+
+[workflow] - First matching file in:
+    1. [project]/.gotham/workflow/
+    2. Gotham/environments/[environment]/workflow/
+    3. Gotham/workflow/
+
+Identify available overrides during initialization.
+Reuse this information throughout execution.
 
 ## Initialization
 
 - Do: Identify the target project and execution environment.
-- Do: Prefer connected Git tools for supported repository operations when available.
+- Do: Use connected Git tools for supported operations when available.
+- Do: Identify available workflow overrides.
 
-- Ask: Does the project contain .docs/?
+- Ask: Does [project]/.docs/ exist?
     - No:
-        - Execute: ../Onboarding.md
+        - Execute: [workflow]/Onboarding.md
 
-- Ask: Does the project contain .gotham/project.md?
-    - Yes:
-        - Read: .gotham/project.md
-- Do: Apply other project instructions referenced by the target project's AGENTS.md.
+- Read: [project]/.gotham/project.md
+- Do: Apply other project instructions referenced by [project]/AGENTS.md.
 
 ## Task classification
 
 - Ask: What type of task is this? (New change, Assigned role, Bug fix, Research, Other)
     - New change:
-        - Execute: Plan.md
+        - Execute: [workflow]/Plan.md
     - Assigned role:
         - Do: Identify the task and operating branch.
-        - Do: Locate the task directory in .docs/changes/current/ or .docs/changes/implemented/.
-        - Read: The contents of the task directory.
-        - Execute: The assigned role.
+        - Read: [operating]/
+        - Execute: Assigned role in [workflow]/.
     - Bug fix:
-        - Execute: Plan.md
+        - Execute: [workflow]/Plan.md
     - Research:
-        - Execute: Research.md
+        - Execute: [workflow]/Research.md
     - Other:
         - Do: Respond directly.

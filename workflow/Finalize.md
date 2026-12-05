@@ -2,7 +2,7 @@
 
 - Do: Update project documentation affected by the changes.
 
-- Do: Move the current task directory to .docs/changes/implemented/.
-- Execute: Changes.md
-- Execute: The project's .gotham/finalize.md
-- Execute: RoleSwitch.md
+- Do: Move [operating]/ to [project]/.docs/changes/implemented/.
+- Execute: [workflow]/Changes.md
+- Execute: [project]/.gotham/finalize.md
+- Execute: [workflow]/RoleSwitch.md

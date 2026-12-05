@@ -1,13 +1,13 @@
 # Approval
 
 - Do: Present the results of the current role to the owner.
-- Execute: GrillMe.md with approval as the required owner decision.
+- Execute: [workflow]/GrillMe.md with approval as the required owner decision.
 
 - Ask: Does the owner approve the results?
     - No:
-        - Execute: GrillMe.md with any unresolved feedback.
+        - Execute: [workflow]/GrillMe.md with any unresolved feedback.
         - Do: Apply the owner's feedback.
-        - Execute: Changes.md
-        - Execute: Handoff.md with the current role as the assigned role.
+        - Execute: [workflow]/Changes.md
+        - Execute: [workflow]/Handoff.md with the current role as the assigned role.
 
 - Do: Print "I'm Batman!"

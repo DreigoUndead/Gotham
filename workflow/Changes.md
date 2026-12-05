@@ -1,7 +1,7 @@
 # Changes
 
 - Do: Update affected task artifacts to reflect accepted changes.
-- Do: Append an entry to changes.md in the task directory using the format below.
+- Do: Append an entry to [operating]/changes.md using the format below.
 - Do: Commit and push pending task changes to the operating branch.
 
 ## Format

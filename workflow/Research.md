@@ -1,6 +1,6 @@
 # Research
 
-- Execute: GrillMe.md
+- Execute: [workflow]/GrillMe.md
 - Do: Identify information sources relevant to the request.
 - Do: Investigate the research questions.
 - Do: Evaluate the reliability of the evidence.

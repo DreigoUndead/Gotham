@@ -1,12 +1,12 @@
 # Testing
 
-- Ask: Are you familiar with the task's changes.md?
+- Ask: Are you familiar with [operating]/changes.md?
     - No:
-        - Read: changes.md in the task directory.
+        - Read: [operating]/changes.md
 
 - Ask: Is live application testing applicable to this project?
     - No:
-        - Execute: Escalate.md
+        - Execute: [workflow]/Escalate.md
 
 - Ask: Is live application testing applicable after any escalation?
     - Yes:
@@ -16,16 +16,16 @@
 
         - Ask: Are there problems?
             - Yes:
-                - Execute: Debug.md
+                - Execute: [workflow]/Debug.md
                 - Do: Correct the identified problems.
-                - Execute: AutomatedTests.md
+                - Execute: [workflow]/AutomatedTests.md
 
         - Ask: Do the corrections require further live verification?
             - Yes:
-                - Execute: Changes.md
-                - Execute: Handoff.md with Testing as the assigned role.
+                - Execute: [workflow]/Changes.md
+                - Execute: [workflow]/Handoff.md with Testing as the assigned role.
     - No:
         - Do: Require explicit owner approval before omitting live application testing.
 
-- Execute: Changes.md
-- Execute: RoleSwitch.md
+- Execute: [workflow]/Changes.md
+- Execute: [workflow]/RoleSwitch.md

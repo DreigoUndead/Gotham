@@ -11,7 +11,7 @@
 - Do: Execute relevant automated tests supported by the current environment.
 
 - While: Unclassified failures or failures that require correction remain.
-    - Execute: Debug.md
+    - Execute: [workflow]/Debug.md
     - Ask: Is the failure caused by the task changes?
         - Yes:
             - Do: Correct the identified problem.
@@ -21,12 +21,12 @@
             - Do: Record the failure and supporting evidence.
             - Ask: Does the failure prevent required verification?
                 - Yes:
-                    - Execute: Escalate.md
+                    - Execute: [workflow]/Escalate.md
             - Do: Record the disposition of the failure.
                   Do not repeat its investigation without new evidence.
 
 - Ask: Does unavailable build or test capability prevent required verification?
     - Yes:
-        - Execute: Escalate.md
+        - Execute: [workflow]/Escalate.md
 
-- Do: Record verification results and limitations in the task's changes.md.
+- Do: Record verification results and limitations in [operating]/changes.md.

@@ -1,6 +1,6 @@
 # Specification
 
-- Do: Create specification.md in the current task directory on the operating branch.
+- Do: Create [operating]/specification.md on the operating branch.
 - Do: Write the specification in Simplified Technical English (ASD-STE100 principles) using the format below.
 
 ## Format

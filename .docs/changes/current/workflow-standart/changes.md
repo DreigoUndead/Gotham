@@ -23,3 +23,9 @@
 ### 2026-12-04 — Avoid repeated reads
 
 - Changed: Identify finding causes before recommending improvements. Read Standart.md once if any finding is caused by the workflow, outside the recommendation loop.
+
+### 2026-12-05 — Logical path references
+
+- Agreed: Owner approved the new init.md and Standart.md path rules. Retain separate New change and Bug fix classifications. Migrate references before physical directory moves.
+- Changed: Use [workflow], [operating] and [project] for explicit procedure and file references. Identify overrides once. Require connected Git tools for supported operations when available. Preserve concrete bootstrap links, dynamically identified file references and historical task records.
+- Findings: Onboarding.md, Standart.md and wayne/ still reside outside the new workflow root. The intermediate branch is not ready for execution until those files move and physical documentation links are updated. External project overrides, including MEŽS Testing.md, require separate migration. No live verification performed.

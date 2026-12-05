@@ -57,7 +57,15 @@ Specify only branches that require instructions.
 - Execute: [procedure]
 - Execute: [procedure] with [arguments]
 
-Use relative procedure references.
+Use logical path roots defined in init.md.
+
+### Paths
+
+- [workflow]/[file]
+- [operating]/[file]
+- [project]/[file]
+
+Use logical path roots for file references.
 
 ### Control flow
 
@@ -76,10 +84,10 @@ Use relative procedure references.
 - Ensure loops have achievable termination conditions.
 - Describe required behavior rather than implementation details.
 - Refer to established entities by meaningful names.
-- Avoid explicit execution state and variable management.
+- Avoid mutable variables and explicit execution state management.
 - Keep project-specific instructions in project overrides.
 - Keep environment-specific instructions in environment overrides.
-- Use Changes.md to record meaningful changes and decisions.
+- Use [workflow]/Changes.md to record meaningful changes and decisions.
 - Use existing escalation and approval procedures.
 - Do not duplicate global execution rules.
 - Do not introduce unnecessary abstractions or defensive instructions.

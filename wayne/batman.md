@@ -35,6 +35,6 @@
 
 - Ask: Are there findings?
     - Yes:
-        - Execute: catwoman.md with the findings.
+        - Execute: [workflow]/wayne/catwoman.md with the findings.
 
 - Return: Confirmed findings.

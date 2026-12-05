@@ -12,4 +12,6 @@ Gotham is a repository of reusable AI development procedures.
 - Onboarding.md establishes project-specific documentation and instructions.
 
 Projects own their .gotham/ instructions and .docs/ task artifacts.
-Procedure overrides preserve their path relative to the Gotham repository root.
+Logical `[workflow]` references resolve against the project, environment and
+Gotham workflow roots, in that order. `[project]` and `[operating]` refer to
+the target project and task directory.

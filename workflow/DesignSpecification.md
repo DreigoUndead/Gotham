@@ -1,6 +1,6 @@
 # DesignSpecification
 
-- Do: Create design.md in the task directory on the operating branch.
+- Do: Create [operating]/design.md on the operating branch.
 - Do: Write the design using Simplified Technical English (ASD-STE100 principles) and the format below.
 
 ## Format

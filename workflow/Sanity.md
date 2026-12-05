@@ -10,7 +10,7 @@
 
 - Ask: Are there unresolved requirements or assumptions?
     - Yes:
-        - Execute: GrillMe.md
+        - Execute: [workflow]/GrillMe.md
 
 - Ask: Are there substantial risks?
     - Yes:
