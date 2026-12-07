@@ -6,7 +6,7 @@
 - Do: "Move [operating]/ to [project]/.docs/changes/implemented/."
 - Set: "operating"
   Value: "[project]/.docs/changes/implemented/[taskName]"
-- Do: "Commit and push pending task changes to the operating branch."
+- Execute: "[workflow]/Repository/Commit.yaml"
 - Execute: "[project]/.gotham/finalize.yaml"
   Set: "branch"
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"

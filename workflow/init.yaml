@@ -11,9 +11,11 @@ Global:
         - Do: "Resolve the unknown decision using available evidence. Obtain an owner decision if required."
         - Loop
 Instructions:
-  - Print: "Apply explicit owner instructions. Execute only the instructions presented by Gotham, in order. Resolve unsuccessful actions and unknown decisions. Wait for required owner decisions. Escalate before changing approved requirements, design, guarantees or verification, or when an obstacle prevents meaningful progress. Do not act outside the workflow unless the owner explicitly requests it."
+  - Print: "Apply explicit owner instructions. Execute workflow instructions in order, one at a time. Execute only matching branches. Resolve unsuccessful actions and unknown decisions. Wait for required owner decisions. Escalate before changing approved requirements, design, guarantees or verification, or when an obstacle prevents meaningful progress. Do not act outside the workflow unless the owner explicitly requests it."
   - Print: "Project: [project]\nEnvironment: [environment]\nWorkflow roots in precedence order: [workflow]"
-  - Do: "Identify available workflow overrides."
+  - If: "gothamConsole != true"
+    Yes:
+      - Do: "Identify available workflow overrides."
   - Execute: "[workflow]/Workspace.yaml"
   - Ask: "Does [project]/.docs/ exist?"
     Options: ["Yes","No","Unknown"]
@@ -28,7 +30,9 @@ Instructions:
         Value: "1"
       - Execute: "[workflow]/Roles/Plan.yaml"
     Assigned role:
-      - Do: "Identify the task, repository, operating branch, assigned role and step number from the handoff prompt."
+      - If: "gothamConsole != true"
+        Yes:
+          - Do: "Identify the task, repository, operating branch, assigned role and step number from the handoff prompt."
       - Set: "taskName"
         Question: "What is the task name from the handoff prompt?"
       - Set: "repository"

@@ -12,7 +12,7 @@
 
 ## Syntax
 
-Use the Gotham console procedure format.
+Use the same YAML procedure format in the Gotham console and in manual execution.
 
 ### Actions
 
@@ -22,10 +22,11 @@ Use the Gotham console procedure format.
 - If compares a variable with a literal using = or !=.
 - Loop repeats the nearest enclosing instruction.
 - Read loads a document.
-- Print supplies context without requiring a response.
+- Print supplies context without requiring a response. Use Print for tool-selection guidance and other instructions that do not require a separate execution result.
 - Execute calls a YAML procedure, with optional Arguments and a Set return target.
 - Return leaves the current procedure and can return a named variable.
 - End terminates the entire execution.
+- Export writes the application's unexported execution results to a local Markdown file. Heading and Details supply optional metadata. Use it only when gothamConsole is true.
 
 Example:
 
@@ -50,10 +51,16 @@ Local result branches override inherited handlers.
 
 - [workflow] resolves the project, environment and default workflow roots in order.
 - [project] is the target project root.
+- [gothamConsole] is true when the application executes the workflow and false during manual execution. Use If to skip work already performed by the application; do not ask for this value.
 - [operating] is the current task directory or archived task directory after finalization.
 
 Use bracketed references for substitution. Variables are local to the procedure and visible to descendant procedures.
 Use Arguments and Return with Set to transfer values between procedures.
+
+Record each executed instruction and its result in change tasks. The shared
+Commit procedure exports unrecorded application results to [operating]/steps.md
+or requests manual recording using the Commit template. Commit the file with
+pending changes. Preserve existing records across roles and handoffs.
 
 ## Content
 
@@ -91,7 +98,7 @@ Use Arguments and Return with Set to transfer values between procedures.
 
 ## Compatibility
 
-- Use only actions supported by the Gotham console.
+- Use only actions supported by the Gotham console. Keep manual alternatives for application-only operations.
 - Keep procedure control flow in YAML, not in agent instructions.
 - Preserve deterministic interpretation of procedure structure.
 - Keep project and environment overrides compatible with the procedure paths and argument contracts.

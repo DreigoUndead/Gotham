@@ -1,12 +1,10 @@
 - Set: "role"
   Value: "Reflection"
 - Print: "Step [step] — [role]"
-- Ask: "Do you use gothamConsole?"
-  Options: ["Yes", "No", "Unknown"]
+- Read: "[operating]/steps.md"
+- If: "gothamConsole = true"
   Yes:
-    - Do: "Read the recorded workflow results for the task from the Gotham SQLite database (LocalApplicationData/Mezhs/gotham.sqlite), including the relevant handoff executions. Read [operating]/steps.md if present. Identify any unavailable execution history."
-  No:
-    - Read: "[operating]/steps.md"
+    - Do: "Use the recorded workflow results in [operating]/steps.md. Consult the Gotham SQLite database (LocalApplicationData/Mezhs/gotham.sqlite) for relevant unexported results or handoff evidence when necessary. Identify unavailable execution history."
 - Do: "Read [operating]/changes.md if present."
 - Do: "Analyze recorded workflow execution results."
 - Ask: "Did the workflow cause unnecessary work, context consumption or repeated investigations?"

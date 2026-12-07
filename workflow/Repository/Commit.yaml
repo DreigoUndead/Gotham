@@ -1,6 +1,11 @@
-- Ask: "Do you use gothamConsole?"
-  Options: ["Yes", "No", "Unknown"]
-  No:
-    - Read: "[workflow]/Templates/Commit.md"
-    - Do: "Append unrecorded workflow execution results to [operating]/steps.md using the supplied format."
-- Do: "Commit and push pending task changes to the operating branch."
+- If: "operating != #undefined"
+  Yes:
+    - If: "gothamConsole = true"
+      Yes:
+        - Export: "[operating]/steps.md"
+          Heading: "#[step] — [role]"
+          Details: "Environment: [environment]\nModel: Unknown"
+      No:
+        - Read: "[workflow]/Templates/Commit.md"
+        - Do: "Append unrecorded workflow execution results to [operating]/steps.md using the supplied format."
+- Do: "Commit and push pending task changes to the operating branch, including the recorded steps.md if present. If using internal Git tools, include the exported workspace file."
