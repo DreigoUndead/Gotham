@@ -54,7 +54,7 @@ Local result branches override inherited handlers.
 - [gothamConsole] is true when the application executes the workflow and false during manual execution. Use If to skip work already performed by the application; do not ask for this value.
 - [operating] is the current task directory or archived task directory after finalization.
 
-Use bracketed references for substitution. Variables are local to the procedure and visible to descendant procedures.
+Use bracketed references for substitution. Missing values are #undefined. Variables are local to the procedure and visible to descendant procedures.
 Use Arguments and Return with Set to transfer values between procedures.
 
 Record each executed instruction and its result in change tasks. The shared
