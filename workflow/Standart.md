@@ -73,7 +73,7 @@ Use Arguments and Return with Set to transfer values between procedures.
 - Use variables only for information required by later instructions or procedure calls.
 - Keep project-specific instructions in project overrides.
 - Keep environment-specific instructions in environment overrides.
-- Keep tool selection in Workspace.md.
+- Keep tool selection in Workspace.yaml.
 - Use [workflow]/Documents/Changes.yaml to record meaningful changes and decisions.
 - Use existing escalation and approval procedures.
 - Do not duplicate global execution rules.
