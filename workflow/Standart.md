@@ -2,76 +2,58 @@
 
 ## Structure
 
-- Use one procedure per file.
-- Match the procedure title to the filename.
-- Write each instruction as a separate Markdown bullet.
-- Use four spaces per nesting level.
-- Indent conditional and loop instructions under their parent.
-- Do not place instructions on the same line as a branch label.
-- Align wrapped instruction text with the instruction text.
+- Use one YAML procedure per file.
+- Match the procedure filename to its responsibility.
+- Write each instruction as a separate sequence item.
+- Indent result branches under their instruction.
 - Use blank lines to separate logical groups.
-- Place output templates in separate sections after instructions.
+- Place output templates in separate Markdown files.
 - Use Simplified Technical English principles (ASD-STE100).
 
 ## Syntax
 
+Use the Gotham console procedure format.
+
 ### Actions
 
-- Do: [action]
-- Read: [file]
+- Do requests an action and a result description.
+- Ask requests a decision. Specify meaningful Options and use outcome names as branch keys.
+- Set assigns a Value or requests a value with Question and optional Options.
+- If compares a variable with a literal using = or !=.
+- Loop repeats the nearest enclosing instruction.
+- Read loads a document.
+- Print supplies context without requiring a response.
+- Execute calls a YAML procedure, with optional Arguments and a Set return target.
+- Return leaves the current procedure and can return a named variable.
+- End terminates the entire execution.
 
-Use Do for obtaining owner decisions.
+Example:
 
-### Questions
-
-- Ask: [question]
-    - Yes:
-        - [instructions]
-    - No:
-        - [instructions]
-    - Unknown:
-        - [instructions]
-
-The default outcomes are Yes, No and Unknown.
-
-Specify custom outcomes when necessary:
-
-- Ask: [question] ([outcome A], [outcome B], [outcome C])
-    - [outcome A]:
-        - [instructions]
-    - [outcome B]:
-        - [instructions]
-
-Specify only branches that require instructions.
-
-### Loops
-
-- While: [condition]
-    - [instructions]
-
-- For each [item or description]:
-    - [instructions]
-
-### Procedures
-
-- Execute: [procedure]
-- Execute: [procedure] with [arguments]
-
-Use logical path roots defined in [workflow]/init.md.
-
-### Paths
-
-- [workflow]/[file]
-- [operating]/[file]
-- [project]/[file]
-
-Use logical path roots for file references.
-
-### Control flow
-
+```yaml
+- Ask: "Are there findings?"
+  Options: ["Yes", "No", "Unknown"]
+  Yes:
+    - Do: "Correct confirmed findings."
+    - Loop
+- Execute: "[workflow]/Analysis/AutomatedTests.yaml"
 - Return
-- Return: [result]
-- End execution
+```
+
+Use Do for obtaining owner decisions. Use Read for known required files.
+Use Do for optional or dynamically discovered files.
+Use Ask and Loop for repeated work.
+
+The init procedure defines inherited Global outcome handlers.
+Local result branches override inherited handlers.
+
+### Paths and variables
+
+- [workflow] resolves the project, environment and default workflow roots in order.
+- [project] is the target project root.
+- [operating] is the current task directory or archived task directory after finalization.
+
+Use bracketed references for substitution. Variables are local to the procedure and visible to descendant procedures.
+Use Arguments and Return with Set to transfer values between procedures.
 
 ## Content
 
@@ -88,27 +70,28 @@ Use logical path roots for file references.
 - Ensure loops have achievable termination conditions.
 - Describe required behavior rather than implementation details.
 - Refer to established entities by meaningful names.
-- Avoid mutable variables and explicit execution state management.
+- Use variables only for information required by later instructions or procedure calls.
 - Keep project-specific instructions in project overrides.
 - Keep environment-specific instructions in environment overrides.
 - Keep tool selection in Workspace.md.
-- Use [workflow]/Documents/Changes.md to record meaningful changes and decisions.
+- Use [workflow]/Documents/Changes.yaml to record meaningful changes and decisions.
 - Use existing escalation and approval procedures.
 - Do not duplicate global execution rules.
 - Do not introduce unnecessary abstractions or defensive instructions.
 - Before presenting proposed workflow changes to the owner,
-  execute [workflow]/Wayne/Alfred.md and correct confirmed
+  execute [workflow]/Wayne/Alfred.yaml and correct confirmed
   findings that do not require an owner decision.
 
 ## Templates
 
-- Place templates under descriptive headings.
-- Use bracketed placeholders for substitution.
-- Separate templates from executable instructions.
+- Store templates as Markdown in workflow/Templates/.
+- Use bracketed placeholders for substitution by the agent.
+- Read templates before the instruction that requires them.
+- Do not interpret templates as executable procedures.
 
 ## Compatibility
 
-- Use syntax that is self-explanatory to AI agents.
+- Use only actions supported by the Gotham console.
+- Keep procedure control flow in YAML, not in agent instructions.
 - Preserve deterministic interpretation of procedure structure.
-- Do not introduce syntax that requires additional explanation
-  to be understood by modern AI models.
+- Keep project and environment overrides compatible with the procedure paths and argument contracts.
