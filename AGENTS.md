@@ -3,7 +3,8 @@
 - Apply explicit owner instructions.
 - Use the target project as the root for project paths.
 - If the Gotham console is available and selected for execution:
-    - Start it with `Gotham.exe Start` or use its interactive mode.
+    - Start it with `Gotham.exe Start` or use its interactive mode. The default entry point is init.yaml. Select a different relative YAML entry point only when the owner requests direct execution of that procedure.
+    - Use `Gotham.exe Resume` to redisplay the current instruction. Repeated Start requests restart confirmation; decline unless the owner explicitly requests a restart.
     - Supply the Gotham repository root for the intended workflow revision and the optional target project's workflow override directory.
     - Execute and respond to each instruction presented by the console. Do not select or interpret workflow steps independently.
 - Otherwise execute the same YAML workflow manually:
@@ -11,5 +12,5 @@
     - Identify the target project, Gotham repository root and environment.
     - Set [project] to the target project root, [environment] to the selected environment or other, [workflowRoot] to the selected Gotham repository root and [projectWorkflowRoot] to the optional project override directory.
     - Resolve [workflow] using the first matching file in the project override directory, Gotham/environments/[environment]/workflow/, and Gotham/workflow/ in that order. Omit an empty project override.
-    - Execute [workflow]/init.yaml as an application, one instruction at a time, following the YAML control flow and inherited outcome handlers. Record each executed instruction and its result.
+    - Execute [workflow]/init.yaml, or the owner-selected entry point, as an application, one instruction at a time, following the YAML control flow and inherited outcome handlers. Record each executed instruction and its result.
 - For manual project setup, initialize the same path roots and execute [workflow]/Onboarding.yaml.
