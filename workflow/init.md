@@ -10,8 +10,8 @@ Reuse previously read file contents from the current context.
 Read the file again only if its contents are unavailable
 in the current context or the file may have changed.
 
-The workflow requires a log of each executed instruction
-and its result at the end of each role.
+Record each executed instruction and its result
+at the end of each role in a change task.
 
 Do not perform actions outside the workflow unless
 the owner explicitly requests additional actions.
