@@ -22,7 +22,7 @@ Instructions:
     No:
       - Execute: "[workflow]/Onboarding.yaml"
   - Read: "[project]/.gotham/project.md"
-  - Do: "Apply other project instructions referenced by [project]/AGENTS.md without restarting Gotham."
+  - Print: "Apply other project instructions referenced by [project]/AGENTS.md without restarting Gotham."
   - Ask: "What type of task is this?"
     Options: ["New change","Assigned role","Bug fix","Research","Other"]
     New change:
