@@ -1,0 +1,14 @@
+- Do: "Present the results of the current role to the owner."
+- Execute: "[workflow]/Owner/GrillMe.yaml"
+  Arguments: "approval as the required owner decision"
+- Ask: "Does the owner approve the results?"
+  Options: ["Yes","No","Unknown"]
+  No:
+    - Execute: "[workflow]/Owner/GrillMe.yaml"
+      Arguments: "any unresolved feedback"
+    - Do: "Apply the owner's feedback."
+    - Execute: "[workflow]/Documents/Changes.yaml"
+    - Execute: "[workflow]/Repository/Commit.yaml"
+    - Execute: "[workflow]/Execution/Handoff.yaml"
+      Arguments: "[role]"
+- Print: "I'm Batman!"

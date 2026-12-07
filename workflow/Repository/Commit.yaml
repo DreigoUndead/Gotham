@@ -1,0 +1,3 @@
+- Read: "[workflow]/Templates/Commit.md"
+- Do: "Append unrecorded workflow execution results to [operating]/steps.md using the supplied format."
+- Do: "Commit and push pending task changes to the operating branch."

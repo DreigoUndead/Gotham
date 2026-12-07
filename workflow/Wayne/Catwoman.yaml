@@ -1,0 +1,23 @@
+- If: "arguments != #undefined"
+  Yes:
+    - Print: "Arguments: [arguments]"
+- Do: "Read [operating]/changes.md if present."
+- Ask: "Is there an unprocessed supplied finding?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Select the next unprocessed supplied finding."
+    - Ask: "Is the finding neither addressed nor accepted in [operating]/changes.md, or does new evidence challenge the previous decision?"
+      Options: ["Yes","No","Unknown"]
+      Yes:
+        - Do: "Investigate supporting evidence."
+        - Do: "Identify requirements that justify the existing design."
+        - Do: "Evaluate simpler alternatives."
+        - Do: "Verify that the alternative preserves required behavior."
+        - Ask: "Is the finding confirmed?"
+          Options: ["Yes","No","Unknown"]
+          Yes:
+            - Do: "Recommend a change."
+    - Loop
+- Set: "result"
+  Question: "Provide confirmed findings and recommended changes."
+- Return: "result"

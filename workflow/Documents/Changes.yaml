@@ -1,0 +1,10 @@
+- Ask: "Did the agreed requirements change?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Replace [operating]/specification.md with the updated specification."
+- Ask: "Did the technical design change?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Replace [operating]/design.md with the updated design."
+- Read: "[workflow]/Templates/Changes.md"
+- Do: "Append an entry to [operating]/changes.md using the supplied format."

@@ -1,0 +1,33 @@
+- Do: "Identify automated tests relevant to the changes."
+- Do: "Add or update tests to cover changed behavior."
+- Do: "Add regression tests for identified defects where possible."
+- Ask: "Can the project be built in the test workspace?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Build the project."
+- Do: "Execute relevant automated tests in the test workspace."
+- Ask: "Do unclassified failures or failures that require correction remain?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Analysis/Debug.yaml"
+    - Ask: "Is the failure caused by the task changes?"
+      Options: ["Yes","No","Unknown"]
+      Yes:
+        - Do: "Correct the identified problem."
+        - Do: "Add regression tests where possible."
+        - Do: "Repeat affected verification."
+      No:
+        - Do: "Record the failure and supporting evidence."
+        - Ask: "Does the failure prevent required verification?"
+          Options: ["Yes","No","Unknown"]
+          Yes:
+            - Execute: "[workflow]/Owner/Escalate.yaml"
+        - Do: "Record the disposition of the failure. Do not repeat its investigation without new evidence."
+    - Loop
+- Ask: "Does unavailable build or test capability prevent required verification?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Owner/Escalate.yaml"
+- Set: "result"
+  Question: "Provide verification results and limitations."
+- Return: "result"

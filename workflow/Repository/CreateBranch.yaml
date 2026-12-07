@@ -1,0 +1,20 @@
+- Set: "taskName"
+  Question: "Generate a short, descriptive task name in kebab-case."
+- Ask: "Does a branch named [taskName] exist?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Confirm with the owner whether to reuse it."
+    - Ask: "Does the owner approve reusing the existing branch?"
+      Options: ["Yes","No","Unknown"]
+      Yes:
+        - Do: "Identify the latest revision of main."
+        - Do: "Use [taskName] as the operating branch."
+        - Return: "taskName"
+      No:
+        - Set: "taskName"
+          Question: "Choose a different short, descriptive task name in kebab-case."
+    - Loop
+- Do: "Identify the latest revision of main."
+- Do: "Create the task branch [taskName] from that revision if a new branch is required."
+- Do: "Use [taskName] as the operating branch."
+- Return: "taskName"

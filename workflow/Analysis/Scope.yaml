@@ -1,0 +1,8 @@
+- Read: "[project]/README.md"
+- Read: "[project]/.docs/architecture/Overall.md"
+- Do: "Identify task-relevant documents by filename in [project]/.docs/architecture/."
+- Do: "Read relevant documents."
+- Do: "Identify task-relevant routines by filename in [project]/.docs/routine/."
+- Do: "Read relevant routines."
+- Do: "Search [project]/.docs/changes/implemented/ for related changes."
+- Do: "Read relevant specifications."

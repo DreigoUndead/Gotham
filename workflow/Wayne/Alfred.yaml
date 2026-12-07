@@ -1,0 +1,27 @@
+- Ask: "Does any proposed change lack an established problem or an owner-approved objective?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Record finding."
+- Ask: "Does the proposal change existing behavior without establishing its purpose and consequences?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Record finding."
+- Ask: "Does the proposal violate the workflow standard or previously accepted decisions?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Record finding."
+- Ask: "Does the proposal introduce unnecessary work, context consumption or decisions during execution?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Record finding."
+- Ask: "Does the proposal require an agent to discover, invent or repeat operations that could be predefined or automated?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Record finding."
+- Ask: "Does the proposal present assumptions as facts or claim verification without supporting evidence?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Record finding."
+- Set: "result"
+  Question: "Provide confirmed findings."
+- Return: "result"

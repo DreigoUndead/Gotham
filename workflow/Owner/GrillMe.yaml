@@ -1,0 +1,14 @@
+- If: "arguments != #undefined"
+  Yes:
+    - Print: "Arguments: [arguments]"
+- Do: "Identify unresolved questions and ambiguous decisions."
+- Do: "Resolve questions using available project information."
+- Ask: "Do unresolved questions requiring an owner decision remain?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Read: "[workflow]/Templates/GrillMe.md"
+    - Do: "Present the most consequential question using the supplied format."
+    - Do: "Obtain the owner's answer."
+    - Do: "Clarify the answer if it is ambiguous or incomplete."
+    - Do: "Evaluate remaining questions in light of the answer."
+    - Loop
