@@ -1,0 +1,59 @@
+Global:
+  Do:
+    Any:
+      Fail:
+        - Do: "Resolve the unsuccessful action before continuing. Do not repeat completed side effects. Obtain an owner decision if required."
+          Fail:
+            - Loop
+  Ask:
+    Any:
+      Unknown:
+        - Do: "Resolve the unknown decision using available evidence. Obtain an owner decision if required."
+        - Loop
+Instructions:
+  - Print: "Apply explicit owner instructions. Execute only the instructions presented by Gotham, in order. Resolve unsuccessful actions and unknown decisions. Wait for required owner decisions. Escalate before changing approved requirements, design, guarantees or verification, or when an obstacle prevents meaningful progress. Do not act outside the workflow unless the owner explicitly requests it."
+  - Print: "Project: [project]\nEnvironment: [environment]\nWorkflow roots in precedence order: [workflow]"
+  - Do: "Identify available workflow overrides."
+  - Execute: "[workflow]/Workspace.yaml"
+  - Ask: "Does [project]/.docs/ exist?"
+    Options: ["Yes","No","Unknown"]
+    No:
+      - Execute: "[workflow]/Onboarding.yaml"
+  - Read: "[project]/.gotham/project.md"
+  - Do: "Apply other project instructions referenced by [project]/AGENTS.md without restarting Gotham."
+  - Ask: "What type of task is this?"
+    Options: ["New change","Assigned role","Bug fix","Research","Other"]
+    New change:
+      - Set: "step"
+        Value: "1"
+      - Execute: "[workflow]/Roles/Plan.yaml"
+    Assigned role:
+      - Do: "Identify the task, repository, operating branch, assigned role and step number from the handoff prompt."
+      - Set: "taskName"
+        Question: "What is the task name from the handoff prompt?"
+      - Set: "repository"
+        Question: "What is the repository from the handoff prompt?"
+      - Set: "branch"
+        Question: "What is the operating branch from the handoff prompt?"
+      - Set: "assignedRole"
+        Question: "What is the assigned role from the handoff prompt?"
+        Options: ["Plan","Design","PlanReview","Development","Testing","CodeReview","Finalize","Reflection"]
+      - Set: "step"
+        Question: "What is the step number from the handoff prompt?"
+      - Set: "operating"
+        Value: "[project]/.docs/changes/current/[taskName]"
+      - If: "assignedRole = Reflection"
+        Yes:
+          - Set: "operating"
+            Value: "[project]/.docs/changes/implemented/[taskName]"
+      - Read: "[operating]/specification.md"
+      - Do: "Read [operating]/design.md if present."
+      - Execute: "[workflow]/Roles/[assignedRole].yaml"
+    Bug fix:
+      - Set: "step"
+        Value: "1"
+      - Execute: "[workflow]/Roles/Plan.yaml"
+    Research:
+      - Execute: "[workflow]/Roles/Research.yaml"
+    Other:
+      - Do: "Respond directly."

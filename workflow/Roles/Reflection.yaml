@@ -1,0 +1,37 @@
+- Set: "role"
+  Value: "Reflection"
+- Print: "Step [step] — [role]"
+- Read: "[operating]/steps.md"
+- Do: "Read [operating]/changes.md if present."
+- Do: "Analyze recorded workflow execution results."
+- Ask: "Did the workflow cause unnecessary work, context consumption or repeated investigations?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Record finding."
+- Ask: "Did any instruction cause incorrect or unexpected behavior?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Record finding."
+- Ask: "Did any missing instruction or project information cause difficulties?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Record finding."
+- Ask: "Did repeated reviews or handoffs fail to provide meaningful value?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Record finding."
+- Do: "Identify the cause of each finding."
+- Ask: "Are any findings caused by the workflow?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Identify the affected instructions."
+    - Read: "[workflow]/Standart.md"
+- Ask: "Is there an unprocessed finding?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Select the next unprocessed finding."
+    - Do: "Recommend an improvement."
+    - Loop
+- Do: "Write findings and recommendations to [operating]/reflection.md."
+- Do: "Present the recommendations to the owner. Do not apply recommendations without owner approval."
+- Execute: "[workflow]/Repository/Commit.yaml"

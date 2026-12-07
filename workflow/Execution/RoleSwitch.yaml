@@ -1,0 +1,15 @@
+- Execute: "[workflow]/Repository/Commit.yaml"
+- Print: "Next role: [nextRole]"
+- Ask: "Would independent judgment materially improve the next role's result?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Execution/Handoff.yaml"
+      Arguments: "[nextRole]"
+- Ask: "Does the accumulated context contain substantial information irrelevant to the next role?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Execution/Handoff.yaml"
+      Arguments: "[nextRole]"
+- Set: "step"
+  Question: "Increment current step [step] by one. Return the new step number."
+- Execute: "[workflow]/Roles/[nextRole].yaml"

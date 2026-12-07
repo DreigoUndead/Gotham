@@ -1,0 +1,22 @@
+- Set: "role"
+  Value: "Design"
+- Set: "nextRole"
+  Value: "PlanReview"
+- Print: "Step [step] — [role]"
+- Do: "Identify relevant code elements and their relationships."
+- Ask: "Is the cause of the reported problem unknown?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Analysis/Debug.yaml"
+- Ask: "Are there unresolved technical questions?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Roles/Research.yaml"
+- Do: "Design the required code changes."
+- Ask: "Does the design address a reported problem?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Wayne/Robin.yaml"
+    - Do: "Address confirmed findings."
+- Execute: "[workflow]/Documents/Design.yaml"
+- Execute: "[workflow]/Execution/RoleSwitch.yaml"
