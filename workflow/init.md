@@ -6,6 +6,10 @@ Execute the workflow as an application.
 Execute instructions in order, one at a time.
 Execute only matching branches.
 
+Reuse previously read file contents from the current context.
+Read the file again only if its contents are unavailable
+in the current context or the file may have changed.
+
 The workflow requires a log of each executed instruction
 and its result at the end of each role.
 

@@ -7,7 +7,7 @@ Gotham is a repository of reusable AI development procedures.
 - workflow/init.md defines execution and procedure resolution.
 - workflow/Roles/Order.md defines role order.
 - workflow/Roles/ contains role entry points.
-- workflow/Documents/ contains task document procedures.
+- workflow/Documents/ contains task and project documentation procedures.
 - workflow/Wayne/ contains technical challenge and finding validation.
 - workflow/Owner/ contains owner decision procedures.
 - workflow/Execution/ contains role and agent transitions.
@@ -15,8 +15,5 @@ Gotham is a repository of reusable AI development procedures.
 - workflow/Analysis/ contains investigation and verification procedures.
 - environments/ contains environment-specific procedure overrides.
 - workflow/Onboarding.md establishes project-specific documentation and instructions.
-
-Projects own their .gotham/ instructions and .docs/ task artifacts.
-Logical `[workflow]` references resolve against the project, environment and
-Gotham workflow roots, in that order. `[project]` and `[operating]` refer to
-the target project and task directory.
+- .gotham/ contains Gotham's project-specific instructions.
+- .docs/ contains Gotham's project documentation and task records.

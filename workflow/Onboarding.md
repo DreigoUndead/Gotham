@@ -12,11 +12,20 @@
 
 - Execute: [workflow]/Owner/GrillMe.md
 
-- Do: Prepare changes to establish [project]/README.md, [project]/.docs/architecture/overview.md,
-      [project]/.docs/routine/, [project]/.docs/changes/current/, [project]/.docs/changes/implemented/,
-      [project]/.gotham/project.md, [project]/.gotham/finalize.md, [project]/AGENTS.md as the Gotham workflow
-      entry point, and required workflow procedure overrides.
-      Follow [workflow]/Standart.md for workflow procedures and overrides.
+- Read: [workflow]/Documents/Guidelines.md
+- Read: [workflow]/Standart.md
+
+- Do: Prepare [project]/README.md.
+- Do: Prepare [project]/.docs/architecture/Overall.md.
+- Do: Prepare relevant architecture documents.
+- Do: Prepare [project]/.docs/routine/ and relevant routine documents.
+- Do: Prepare [project]/.docs/changes/current/ and
+      [project]/.docs/changes/implemented/.
+
+- Do: Prepare [project]/.gotham/project.md.
+- Do: Prepare [project]/.gotham/finalize.md.
+- Do: Prepare [project]/AGENTS.md as the Gotham workflow entry point.
+- Do: Prepare required workflow procedure overrides.
 
 - Do: Present the proposed onboarding changes to the owner.
 - Do: Obtain owner approval.

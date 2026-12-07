@@ -16,7 +16,11 @@ The problem being solved and expected benefit.
 
 ## Where
 Relevant components, their responsibilities, existing
-functionality and related documentation.
+functionality.
+
+## Documentation
+References to relevant architecture documents and
+applicable routines identified during Scope.
 
 ## Requirements
 Agreed requirements, constraints and owner decisions.

@@ -1,17 +1,12 @@
 # Scope
 
-- Ask: Do you know the project's purpose?
-    - No:
-        - Read: [project]/README.md
+- Read: [project]/README.md
+- Read: [project]/.docs/architecture/Overall.md
 
-- Ask: Do you know the project's architecture?
-    - No:
-        - Read: [project]/.docs/architecture/overview.md
-
-- Do: Search [project]/.docs/architecture/ for task-relevant documents.
+- Do: Identify task-relevant documents by filename in [project]/.docs/architecture/.
 - Read: Relevant documents.
 
-- Do: Search [project]/.docs/routine/ for task-relevant routines.
+- Do: Identify task-relevant routines by filename in [project]/.docs/routine/.
 - Read: Relevant routines.
 
 - Do: Search [project]/.docs/changes/implemented/ for related changes.
