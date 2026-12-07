@@ -4,11 +4,11 @@
 - Do: Add or update tests to cover changed behavior.
 - Do: Add regression tests for identified defects where possible.
 
-- Ask: Can the project be built in the current environment?
+- Ask: Can the project be built in the test workspace?
     - Yes:
         - Do: Build the project.
 
-- Do: Execute relevant automated tests supported by the current environment.
+- Do: Execute relevant automated tests in the test workspace.
 
 - While: Unclassified failures or failures that require correction remain.
     - Execute: [workflow]/Analysis/Debug.md

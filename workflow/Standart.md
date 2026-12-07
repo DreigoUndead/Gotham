@@ -76,8 +76,12 @@ Use logical path roots for file references.
 ## Content
 
 - Give each procedure one responsibility.
+- Do not create a separate procedure for a single instruction
+  unless it provides an override point or is reused.
 - Keep instructions concise and unambiguous.
 - Use existing procedures instead of duplicating logic.
+- Use executable scripts for deterministic operations
+  instead of repeating their implementation in instructions.
 - Reuse previously collected information.
 - Avoid unnecessary research and verification.
 - Define questions using meaningful and observable criteria.
@@ -87,10 +91,14 @@ Use logical path roots for file references.
 - Avoid mutable variables and explicit execution state management.
 - Keep project-specific instructions in project overrides.
 - Keep environment-specific instructions in environment overrides.
+- Keep tool selection in Workspace.md.
 - Use [workflow]/Documents/Changes.md to record meaningful changes and decisions.
 - Use existing escalation and approval procedures.
 - Do not duplicate global execution rules.
 - Do not introduce unnecessary abstractions or defensive instructions.
+- Before presenting proposed workflow changes to the owner,
+  execute [workflow]/Wayne/Alfred.md and correct confirmed
+  findings that do not require an owner decision.
 
 ## Templates
 

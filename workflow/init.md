@@ -2,8 +2,15 @@
 
 ## Execution
 
-Execute instructions in order.
+Execute the workflow as an application.
+Execute instructions in order, one at a time.
 Execute only matching branches.
+
+The workflow requires a log of each executed instruction
+and its result at the end of each role.
+
+Do not perform actions outside the workflow unless
+the owner explicitly requests additional actions.
 Return to the caller when a procedure completes.
 End execution terminates the entire execution.
 
@@ -11,12 +18,9 @@ Resolve unsuccessful actions and unknown decisions
 unless explicitly handled.
 Wait for required owner decisions.
 
-Record findings in the current procedure.
-Present results in the specified output format.
-
 Execute [workflow]/Owner/Escalate.md before changing approved
 requirements, design, guarantees or verification,
-or when an obstacle prevents meaningful progress.
+or when the workflow or another obstacle prevents meaningful progress.
 
 ## Paths
 
@@ -36,8 +40,8 @@ Reuse this information throughout execution.
 ## Initialization
 
 - Do: Identify the target project and execution environment.
-- Do: Use connected Git tools for supported operations when available.
 - Do: Identify available workflow overrides.
+- Read: [workflow]/Workspace.md
 
 - Ask: Does [project]/.docs/ exist?
     - No:

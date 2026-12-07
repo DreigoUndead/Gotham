@@ -6,7 +6,8 @@
     - No:
         - Do: Ask the owner to provide relevant documentation.
 
-- Do: Identify project-specific tools, build procedures, verification procedures and finalization requirements.
+- Do: Identify suitable work and test workspaces,
+      build procedures, verification procedures and finalization requirements.
 - Do: Identify required workflow procedure overrides.
 
 - Execute: [workflow]/Owner/GrillMe.md

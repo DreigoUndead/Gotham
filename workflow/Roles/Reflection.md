@@ -2,7 +2,7 @@
 
 - Read: [operating]/steps.md
 - Read: [operating]/changes.md if present.
-- Do: Review execution history where available.
+- Do: Analyze recorded workflow execution results.
 
 - Ask: Did the workflow cause unnecessary work, context consumption or repeated investigations?
     - Yes:
@@ -31,5 +31,6 @@
     - Do: Recommend an improvement.
 
 - Do: Write findings and recommendations to [operating]/reflection.md.
-- Do: Persist [operating]/reflection.md according to project instructions.
 - Do: Present the recommendations to the owner.
+      Do not apply recommendations without owner approval.
+- Execute: [workflow]/Repository/Commit.md

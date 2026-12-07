@@ -8,7 +8,7 @@
 
 - Ask: Are there unresolved technical questions?
     - Yes:
-        - Do: Research them.
+        - Execute: [workflow]/Roles/Research.md
 
 - Do: Design the required code changes.
 

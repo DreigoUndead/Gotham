@@ -7,7 +7,7 @@
 - Ask: Is live application testing applicable after any escalation?
     - Yes:
         - Do: Identify scenarios covering the acceptance criteria and affected existing functionality.
-        - Do: Start the application in the test environment.
+        - Do: Start the application in the test workspace.
         - Do: Execute the scenarios using the running application.
 
         - Ask: Are there problems?
