@@ -4,21 +4,44 @@
     - Execute: "[workflow]/Owner/GrillMe.yaml"
 - Do: "Identify information sources relevant to the request."
   Options: ["Complete", "Already established", "Fail"]
+- If: "executionAvailable = true"
+  Yes:
+    - Ask: "Does the research require local execution?"
+      Options: ["Yes", "No"]
+      Yes:
+        - If: "branch = #undefined"
+          Yes:
+            - Execute: "[workflow]/Repository/CreateBranch.yaml"
+              Set: "researchBranch"
+            - Set: "branch"
+              Value: "[researchBranch]"
+        - Ask: "Does the research require starting an application instance?"
+          Options: ["Yes", "No"]
+          Yes:
+            - Execute: "[workflow]/Execution/Run.yaml"
+              Set: "researchInstance"
 - Do: "Investigate the research questions."
 - Do: "Evaluate the reliability of the evidence."
+- If: "researchInstance != #undefined"
+  Yes:
+    - Execute: "[workflow]/Execution/Cleanup.yaml"
+      Arguments: "[researchInstance]"
 - Ask: "Was the answer found in project documentation?"
-  Options: ["Yes","No","Unknown"]
+  Options: ["Yes","No"]
   No:
     - Read: "[workflow]/Documents/Guidelines.md"
     - Ask: "Should this information be present in project documentation?"
-      Options: ["Yes","No","Unknown"]
+      Options: ["Yes","No"]
       Yes:
-        - Ask: "Is Research executed as part of a change task?"
-          Options: ["Yes","No","Unknown"]
+        - If: "operating != #undefined"
           Yes:
             - Do: "Update or create the relevant documentation."
           No:
             - Do: "Include recommended documentation changes in the findings."
+- If: "researchBranch != #undefined"
+  Yes:
+    - Execute: "[workflow]/Repository/RemoveBranch.yaml"
+      Arguments: "[researchBranch]"
 - Set: "result"
   Question: "Provide findings, supporting evidence and uncertainties."
 - Return: "result"

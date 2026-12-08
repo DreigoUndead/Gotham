@@ -1,7 +1,5 @@
 - Set: "role"
   Value: "Design"
-- Set: "nextRole"
-  Value: "PlanReview"
 - Print: "Step [step] — [role]"
 - Do: "Identify relevant code elements and their relationships."
   Options: ["Complete", "Already established", "Fail"]
@@ -24,3 +22,4 @@
         - Do: "Address confirmed findings."
 - Execute: "[workflow]/Documents/Design.yaml"
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: "PlanReview"

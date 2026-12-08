@@ -1,15 +1,15 @@
 - Execute: "[workflow]/Repository/Commit.yaml"
-- Print: "Next role: [nextRole]"
+- Print: "Next role: [arguments]"
 - Ask: "Would independent judgment materially improve the next role's result?"
-  Options: ["Yes","No","Unknown"]
+  Options: ["Yes","No"]
   Yes:
     - Execute: "[workflow]/Execution/Handoff.yaml"
-      Arguments: "[nextRole]"
+      Arguments: "[arguments]"
 - Ask: "Does the accumulated context contain substantial information irrelevant to the next role?"
-  Options: ["Yes","No","Unknown"]
+  Options: ["Yes","No"]
   Yes:
     - Execute: "[workflow]/Execution/Handoff.yaml"
-      Arguments: "[nextRole]"
+      Arguments: "[arguments]"
 - Set: "step"
   Value: "[step] + 1"
-- Execute: "[workflow]/Roles/[nextRole].yaml"
+- Execute: "[workflow]/Roles/[arguments].yaml"

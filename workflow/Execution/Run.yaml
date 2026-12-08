@@ -1,0 +1,4 @@
+- Do: "Start the application from the operating branch's worktree with isolated runtime resources."
+- Set: "instance"
+  Value: "Started"
+- Return: "instance"

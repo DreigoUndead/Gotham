@@ -11,7 +11,7 @@ Start the [Gotham console](https://github.com/DreigoUndead/Mezhs/blob/gotham-con
 
     Gotham.exe Start
 
-Provide the physical Gotham repository root or the raw HTTP(S) content root for the intended workflow branch, the project workflow override directory and the environment. The console loads `[workflow]/init.yaml`.
+Provide the physical Gotham repository root or the raw HTTP(S) content root for the intended workflow branch, the project workflow override directory and the environment. The console loads `[workflow]/global.yaml`, establishes execution availability and runs the selected entry point (default `init.yaml`).
 
 Execute the instruction presented by the console. Use `Gotham.exe Response "1"` for numbered options, `Gotham.exe Response "value"` for free-text values and `Gotham.exe Response "1" "Result description."` for Do outcomes.
 
@@ -54,9 +54,10 @@ which take precedence over default Gotham procedures. The console resolves
 `[workflow]` references against these three roots.
 
 `[project]` and `[operating]` refer to the target project and task directory.
-Project-specific executable overrides must use YAML paths corresponding to the
-default procedure paths. Project-specific finalization is
+Project-specific overrides use paths corresponding to the default YAML procedures or Bash scripts. Project-specific finalization is
 `[project]/.gotham/finalize.yaml`; it returns the operating branch for Reflection.
+
+Task branches own worktrees under `.gotham/worktrees/`. Bash scripts create and remove them; project overrides can explicitly call the default scripts through `[workflowRoot]/workflow/`. Application startup and cleanup are shared procedure override points, independent of branch worktrees.
 
 Markdown documents are read-only guidance or templates. They are not executable procedures.
 The Markdown workflow remains available on main until this migration is approved.

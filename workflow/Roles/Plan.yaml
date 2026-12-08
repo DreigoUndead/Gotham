@@ -1,7 +1,5 @@
 - Set: "role"
   Value: "Plan"
-- Set: "nextRole"
-  Value: "Design"
 - Print: "Step [step] — [role]"
 - Execute: "[workflow]/Analysis/Scope.yaml"
 - Execute: "[workflow]/Analysis/Sanity.yaml"
@@ -15,3 +13,4 @@
   Value: "[project]/.docs/changes/current/[taskName]"
 - Execute: "[workflow]/Documents/Specification.yaml"
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: "Design"

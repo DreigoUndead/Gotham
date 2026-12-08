@@ -23,7 +23,7 @@ Use the same YAML procedure format in the Gotham console and in manual execution
 - Loop repeats the nearest enclosing instruction.
 - Read loads a document.
 - Print supplies context without requiring a response. Use Print for tool-selection guidance and other instructions that do not require a separate execution result.
-- Execute calls a YAML procedure, with optional Arguments and a Set return target.
+- Execute calls a YAML procedure or runs a Bash (.sh) script, with optional scalar or sequence Arguments and a Set return target. Scripts are resolved like YAML, run from their text through standard input with separate arguments, and report stdout, stderr and exit code. Set captures stdout on success. A script failure produces Fail.
 - Return leaves the current procedure and can return a named variable.
 - End terminates the entire execution.
 - Export writes the application's unexported execution results to a local Markdown file. Heading and Details supply optional metadata. Use it only when gothamConsole is true.
@@ -44,7 +44,7 @@ Use Do for obtaining owner decisions. Use Read for known required files.
 Use Do for optional or dynamically discovered files.
 Use Ask and Loop for repeated work.
 
-The init procedure defines inherited Global outcome handlers.
+The global.yaml procedure defines inherited Global outcome handlers and executes the selected entryPoint.
 Local result branches override inherited handlers.
 
 ### Paths and variables
@@ -53,8 +53,10 @@ Local result branches override inherited handlers.
 - [project] is the target project root.
 - [gothamConsole] is true when the application executes the workflow and false during manual execution. Use If to skip work already performed by the application; do not ask for this value.
 - [operating] is the current task directory or archived task directory after finalization.
+- executionAvailable indicates whether local execution is available. Workspace.yaml establishes it once.
+- A task branch owns its worktree at .gotham/worktrees/<branch>. The branch lifecycle creates and removes it. Pull and push the operating branch explicitly; do not switch a shared checkout.
 
-Use bracketed references for substitution. Missing values are #undefined. Variables are local to the procedure and visible to descendant procedures.
+Use bracketed references for substitution. An explicit comparison with #undefined checks whether a value is missing. For other required references, obtain the missing value, retain it for the execution, and resume the interrupted instruction. Variables are local to the procedure and visible to descendant procedures. Arguments belong to the called procedure.
 Use Arguments and Return with Set to transfer values between procedures.
 
 Record each executed instruction and its result in change tasks. The shared
@@ -75,6 +77,9 @@ pending changes. Preserve existing records across roles and handoffs.
 - Separate independent decisions. Combine analytical operations that contribute to one decision. Request intermediate results only when they control execution or are independently required.
 - Avoid unnecessary research and verification.
 - Define questions using meaningful and observable criteria.
+- Specify an Unknown outcome only when uncertainty is a valid result and requires different processing.
+- Do not request separate recording of information already contained in workflow execution results.
+- When a separate record is required, specify its destination and purpose.
 - Ensure loops have achievable termination conditions.
 - Describe required behavior rather than implementation details.
 - Refer to established entities by meaningful names.

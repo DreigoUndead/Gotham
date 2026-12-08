@@ -2,29 +2,23 @@
   Options: ["Yes", "No"]
   Yes:
     - Do: "Identify relevant automated tests. Add or update tests to cover changed behavior and identified defects."
-- Do: "Build the project in the test workspace if possible."
-  Options: ["Complete", "Unavailable", "Build failed"]
-- Do: "Execute relevant automated tests that can run in the test workspace."
-- Ask: "Do unclassified failures or failures that require correction remain?"
-  Options: ["Yes","No","Unknown"]
+- If: "executionAvailable = true"
   Yes:
-    - Execute: "[workflow]/Analysis/Debug.yaml"
-    - Ask: "Is the failure caused by the task changes?"
-      Options: ["Yes","No","Unknown"]
+    - Do: "Build the project if required and execute relevant automated tests in the operating branch's worktree. Do not execute tests whose prerequisites failed."
+      Options: ["Complete", "Verification failed", "Unavailable"]
+    - Ask: "Do unclassified verification failures or failures that require correction remain?"
+      Options: ["Yes","No"]
       Yes:
-        - Do: "Correct the identified problem."
-        - Do: "Add regression tests where possible."
-        - Do: "Repeat affected verification."
-      No:
-        - Do: "Record the failure and supporting evidence."
-        - Ask: "Does the failure prevent required verification?"
-          Options: ["Yes","No","Unknown"]
+        - Execute: "[workflow]/Analysis/Debug.yaml"
+        - Ask: "Is the failure caused by the task changes?"
+          Options: ["Yes","No"]
           Yes:
-            - Execute: "[workflow]/Owner/Escalate.yaml"
-        - Do: "Record the disposition of the failure. Do not repeat its investigation without new evidence."
-    - Loop
-- Ask: "Does unavailable build or test capability prevent required verification?"
-  Options: ["Yes","No","Unknown"]
+            - Do: "Correct the identified problem and add regression tests where possible."
+            - Do: "Repeat affected verification."
+              Options: ["Complete", "Verification failed", "Unavailable"]
+        - Loop
+- Ask: "Does incomplete verification prevent acceptance?"
+  Options: ["Yes","No"]
   Yes:
     - Execute: "[workflow]/Owner/Escalate.yaml"
 - Set: "result"

@@ -1,7 +1,5 @@
 - Set: "role"
   Value: "Development"
-- Set: "nextRole"
-  Value: "Testing"
 - Print: "Step [step] — [role]"
 - Do: "Implement the approved design."
 - Execute: "[workflow]/Wayne/Joker.yaml"
@@ -16,3 +14,4 @@
   Yes:
     - Execute: "[workflow]/Documents/Changes.yaml"
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: "Testing"

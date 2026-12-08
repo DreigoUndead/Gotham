@@ -1,7 +1,5 @@
 - Set: "role"
   Value: "PlanReview"
-- Set: "nextRole"
-  Value: "Development"
 - Print: "Step [step] — [role]"
 - Do: "Validate the architecture resulting from the proposed design against the specification and source code."
 - Execute: "[workflow]/Wayne/Batman.yaml"
@@ -27,3 +25,4 @@
       Arguments: "PlanReview"
 - Execute: "[workflow]/Owner/Approval.yaml"
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: "Development"

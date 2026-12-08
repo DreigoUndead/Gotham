@@ -1,7 +1,5 @@
 - Set: "role"
   Value: "CodeReview"
-- Set: "nextRole"
-  Value: "Finalize"
 - Print: "Step [step] — [role]"
 - Do: "Review the resulting implementation against the specification and approved design."
 - Execute: "[workflow]/Wayne/Batman.yaml"
@@ -41,3 +39,4 @@
 - Execute: "[workflow]/Documents/Update.yaml"
 - Execute: "[workflow]/Owner/Approval.yaml"
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: "Finalize"

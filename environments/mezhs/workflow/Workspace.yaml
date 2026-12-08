@@ -1,6 +1,4 @@
-- Ask: "Can you inspect and edit files in the target repository without using the MEŽS shell?"
-  Options: ["Yes", "No"]
-  Yes:
-    - Print: "Prefer these tools over the MEŽS shell."
-
-- Print: "Use the MEŽS shell for building, testing and operations not supported by other available tools."
+- Set: "executionAvailable"
+  Value: "true"
+- Print: "Prefer internal GitHub tools when available. Pull the operating branch into its worktree when local execution is required."
+- Return: "executionAvailable"

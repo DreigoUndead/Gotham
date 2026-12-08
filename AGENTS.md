@@ -12,5 +12,7 @@
     - Identify the target project, Gotham repository root and environment.
     - Set [project] to the target project root, [environment] to the selected environment or other, [workflowRoot] to the selected Gotham repository root and [projectWorkflowRoot] to the optional project override directory.
     - Resolve [workflow] using the first matching file in the project override directory, Gotham/environments/[environment]/workflow/, and Gotham/workflow/ in that order. Omit an empty project override.
-    - Execute [workflow]/init.yaml, or the owner-selected entry point, as an application, one instruction at a time, following the YAML control flow and inherited outcome handlers. Record each executed instruction and its result.
-- For manual project setup, initialize the same path roots and execute [workflow]/Onboarding.yaml.
+    - Set entryPoint to init.yaml or the owner-selected relative YAML entry point. Execute [workflow]/global.yaml as an application, one instruction at a time, following the YAML control flow and inherited outcome handlers. Record each executed instruction and its result.
+    - For Execute of a .sh file, resolve the script like YAML and run its text with Bash (Git Bash on Windows), passing arguments individually. Record stdout, stderr and exit code, apply Set on success and the Fail handler on failure.
+    - Obtain missing required variable values and resume the interrupted instruction; preserve explicit #undefined checks.
+- For manual project setup, initialize the same path roots, set entryPoint to Onboarding.yaml and execute [workflow]/global.yaml.
