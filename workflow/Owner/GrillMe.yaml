@@ -8,8 +8,5 @@
   Options: ["Yes", "No"]
   Yes:
     - Read: "[workflow]/Templates/GrillMe.md"
-    - Do: "Present the most consequential question using the supplied format."
-    - Do: "Obtain the owner's answer."
-    - Do: "Clarify the answer if it is ambiguous or incomplete."
-    - Do: "Evaluate remaining questions in light of the answer."
+    - Do: "Present the most consequential unresolved question using the supplied format and obtain an unambiguous owner decision."
     - Loop
