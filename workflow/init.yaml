@@ -51,14 +51,14 @@ Instructions:
       - Set: "assignedRole"
         Question: "What is the assigned role from the handoff prompt?"
         Options: ["Plan","Design","PlanReview","Development","Testing","CodeReview","Finalize","Reflection"]
-      - Set: "step"
-        Question: "What is the step number from the handoff prompt?"
       - Set: "operating"
         Value: "[project]/.docs/changes/current/[taskName]"
       - If: "assignedRole = Reflection"
         Yes:
           - Set: "operating"
             Value: "[project]/.docs/changes/implemented/[taskName]"
+      - Set: "step"
+        Question: "What is the assigned step number? If not specified, establish it from [operating]/steps.md. Use the assigned role number if it cannot be established."
       - Read: "[operating]/specification.md"
       - Do: "Read [operating]/design.md if present."
         Options: ["Complete", "Already established", "Fail"]
