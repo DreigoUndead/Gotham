@@ -4,32 +4,33 @@
   Value: "CodeReview"
 - Print: "Step [step] — [role]"
 - Ask: "Is live application testing applicable to this task?"
-  Options: ["Yes","No","Unknown"]
+  Options: ["Yes", "No", "Unknown"]
   No:
     - Execute: "[workflow]/Owner/Escalate.yaml"
-- Ask: "Is live application testing applicable after any escalation?"
+    - Ask: "Has the owner approved omitting live application testing?"
+      Options: ["Yes", "No"]
+      Yes:
+        - Execute: "[workflow]/Execution/RoleSwitch.yaml"
+        - Return
+    - Loop
+- Do: "Identify scenarios covering the acceptance criteria and affected existing functionality."
+  Options: ["Complete", "Already established", "Fail"]
+- Do: "Start the application in the test workspace."
+- Do: "Execute the scenarios using the running application."
+- Ask: "Are there problems?"
   Options: ["Yes","No","Unknown"]
   Yes:
-    - Do: "Identify scenarios covering the acceptance criteria and affected existing functionality."
-      Options: ["Complete", "Already established", "Fail"]
-    - Do: "Start the application in the test workspace."
-    - Do: "Execute the scenarios using the running application."
-    - Ask: "Are there problems?"
-      Options: ["Yes","No","Unknown"]
-      Yes:
-        - Execute: "[workflow]/Analysis/Debug.yaml"
-        - Do: "Correct the identified problems."
-        - Execute: "[workflow]/Analysis/AutomatedTests.yaml"
-    - Ask: "Were any corrections made or decisions accepted?"
-      Options: ["Yes","No","Unknown"]
-      Yes:
-        - Execute: "[workflow]/Documents/Changes.yaml"
-    - Ask: "Do the corrections require further live verification?"
-      Options: ["Yes","No","Unknown"]
-      Yes:
-        - Execute: "[workflow]/Repository/Commit.yaml"
-        - Execute: "[workflow]/Execution/Handoff.yaml"
-          Arguments: "Testing"
-  No:
-    - Do: "Require explicit owner approval before omitting live application testing."
+    - Execute: "[workflow]/Analysis/Debug.yaml"
+    - Do: "Correct the identified problems."
+    - Execute: "[workflow]/Analysis/AutomatedTests.yaml"
+- Ask: "Were any corrections made or decisions accepted?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Documents/Changes.yaml"
+- Ask: "Do the corrections require further live verification?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Repository/Commit.yaml"
+    - Execute: "[workflow]/Execution/Handoff.yaml"
+      Arguments: "Testing"
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
