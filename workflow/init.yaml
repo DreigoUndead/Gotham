@@ -17,10 +17,16 @@ Instructions:
     Yes:
       - Do: "Identify available workflow overrides."
   - Execute: "[workflow]/Workspace.yaml"
-  - Ask: "Does [project]/.docs/ exist?"
-    Options: ["Yes","No","Unknown"]
+  - If: "gothamConsole = true"
+    Yes:
+      - If: "Exists([project]/.docs/)"
+        No:
+          - Execute: "[workflow]/Onboarding.yaml"
     No:
-      - Execute: "[workflow]/Onboarding.yaml"
+      - Ask: "Does [project]/.docs/ exist?"
+        Options: ["Yes","No","Unknown"]
+        No:
+          - Execute: "[workflow]/Onboarding.yaml"
   - Read: "[project]/.gotham/project.md"
   - Print: "Apply other project instructions referenced by [project]/AGENTS.md without restarting Gotham."
   - Ask: "What type of task is this?"

@@ -11,5 +11,5 @@
     - Execute: "[workflow]/Execution/Handoff.yaml"
       Arguments: "[nextRole]"
 - Set: "step"
-  Question: "Increment current step [step] by one. Return the new step number."
+  Value: "[step] + 1"
 - Execute: "[workflow]/Roles/[nextRole].yaml"

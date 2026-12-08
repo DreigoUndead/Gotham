@@ -1,7 +1,7 @@
 - Set: "assignedRole"
   Value: "[arguments]"
 - Set: "nextStep"
-  Question: "Increment current step [step] by one. Return the new step number."
+  Value: "[step] + 1"
 - Print: "Handoff prompt:\n[taskName] - [assignedRole] - #[nextStep]\nRepository: [repository]\nOperating branch: [branch]"
 - Do: "Create a new independent agent using available capabilities and the supplied handoff prompt."
 - Ask: "Was the new agent created?"

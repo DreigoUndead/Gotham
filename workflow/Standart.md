@@ -18,8 +18,8 @@ Use the same YAML procedure format in the Gotham console and in manual execution
 
 - Do requests an action and a result description.
 - Ask requests a decision. Specify meaningful Options and use outcome names as branch keys.
-- Set assigns a Value or requests a value with Question and optional Options.
-- If compares a variable with a literal using = or !=.
+- Set assigns a Value or requests a value with Question and optional Options. A scalar Value can use integer + or - with spaces around the operator (for example, "[step] + 1").
+- If compares a variable with a literal using = or !=, or checks a local file or directory using Exists(path). Exists does not inspect remote repository or Git branch state.
 - Loop repeats the nearest enclosing instruction.
 - Read loads a document.
 - Print supplies context without requiring a response. Use Print for tool-selection guidance and other instructions that do not require a separate execution result.
