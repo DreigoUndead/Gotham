@@ -2,11 +2,9 @@
   Options: ["Yes", "No"]
   Yes:
     - Do: "Identify relevant automated tests. Add or update tests to cover changed behavior and identified defects."
-- Ask: "Can the project be built in the test workspace?"
-  Options: ["Yes","No","Unknown"]
-  Yes:
-    - Do: "Build the project."
-- Do: "Execute relevant automated tests in the test workspace."
+- Do: "Build the project in the test workspace if possible."
+  Options: ["Complete", "Unavailable", "Build failed"]
+- Do: "Execute relevant automated tests that can run in the test workspace."
 - Ask: "Do unclassified failures or failures that require correction remain?"
   Options: ["Yes","No","Unknown"]
   Yes:
