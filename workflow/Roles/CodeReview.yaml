@@ -16,7 +16,7 @@
       No:
         - Do: "Correct the identified problem."
     - Loop
-- Do: "Synchronize the operating branch with main."
+- Do: "Synchronize the operating branch with main or the base branch specified by the owner."
 - Ask: "Were code changes made?"
   Options: ["Yes","No","Unknown"]
   Yes:
