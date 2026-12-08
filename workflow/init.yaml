@@ -48,6 +48,8 @@ Instructions:
         Question: "What is the repository from the handoff prompt?"
       - Set: "branch"
         Question: "What is the operating branch from the handoff prompt?"
+      - Do: "Locate branch [branch] in repository [repository] and ensure subsequent file operations use this branch."
+        Options: ["Complete", "Already established", "Fail"]
       - Set: "assignedRole"
         Question: "What is the assigned role from the handoff prompt?"
         Options: ["Plan","Design","PlanReview","Development","Testing","CodeReview","Finalize","Reflection"]
