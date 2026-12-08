@@ -7,7 +7,7 @@
   Yes:
     - Do: "Discuss findings with the owner."
 - Ask: "Are there unresolved requirements or assumptions?"
-  Options: ["Yes","No","Unknown"]
+  Options: ["Yes", "No"]
   Yes:
     - Execute: "[workflow]/Owner/GrillMe.yaml"
 - Ask: "Are there substantial risks?"

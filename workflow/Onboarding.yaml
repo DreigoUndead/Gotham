@@ -1,10 +1,13 @@
 - Do: "Investigate the existing project structure, documentation, architecture and development practices."
+  Options: ["Complete", "Already established", "Fail"]
 - Ask: "Is existing project documentation available?"
   Options: ["Yes","No","Unknown"]
   No:
     - Do: "Ask the owner to provide relevant documentation."
 - Do: "Identify suitable work and test workspaces, build procedures, verification procedures and finalization requirements."
+  Options: ["Complete", "Already established", "Fail"]
 - Do: "Identify required workflow procedure overrides."
+  Options: ["Complete", "Already established", "Fail"]
 - Execute: "[workflow]/Owner/GrillMe.yaml"
 - Read: "[workflow]/Documents/Guidelines.md"
 - Read: "[workflow]/Standart.md"

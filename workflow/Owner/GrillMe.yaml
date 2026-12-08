@@ -2,9 +2,10 @@
   Yes:
     - Print: "Arguments: [arguments]"
 - Do: "Identify unresolved questions and ambiguous decisions."
+  Options: ["Complete", "Already established", "Fail"]
 - Do: "Resolve questions using available project information."
 - Ask: "Do unresolved questions requiring an owner decision remain?"
-  Options: ["Yes","No","Unknown"]
+  Options: ["Yes", "No"]
   Yes:
     - Read: "[workflow]/Templates/GrillMe.md"
     - Do: "Present the most consequential question using the supplied format."

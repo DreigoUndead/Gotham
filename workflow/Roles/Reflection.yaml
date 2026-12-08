@@ -7,6 +7,7 @@
   No:
     - Read: "[operating]/steps.md"
 - Do: "Read [operating]/changes.md if present."
+  Options: ["Complete", "Already established", "Fail"]
 - Do: "Analyze recorded workflow execution results."
 - Ask: "Did the workflow cause unnecessary work, context consumption or repeated investigations?"
   Options: ["Yes","No","Unknown"]

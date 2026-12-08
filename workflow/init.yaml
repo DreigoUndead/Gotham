@@ -12,10 +12,12 @@ Global:
         - Loop
 Instructions:
   - Print: "Apply explicit owner instructions. Execute workflow instructions in order, one at a time. Execute only matching branches. Resolve unsuccessful actions and unknown decisions. Wait for required owner decisions. Escalate before changing approved requirements, design, guarantees or verification, or when an obstacle prevents meaningful progress. Do not act outside the workflow unless the owner explicitly requests it."
+  - Print: "Use Already established only when current knowledge or evidence satisfies the information-gathering instruction. Report the established information and supporting evidence. If it is outdated, incomplete or unavailable, perform the work. Do not use knowledge reuse to omit required evaluations, actions or verification."
   - Print: "Project: [project]\nEnvironment: [environment]\nWorkflow roots in precedence order: [workflow]"
   - If: "gothamConsole != true"
     Yes:
       - Do: "Identify available workflow overrides."
+        Options: ["Complete", "Already established", "Fail"]
   - Execute: "[workflow]/Workspace.yaml"
   - If: "gothamConsole = true"
     Yes:
@@ -39,6 +41,7 @@ Instructions:
       - If: "gothamConsole != true"
         Yes:
           - Do: "Identify the task, repository, operating branch, assigned role and step number from the handoff prompt."
+            Options: ["Complete", "Already established", "Fail"]
       - Set: "taskName"
         Question: "What is the task name from the handoff prompt?"
       - Set: "repository"
@@ -58,6 +61,7 @@ Instructions:
             Value: "[project]/.docs/changes/implemented/[taskName]"
       - Read: "[operating]/specification.md"
       - Do: "Read [operating]/design.md if present."
+        Options: ["Complete", "Already established", "Fail"]
       - Execute: "[workflow]/Roles/[assignedRole].yaml"
     Bug fix:
       - Set: "step"

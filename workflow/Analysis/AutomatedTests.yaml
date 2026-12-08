@@ -1,4 +1,5 @@
 - Do: "Identify automated tests relevant to the changes."
+  Options: ["Complete", "Already established", "Fail"]
 - Do: "Add or update tests to cover changed behavior."
 - Do: "Add regression tests for identified defects where possible."
 - Ask: "Can the project be built in the test workspace?"

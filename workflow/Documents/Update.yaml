@@ -1,5 +1,6 @@
 - Read: "[workflow]/Documents/Guidelines.md"
 - Do: "Identify project documentation affected by the task."
+  Options: ["Complete", "Already established", "Fail"]
 - Do: "Update affected documents."
 - Do: "Correct outdated documentation identified during the task."
 - Ask: "Is this task covered by an existing routine?"
