@@ -1,3 +1,6 @@
-- Print: "Use internal Git tools if they provide access to the project repository. Otherwise, use Git through the MEŽS shell."
-- Print: "Use the MEŽS shell for building and testing the application."
-- Print: "Use the MEŽS shell for operations not supported by other available tools."
+- Ask: "Can you inspect and edit files in the target repository without using the MEŽS shell?"
+  Options: ["Yes", "No"]
+  Yes:
+    - Print: "Prefer these tools over the MEŽS shell."
+
+- Print: "Use the MEŽS shell for building, testing and operations not supported by other available tools."
