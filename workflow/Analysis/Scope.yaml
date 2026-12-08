@@ -1,14 +1,11 @@
 - Read: "[project]/README.md"
 - Read: "[project]/.docs/architecture/Overall.md"
-- Do: "Identify task-relevant documents by filename in [project]/.docs/architecture/."
-  Options: ["Complete", "Already established", "Fail"]
-- Do: "Read relevant documents."
-  Options: ["Complete", "Already established", "Fail"]
-- Do: "Identify task-relevant routines by filename in [project]/.docs/routine/."
-  Options: ["Complete", "Already established", "Fail"]
-- Do: "Read relevant routines."
-  Options: ["Complete", "Already established", "Fail"]
-- Do: "Search [project]/.docs/changes/implemented/ for related changes."
-  Options: ["Complete", "Already established", "Fail"]
-- Do: "Read relevant specifications."
-  Options: ["Complete", "Already established", "Fail"]
+
+- Do: "Identify and read relevant architecture documentation in [project]/.docs/architecture/."
+
+- Do: "Identify and read applicable routines in [project]/.docs/routine/."
+
+- Ask: "Would previous change specifications provide additional information necessary for this task?"
+  Options: ["Yes", "No"]
+  Yes:
+    - Do: "Find and read relevant parts of previous change specifications in [project]/.docs/changes/implemented/."
