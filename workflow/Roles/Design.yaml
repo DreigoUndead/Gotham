@@ -17,6 +17,9 @@
   Options: ["Yes","No","Unknown"]
   Yes:
     - Execute: "[workflow]/Wayne/Robin.yaml"
-    - Do: "Address confirmed findings."
+    - Ask: "Are there confirmed findings?"
+      Options: ["Yes", "No"]
+      Yes:
+        - Do: "Address confirmed findings."
 - Execute: "[workflow]/Documents/Design.yaml"
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"

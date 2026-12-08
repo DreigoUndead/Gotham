@@ -1,36 +1,43 @@
-- Ask: "Does any existing or proposed logic, state or abstraction introduce complexity that is unnecessary to satisfy established requirements?"
-  Options: ["Yes","No","Unknown"]
-  Yes:
-    - Do: "Record finding."
-- Ask: "Does implementing a specialized requirement or adding another implementation reveal a missing or insufficient abstraction in shared functionality?"
-  Options: ["Yes","No","Unknown"]
-  Yes:
-    - Do: "Record finding."
-- Ask: "Does a recurring responsibility require explicit management when it could be autonomous and transparent to the code that benefits from it?"
-  Options: ["Yes","No","Unknown"]
-  Yes:
-    - Do: "Record finding."
-- Ask: "Is functionality unnecessarily coupled to its specific use case when it could be isolated and made reusable without introducing unnecessary complexity?"
-  Options: ["Yes","No","Unknown"]
-  Yes:
-    - Do: "Record finding."
-- Ask: "Does an existing mechanism already solve the problem we are attempting to solve?"
-  Options: ["Yes","No","Unknown"]
-  Yes:
-    - Do: "Record finding."
-- Ask: "Does any component contain logic that belongs to another component?"
-  Options: ["Yes","No","Unknown"]
-  Yes:
-    - Do: "Record finding."
-- Ask: "Do implementations violate the guarantees of their shared abstraction or require special handling by their consumers?"
-  Options: ["Yes","No","Unknown"]
-  Yes:
-    - Do: "Record finding."
-- Ask: "Are there findings?"
-  Options: ["Yes","No","Unknown"]
+- Print: "Evaluate the resulting architecture within the current review scope."
+
+- Ask: "Does the resulting architecture contain logic, state or abstractions that are unnecessary to satisfy established requirements?"
+  Options: ["Yes", "No"]
   Yes:
     - Execute: "[workflow]/Wayne/Catwoman.yaml"
-      Arguments: "the findings"
-- Set: "result"
-  Question: "Provide confirmed findings."
-- Return: "result"
+      Arguments: "Unnecessary architectural complexity."
+
+- Ask: "Does the resulting architecture lack a necessary shared abstraction?"
+  Options: ["Yes", "No"]
+  Yes:
+    - Execute: "[workflow]/Wayne/Catwoman.yaml"
+      Arguments: "Missing or insufficient shared abstraction."
+
+- Ask: "Does a recurring responsibility require explicit management when it could be autonomous and transparent to the code that benefits from it?"
+  Options: ["Yes", "No"]
+  Yes:
+    - Execute: "[workflow]/Wayne/Catwoman.yaml"
+      Arguments: "Unnecessary explicit responsibility management."
+
+- Ask: "Is functionality unnecessarily coupled to its specific use case when it could be isolated and made reusable without introducing unnecessary complexity?"
+  Options: ["Yes", "No"]
+  Yes:
+    - Execute: "[workflow]/Wayne/Catwoman.yaml"
+      Arguments: "Unnecessary coupling."
+
+- Ask: "Does an existing mechanism already solve the problem we are attempting to solve?"
+  Options: ["Yes", "No"]
+  Yes:
+    - Execute: "[workflow]/Wayne/Catwoman.yaml"
+      Arguments: "Duplication of existing functionality."
+
+- Ask: "Does any component contain logic that belongs to another component?"
+  Options: ["Yes", "No"]
+  Yes:
+    - Execute: "[workflow]/Wayne/Catwoman.yaml"
+      Arguments: "Misplaced responsibility."
+
+- Ask: "Do implementations violate the guarantees of their shared abstraction or require special handling by their consumers?"
+  Options: ["Yes", "No"]
+  Yes:
+    - Execute: "[workflow]/Wayne/Catwoman.yaml"
+      Arguments: "Violation of shared abstraction guarantees."

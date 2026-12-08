@@ -71,7 +71,8 @@ pending changes. Preserve existing records across roles and handoffs.
 - Use existing procedures instead of duplicating logic.
 - Use executable scripts for deterministic operations
   instead of repeating their implementation in instructions.
-- Reuse previously collected information.
+- Reuse previously collected information, including current contents of documents already read. Read again if the contents changed or are unavailable.
+- Separate independent decisions. Combine analytical operations that contribute to one decision. Request intermediate results only when they control execution or are independently required.
 - Avoid unnecessary research and verification.
 - Define questions using meaningful and observable criteria.
 - Ensure loops have achievable termination conditions.

@@ -3,13 +3,12 @@
 - Set: "nextRole"
   Value: "Finalize"
 - Print: "Step [step] — [role]"
-- Do: "Review implemented changes against the specification and approved design."
+- Do: "Review the resulting implementation against the specification and approved design."
 - Execute: "[workflow]/Wayne/Batman.yaml"
 - Execute: "[workflow]/Wayne/Joker.yaml"
-- Ask: "Is there an unprocessed confirmed finding?"
-  Options: ["Yes","No","Unknown"]
+- Ask: "Is there an unprocessed confirmed finding? If Yes, consider the next one."
+  Options: ["Yes", "No"]
   Yes:
-    - Do: "Select the next unprocessed confirmed finding."
     - Ask: "Does the finding invalidate a previous correction?"
       Options: ["Yes","No","Unknown"]
       Yes:

@@ -6,8 +6,8 @@
 - Do: "Implement the approved design."
 - Execute: "[workflow]/Wayne/Joker.yaml"
   Arguments: "the implemented changes as the scope"
-- Ask: "Are there findings?"
-  Options: ["Yes","No","Unknown"]
+- Ask: "Are there confirmed findings?"
+  Options: ["Yes", "No"]
   Yes:
     - Do: "Correct identified code problems."
 - Execute: "[workflow]/Analysis/AutomatedTests.yaml"
