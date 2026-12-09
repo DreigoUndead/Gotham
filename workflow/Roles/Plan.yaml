@@ -10,7 +10,7 @@
 - Set: "branch"
   Value: "[taskName]"
 - Set: "operating"
-  Value: "[project]/.docs/changes/current/[taskName]"
+  Value: "[workspace]/.docs/changes/current/[taskName]"
 - Execute: "[workflow]/Documents/Specification.yaml"
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
   Arguments: "Design"

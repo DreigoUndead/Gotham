@@ -50,9 +50,11 @@ Local result branches override inherited handlers.
 ### Paths and variables
 
 - [workflow] resolves the project, environment and default workflow roots in order.
-- [project] is the target project root.
+- [project] is the target project repository root.
+- [workspace] is the operating branch checkout root when local execution is available; otherwise it is the project root.
 - [gothamConsole] is true when the application executes the workflow and false during manual execution. Use If to skip work already performed by the application; do not ask for this value.
-- [operating] is the current task directory or archived task directory after finalization.
+- [operating] is the current or archived task documentation directory under [workspace]; it is undefined when there is no task directory.
+- Global.Variables declares shared variables. Assignments update the outermost declaring procedure's frame and remain visible to callers and descendants. Undeclared variables retain local scope.
 - executionAvailable indicates whether local execution is available. Workspace.yaml establishes it once.
 - A task branch owns its worktree at .gotham/worktrees/<branch>. The branch lifecycle creates and removes it. Pull and push the operating branch explicitly; do not switch a shared checkout.
 

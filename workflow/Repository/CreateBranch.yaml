@@ -18,6 +18,7 @@
         - "[taskName]"
         - "[baseBranch]"
         - "[workflowRoot]/workflow/Repository/CreateBranch.sh"
+      Set: "workspace"
   No:
     - Do: "Ensure remote branch [taskName] exists. Create it from [baseBranch] if a base branch was supplied. Use [taskName] as the operating branch."
 - Return: "taskName"

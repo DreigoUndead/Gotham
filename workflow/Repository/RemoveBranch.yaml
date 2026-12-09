@@ -1,13 +1,24 @@
 - If: "arguments != #undefined"
   Yes:
-    - Set: "branch"
+    - Set: "removedBranch"
       Value: "[arguments]"
+  No:
+    - Set: "removedBranch"
+      Value: "[branch]"
 - If: "executionAvailable = true"
   Yes:
     - Execute: "[workflow]/Repository/RemoveBranch.sh"
       Arguments:
         - "[project]"
-        - "[branch]"
+        - "[removedBranch]"
         - "[workflowRoot]/workflow/Repository/RemoveBranch.sh"
   No:
-    - Do: "Remove remote branch [branch]. If direct branch deletion is unavailable, create a temporary GitHub Actions workflow on that branch with contents: write permission. The workflow must remove and commit its own file with the GitHub skip-CI commit marker, then delete the branch through the GitHub REST API using GITHUB_TOKEN. Treat HTTP 404 as already removed. Verify branch removal. Do not integrate the temporary workflow into main."
+    - Do: "Remove remote branch [removedBranch]. If direct branch deletion is unavailable, create a temporary GitHub Actions workflow on that branch with contents: write permission. The workflow must remove and commit its own file with the GitHub skip-CI commit marker, then delete the branch through the GitHub REST API using GITHUB_TOKEN. Treat HTTP 404 as already removed. Verify branch removal. Do not integrate the temporary workflow into main."
+- If: "branch != #undefined"
+  Yes:
+    - If: "branch = [removedBranch]"
+      Yes:
+        - Set: "workspace"
+          Value: "[project]"
+        - Set: "operating"
+          Value: "#undefined"

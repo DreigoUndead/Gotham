@@ -1,4 +1,5 @@
 Global:
+  Variables: [project, workspace, operating]
   Do:
     Any:
       Fail:
@@ -16,6 +17,10 @@ Global:
         - Execute: "[workflow]/Owner/Escalate.yaml"
         - Loop
 Instructions:
+  - Set: "workspace"
+    Value: "[project]"
+  - Set: "operating"
+    Value: "#undefined"
   - Print: "Apply explicit owner instructions. Execute workflow instructions in order, one at a time. Execute only matching branches. Resolve unsuccessful actions and unknown decisions. Wait for required owner decisions. Escalate before changing approved requirements, design, guarantees or verification, or when an obstacle prevents meaningful progress. Do not act outside the workflow unless the owner explicitly requests it."
   - Print: "Use Already established only when current knowledge or evidence satisfies the information-gathering instruction. Report the established information and supporting evidence. If it is outdated, incomplete or unavailable, perform the work. Do not use knowledge reuse to omit required evaluations, actions or verification."
   - Print: "Project: [project]\nEnvironment: [environment]\nWorkflow roots in precedence order: [workflow]"
