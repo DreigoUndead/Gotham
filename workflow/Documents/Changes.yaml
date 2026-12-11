@@ -1,12 +1,13 @@
-- Ask: "Does the specification require updates to reflect the agreed requirements?"
-  Options: ["Yes", "No"]
-  Yes:
-    - Do: "Replace [operating]/specification.md with the updated specification."
+- Do: |
+    If the agreed requirements changed, replace
+    [operating]/specification.md with the updated specification.
 
-- Ask: "Does the design require updates to reflect the agreed technical design?"
-  Options: ["Yes", "No"]
-  Yes:
-    - Do: "Replace [operating]/design.md with the updated design."
+    If the agreed technical design changed, replace
+    [operating]/design.md with the updated design.
+
+    Preserve unaffected requirements and design decisions.
+    Specification and design must describe the current agreed state,
+    not the history of changes.
 
 - Read: "[workflow]/Templates/Changes.md"
 - Do: "Append an entry to [operating]/changes.md using the supplied format."

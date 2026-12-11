@@ -2,11 +2,18 @@
 
 - If: "Exists([projectPath]/.gotham/version.md)"
   Yes:
-    - Print: "Current Gotham workflow version:"
     - Read: "[workflowPath]/../version.md"
+      Set: gothamVersion
 
-    - Print: "Current project Gotham version:"
     - Read: "[projectPath]/.gotham/version.md"
+      Set: projectVersion
+
+    - If: "gothamVersion = [projectVersion]"
+      Yes:
+        - Return
+
+    - Print: "Gotham version: [gothamVersion]"
+    - Print: "Project version: [projectVersion]"
 
     - Ask: Is the project workflow version outdated?
       Options: [Yes, No]
@@ -20,7 +27,9 @@
 
         - Ask: |
             Review the relevant workflow changes.
-            Identify affected project-specific workflow overrides and configuration.
+            Identify project overrides corresponding to added, modified and removed
+            files listed in the relevant changelog entries.
+            Review project configuration affected by the migration requirements.
             Prepare the required migration changes. Move any legacy
             .docs/ directory to .gotham/docs/ when required; preserve
             task records and update affected references.

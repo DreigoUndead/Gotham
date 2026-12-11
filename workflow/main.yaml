@@ -7,32 +7,31 @@
 - Global:
     - Set: role
 
-- Set: role
-  Value: null
+- If: "IsSet(role)"
+  No:
+    - Ask: What type of task is this?
+      Options: [New change, Assigned role, Bug fix, Research, Other]
 
-- Ask: What type of task is this?
-  Options: [New change, Assigned role, Bug fix, Research, Other]
+      New change:
+        - Set: role
+          Value: Plan
 
-  New change:
-    - Set: role
-      Value: Plan
+      Assigned role:
+        - Ask: What is your role?
+          Set: role
+          Options: [Plan, Design, PlanReview, Development, Testing, CodeReview, Finalize, Reflection]
 
-  Assigned role:
-    - Ask: What is your role?
-      Set: role
-      Options: [Plan, Design, PlanReview, Development, Testing, CodeReview, Finalize, Reflection]
+      Bug fix:
+        - Set: role
+          Value: Plan
 
-  Bug fix:
-    - Set: role
-      Value: Plan
+      Research:
+        - Set: role
+          Value: Research
 
-  Research:
-    - Set: role
-      Value: Research
-
-  Other:
-    - Print: Respond directly.
-    - End
+      Other:
+        - Print: Respond directly.
+        - End
 
 - If: "role = null"
   Yes:

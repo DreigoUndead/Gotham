@@ -1,30 +1,23 @@
-- Ask: Are automated tests applicable to this task?
-  Options: [Yes, No]
-  Yes:
-    - Do: |
-        Identify relevant automated tests. Add or update tests to cover
-        changed behavior and identified defects. Build if required and
-        execute relevant tests in [workspace]. Do not execute tests
-        whose prerequisites failed.
-      Options: [Complete, Verification failed, Unavailable]
+- Do: |
+    Identify automated tests related to the current task or previous change.
+    Add or update tests to cover changed behavior and identified defects.
+    Build if required and execute only the related tests in [workspace].
+    Do not execute unrelated tests or tests whose prerequisites failed.
+    Report verification results and limitations.
+  Options: [Complete, Not applicable, Verification failed, Unavailable]
 
-    - Ask: Do unclassified verification failures or failures that require correction remain?
+  Verification failed:
+    - Execute: "[workflow]/Analysis/Debug.yaml"
+
+    - Ask: Does the identified problem require correction within this task?
       Options: [Yes, No]
       Yes:
-        - Execute: "[workflow]/Analysis/Debug.yaml"
-        - Ask: Is the failure caused by the task changes?
-          Options: [Yes, No]
-          Yes:
-            - Do: Correct the identified problem, add regression tests where possible and repeat affected verification.
-              Options: [Complete, Verification failed, Unavailable]
-        - Loop
+        - Do: Correct the identified problem and add regression tests where possible.
+      No:
+        - Do: Report the evidence that the failure is outside the task scope. Obtain an owner decision if incomplete verification prevents acceptance.
+        - Return
 
-- Ask: Does incomplete verification prevent acceptance?
-  Options: [Yes, No]
-  Yes:
+    - Loop
+
+  Unavailable:
     - Execute: "[workflow]/Owner/Escalate.yaml"
-
-- Ask: Provide verification results and limitations.
-  Set: result
-
-- Return: result

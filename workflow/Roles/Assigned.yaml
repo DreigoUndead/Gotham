@@ -1,15 +1,21 @@
-- Ask: |
-    Provide the assigned task name from the handoff or owner.
-    Ask the owner only if it cannot be established.
-  Set: taskName
+- If: "IsSet(taskName)"
+  No:
+    - Ask: |
+        Provide the assigned task name from the handoff or owner.
+        Ask the owner only if it cannot be established.
+      Set: taskName
 
-- Ask: |
-    Provide the assigned branch from the handoff or owner.
-    For Reflection use the integrated branch.
-  Set: branch
+- If: "IsSet(branch)"
+  No:
+    - Ask: |
+        Provide the assigned branch from the handoff or owner.
+        For Reflection use the integrated branch.
+      Set: branch
 
-- Ask: Provide the assigned step number from the handoff or task record.
-  Set: step
+- If: "IsSet(step)"
+  No:
+    - Ask: Provide the assigned step number from the handoff or task record.
+      Set: step
 
 - If: "role = Reflection"
   Yes:

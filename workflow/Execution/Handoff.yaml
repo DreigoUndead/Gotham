@@ -4,14 +4,11 @@
 - Print: |
     Handoff prompt:
     [taskName] - [arguments] - #[nextStep]
-    Source project location: [projectPath]
+    Project directory: [projectPath]
     Operating branch: [branch]
     Start Gotham with the target project's entry YAML and select Assigned role.
 
 - Ask: |
-    Identify the repository using git -C "[projectPath]" remote get-url origin.
-    Add the repository identity (without credentials) to the handoff prompt.
-    The receiving agent establishes its own local project path.
     Create an independent agent using the environment's established
     capabilities and the supplied handoff prompt if possible.
     Verify that the agent was created. If creation is uncertain,
@@ -20,6 +17,6 @@
     Was the independent agent created?
   Options: [Yes, No]
   No:
-    - Do: Present the handoff prompt including the repository identity to the owner.
+    - Do: Present the handoff prompt to the owner.
 
 - End

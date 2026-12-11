@@ -15,8 +15,8 @@
   Value: "[workspace]/.gotham/docs/changes/implemented/[taskName]"
 
 - Do: |
-    Read available steps.md and changes.md in [operating].
-    Analyze execution evidence, including missing records.
+    Read available task records in [operating].
+    Analyze available execution evidence.
     Identify unnecessary work, context consumption, incorrect
     instructions, missing project information and unhelpful handoffs.
     Determine causes and recommend improvements for confirmed findings.

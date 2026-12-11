@@ -9,15 +9,19 @@
     - Execute: "[workflow]/Execution/Run.yaml"
       Set: instance
 
-    - Do: Execute the scenarios using the running application.
+    - Do: |
+        Execute the scenarios using the running application.
+        Report verification results and limitations.
+        Select Verification failed if confirmed or unexplained
+        test failures remain.
       Options: [Complete, Verification failed, Unavailable]
-
-    - Ask: Are there confirmed or unexplained test failures?
-      Options: [Yes, No]
-      Yes:
+      Verification failed:
         - Execute: "[workflow]/Analysis/Debug.yaml"
         - Do: Correct the identified problems.
         - Execute: "[workflow]/Analysis/AutomatedTests.yaml"
+      Unavailable:
+        - Execute: "[workflow]/Owner/Escalate.yaml"
+        - Do: Confirm that the owner approved omitting unavailable verification or that further live verification is required.
 
     - Execute: "[workflow]/Execution/Cleanup.yaml"
       Arguments: "[instance]"
