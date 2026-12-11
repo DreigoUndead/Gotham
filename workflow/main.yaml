@@ -1,5 +1,3 @@
-- Execute: "[workflow]/Onboarding.yaml"
-
 - If: "Exists([projectPath]/.gotham/project.md)"
   Yes:
     - Read: "[projectPath]/.gotham/project.md"
