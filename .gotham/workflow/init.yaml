@@ -1,4 +1,4 @@
 - Set: workflowPath
-  Value: "https://github.com/DreigoUndead/Gotham/tree/gotham-console/workflow"
+  Value: "https://github.com/DreigoUndead/Gotham/tree/main/workflow"
   Validate: ValidGitLocalDir
 - Execute: "[workflowPath]/init.yaml"
