@@ -1,23 +1,25 @@
 - Read: "[workflow]/Documents/Guidelines.md"
-- Do: "Identify project documentation affected by the task."
-  Options: ["Complete", "Already established", "Fail"]
-- Do: "Update affected documents."
-- Do: "Correct outdated documentation identified during the task."
-- Ask: "Is this task covered by an existing routine?"
-  Options: ["Yes","No","Unknown"]
+- Do: |
+    Identify affected project documentation, update it, and
+    correct outdated documentation identified during the task.
+  Options: [Complete, Already established, Fail]
+
+- Ask: Is this task covered by an existing routine?
+  Options: [Yes, No, Unknown]
   Yes:
-    - Ask: "Does the routine require updates?"
-      Options: ["Yes","No","Unknown"]
+    - Ask: Does the routine require updates?
+      Options: [Yes, No, Unknown]
       Yes:
-        - Do: "Update the routine."
+        - Do: Update the routine.
   No:
-    - Ask: "Could this task become a routine?"
-      Options: ["Yes","No","Unknown"]
+    - Ask: Could this task become a routine?
+      Options: [Yes, No, Unknown]
       Yes:
-        - Do: "Create a routine document."
-- Do: "Consolidate or split affected documents where necessary."
-- Do: "Remove obsolete documentation and update affected references."
-- Ask: "Do the documentation changes introduce risks?"
-  Options: ["Yes","No","Unknown"]
+        - Do: Create a routine document.
+
+- Do: Consolidate or split affected documents where necessary, remove obsolete documentation and update affected references.
+
+- Ask: Do the documentation changes introduce risks?
+  Options: [Yes, No, Unknown]
   Yes:
     - Execute: "[workflow]/Owner/GrillMe.yaml"

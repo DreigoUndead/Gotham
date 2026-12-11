@@ -1,4 +1,0 @@
-- Set: "executionAvailable"
-  Value: "true"
-- Print: "Prefer internal GitHub tools when available. Pull the operating branch into its worktree when local execution is required."
-- Return: "executionAvailable"

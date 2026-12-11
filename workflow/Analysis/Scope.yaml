@@ -1,11 +1,11 @@
-- Read: "[project]/README.md"
-- Read: "[project]/.docs/architecture/Overall.md"
+- Read: "[projectPath]/README.md"
+- Read: "[projectPath]/.docs/architecture/Overall.md"
 
-- Do: "Identify and read relevant architecture documentation in [project]/.docs/architecture/."
+- Do: |
+    Identify and read relevant architecture documentation and applicable
+    routines in [projectPath]/.docs/.
 
-- Do: "Identify and read applicable routines in [project]/.docs/routine/."
-
-- Ask: "Would previous change specifications provide additional information necessary for this task?"
-  Options: ["Yes", "No"]
+- Ask: Would previous change specifications provide additional information necessary for this task?
+  Options: [Yes, No]
   Yes:
-    - Do: "Find and read relevant parts of previous change specifications in [project]/.docs/changes/implemented/."
+    - Do: Find and read relevant parts of previous change specifications in [projectPath]/.docs/changes/implemented/.

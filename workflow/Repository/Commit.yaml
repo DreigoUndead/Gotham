@@ -1,11 +1,11 @@
-- If: "operating != #undefined"
-  Yes:
-    - If: "gothamConsole = true"
-      Yes:
-        - Export: "[operating]/steps.md"
-          Heading: "#[step] — [role]"
-          Details: "Environment: [environment]\nModel: Unknown"
-      No:
-        - Read: "[workflow]/Templates/Commit.md"
-        - Do: "Append unrecorded workflow execution results to [operating]/steps.md using the supplied format."
-- Do: "Commit and push pending task changes to the operating branch, including the recorded steps.md if present. If using internal Git tools, include the exported workspace file."
+- Read: "[workflow]/Templates/Commit.md"
+- Do: |
+    Append unrecorded execution results and relevant outside-workflow
+    actions to [operating]/steps.md using the supplied format.
+    Preserve previous records. Use available execution evidence;
+    identify missing evidence rather than inventing results.
+
+    Review pending task changes in [workspace], commit intended changes,
+    and push HEAD to refs/heads/[branch] without force.
+    Do not commit credentials, unrelated changes or generated files
+    excluded by project instructions.

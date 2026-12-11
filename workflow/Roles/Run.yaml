@@ -1,0 +1,18 @@
+- Global:
+    - Execute: Any
+      Fail:
+        - Execute: "[workflow]/Owner/Escalate.yaml"
+
+    - Ask: Any
+      Unknown:
+        - Ask: Does this block the task?
+          Options: [Yes, No]
+          Yes:
+            - Execute: "[workflow]/Owner/Escalate.yaml"
+
+- If: "role = Plan"
+  Yes:
+    - Execute: "[workflow]/Execution/RoleSwitch.yaml"
+      Arguments: Design
+  No:
+    - Execute: "[workflow]/Roles/[role].yaml"

@@ -1,7 +1,7 @@
-- Do: "Commit and push pending task changes to the operating branch."
-- Do: "Integrate the approved changes into main."
-- Do: "Verify the integrated revision."
-- Do: "Use main as the operating branch."
-- Set: "branch"
-  Value: "main"
-- Return: "branch"
+- Do: |
+    Integrate the owner-approved task branch [branch] into main
+    without switching a shared checkout. Verify the integrated
+    revision before reporting success.
+- Set: integrated
+  Value: main
+- Return: integrated

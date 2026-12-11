@@ -1,0 +1,10 @@
+- Global:
+    - Set: projectPath
+- If: "IsSet(projectPath)"
+  No:
+    - Ask: |
+        Provide the absolute path to the target project's
+        local root directory.
+        Ask the user for the project path if not known.
+      Set: projectPath
+      Validate: ValidLocalDir

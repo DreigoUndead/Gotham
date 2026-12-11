@@ -1,14 +1,14 @@
-- Do: "Present the results of the current role and obtain an explicit owner decision on approval of these results."
-  Options: ["Complete", "Already established", "Fail"]
+- Ask: |
+    Present the current results to the owner and obtain
+    an explicit approval decision.
 
-- Ask: "Does the owner explicitly approve the current results?"
-  Options: ["Yes", "No"]
+    Does the owner approve the results?
+  Options: [Yes, No]
   Yes:
-    - Do: "Print I'm Batman! to the owner in a user-visible response."
+    - Do: Print I'm Batman! to the owner in a user-visible response.
   No:
     - Execute: "[workflow]/Owner/GrillMe.yaml"
-      Arguments: "Unresolved owner feedback."
-    - Do: "Apply the owner's feedback."
+    - Do: Apply the owner's feedback.
     - Execute: "[workflow]/Documents/Changes.yaml"
     - Execute: "[workflow]/Repository/Commit.yaml"
     - Execute: "[workflow]/Execution/Handoff.yaml"

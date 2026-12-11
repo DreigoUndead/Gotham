@@ -1,17 +1,13 @@
-- Set: "role"
-  Value: "Finalize"
 - Print: "Step [step] — [role]"
-- Do: "Move [operating]/ to [workspace]/.docs/changes/implemented/."
-- Set: "operating"
+
+- Do: Move [operating]/ to [workspace]/.docs/changes/implemented/.
+
+- Set: operating
   Value: "[workspace]/.docs/changes/implemented/[taskName]"
+
 - Execute: "[workflow]/Repository/Commit.yaml"
-- Execute: "[project]/.gotham/finalize.yaml"
-  Set: "integratedBranch"
-- Execute: "[workflow]/Repository/RemoveBranch.yaml"
-  Arguments: "[branch]"
-- Set: "branch"
-  Value: "[integratedBranch]"
-- Set: "operating"
-  Value: "[workspace]/.docs/changes/implemented/[taskName]"
-- Execute: "[workflow]/Execution/RoleSwitch.yaml"
-  Arguments: "Reflection"
+
+- Execute: "[projectPath]/.gotham/finalize.yaml"
+  Set: integratedBranch
+
+- Print: Integration completed. Return to the lifecycle entry point for workspace and branch cleanup.

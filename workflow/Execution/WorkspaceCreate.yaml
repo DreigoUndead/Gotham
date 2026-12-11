@@ -1,0 +1,25 @@
+- Global:
+    - Set: workspace
+
+- Set: workspace
+  Value: "[projectPath]/.gotham/worktrees/[branch]"
+
+- Do: |
+    Use Git in [projectPath]. Never switch a shared checkout.
+    Ensure .gotham/worktrees/ is ignored locally.
+
+    Fetch the task branch:
+      git fetch origin refs/heads/[branch]:refs/remotes/origin/[branch]
+
+    If [workspace] exists, confirm it is a worktree of this repository
+    on branch [branch]. Preserve existing uncommitted changes.
+
+    Otherwise, if the local branch exists:
+      git worktree add "[workspace]" [branch]
+    Otherwise:
+      git worktree add --track -b [branch] "[workspace]" origin/[branch]
+
+    In the task worktree, synchronize with origin/[branch] using
+      git merge --ff-only origin/[branch]
+    when safe. Do not reset or discard work. Resolve divergence or
+    an occupied branch with the owner before continuing.

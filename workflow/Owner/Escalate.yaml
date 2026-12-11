@@ -1,8 +1,5 @@
-- Do: "Present the problem and supporting evidence to the owner."
+- Do: Present the problem and supporting evidence to the owner.
 - Execute: "[workflow]/Owner/GrillMe.yaml"
-  Arguments: "the problem requiring an owner decision"
-- Do: "Apply the owner's decision."
-- If: "operating != #undefined"
-  Yes:
-    - Execute: "[workflow]/Documents/Changes.yaml"
-    - Execute: "[workflow]/Repository/Commit.yaml"
+- Do: Apply the owner's decision.
+- Execute: "[workflow]/Documents/Changes.yaml"
+- Execute: "[workflow]/Repository/Commit.yaml"

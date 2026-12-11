@@ -1,16 +1,20 @@
-- Set: "role"
-  Value: "Plan"
 - Print: "Step [step] — [role]"
+
 - Execute: "[workflow]/Analysis/Scope.yaml"
 - Execute: "[workflow]/Analysis/Sanity.yaml"
-- Set: "repository"
-  Question: "What is the target repository in owner/name form?"
-- Execute: "[workflow]/Repository/CreateBranch.yaml"
-  Set: "taskName"
-- Set: "branch"
+
+- Ask: |
+    Select a short task name in kebab-case that describes
+    the requested change.
+  Set: taskName
+
+- Set: branch
   Value: "[taskName]"
-- Set: "operating"
+
+- Execute: "[workflow]/Repository/BranchCreate.yaml"
+- Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
+
+- Set: operating
   Value: "[workspace]/.docs/changes/current/[taskName]"
+
 - Execute: "[workflow]/Documents/Specification.yaml"
-- Execute: "[workflow]/Execution/RoleSwitch.yaml"
-  Arguments: "Design"

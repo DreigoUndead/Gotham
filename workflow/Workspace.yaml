@@ -1,4 +1,0 @@
-- Set: "executionAvailable"
-  Question: "Is a local execution environment available?"
-  Options: ["true", "false"]
-- Return: "executionAvailable"

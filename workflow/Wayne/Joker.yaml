@@ -1,6 +1,8 @@
-- If: "arguments != #undefined"
+- If: "IsSet(arguments)"
   Yes:
-    - Print: "Arguments: [arguments]"
+    - If: "arguments != null"
+      Yes:
+        - Print: "Arguments: [arguments]"
 - Do: "Inspect method bodies within the supplied scope."
 - Ask: "Is the same knowledge, logic or responsibility implemented in multiple places?"
   Options: ["Yes", "No"]

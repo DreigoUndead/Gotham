@@ -1,26 +1,30 @@
-- Ask: "Are automated tests applicable to this task?"
-  Options: ["Yes", "No"]
+- Ask: Are automated tests applicable to this task?
+  Options: [Yes, No]
   Yes:
-    - Do: "Identify relevant automated tests. Add or update tests to cover changed behavior and identified defects."
-- If: "executionAvailable = true"
-  Yes:
-    - Do: "Build the project if required and execute relevant automated tests in the operating branch's worktree. Do not execute tests whose prerequisites failed."
-      Options: ["Complete", "Verification failed", "Unavailable"]
-    - Ask: "Do unclassified verification failures or failures that require correction remain?"
-      Options: ["Yes","No"]
+    - Do: |
+        Identify relevant automated tests. Add or update tests to cover
+        changed behavior and identified defects. Build if required and
+        execute relevant tests in [workspace]. Do not execute tests
+        whose prerequisites failed.
+      Options: [Complete, Verification failed, Unavailable]
+
+    - Ask: Do unclassified verification failures or failures that require correction remain?
+      Options: [Yes, No]
       Yes:
         - Execute: "[workflow]/Analysis/Debug.yaml"
-        - Ask: "Is the failure caused by the task changes?"
-          Options: ["Yes","No"]
+        - Ask: Is the failure caused by the task changes?
+          Options: [Yes, No]
           Yes:
-            - Do: "Correct the identified problem and add regression tests where possible."
-            - Do: "Repeat affected verification."
-              Options: ["Complete", "Verification failed", "Unavailable"]
+            - Do: Correct the identified problem, add regression tests where possible and repeat affected verification.
+              Options: [Complete, Verification failed, Unavailable]
         - Loop
-- Ask: "Does incomplete verification prevent acceptance?"
-  Options: ["Yes","No"]
+
+- Ask: Does incomplete verification prevent acceptance?
+  Options: [Yes, No]
   Yes:
     - Execute: "[workflow]/Owner/Escalate.yaml"
-- Set: "result"
-  Question: "Provide verification results and limitations."
-- Return: "result"
+
+- Ask: Provide verification results and limitations.
+  Set: result
+
+- Return: result

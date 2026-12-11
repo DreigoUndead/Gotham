@@ -1,1 +1,4 @@
-- Do: "Stop the application started by the calling procedure and release its runtime resources."
+- Do: |
+    Stop the application instance [arguments] started by the calling
+    procedure and release only its owned runtime resources.
+    Do not stop or modify the owner's running application.

@@ -1,11 +1,22 @@
-- Set: "assignedRole"
-  Value: "[arguments]"
-- Set: "nextStep"
+- Set: nextStep
   Value: "[step] + 1"
-- Print: "Handoff prompt:\n[taskName] - [assignedRole] - #[nextStep]\nRepository: [repository]\nOperating branch: [branch]"
-- Do: "Create a new independent agent using available capabilities and the supplied handoff prompt."
-- Ask: "Was the new agent created?"
-  Options: ["Yes","No","Unknown"]
+
+- Print: |
+    Handoff prompt:
+    [taskName] - [arguments] - #[nextStep]
+    Project: [projectPath]
+    Operating branch: [branch]
+    Start Gotham with the target project's entry YAML and select Assigned role.
+
+- Ask: |
+    Create an independent agent using the environment's established
+    capabilities and the supplied handoff prompt if possible.
+    Verify that the agent was created. If creation is uncertain,
+    resolve its status before retrying.
+
+    Was the independent agent created?
+  Options: [Yes, No]
   No:
-    - Do: "Present the handoff prompt to the owner."
+    - Do: Present the handoff prompt to the owner.
+
 - End
