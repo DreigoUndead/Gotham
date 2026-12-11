@@ -21,7 +21,9 @@
         - Ask: |
             Review the relevant workflow changes.
             Identify affected project-specific workflow overrides and configuration.
-            Prepare the required migration changes.
+            Prepare the required migration changes. Move any legacy
+            .docs/ directory to .gotham/docs/ when required; preserve
+            task records and update affected references.
             Ensure existing project override behavior is preserved without regressions.
 
             Do the proposed changes introduce conflicts, regressions or unnecessary complexity?
@@ -55,8 +57,9 @@
     - Read: "[workflow]/Standart.md"
 
     - Do: |
-        Prepare the proposed project documentation, workflow
-        configuration, entry point, finalization and required overrides.
+        Prepare the proposed project documentation under
+        [projectPath]/.gotham/docs/, workflow configuration,
+        entry point, finalization and required overrides.
 
     - Ask: |
         Present the proposed changes to the owner.

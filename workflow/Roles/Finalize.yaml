@@ -1,9 +1,9 @@
 - Print: "Step [step] — [role]"
 
-- Do: Move [operating]/ to [workspace]/.docs/changes/implemented/.
+- Do: Move [operating]/ to [workspace]/.gotham/docs/changes/implemented/.
 
 - Set: operating
-  Value: "[workspace]/.docs/changes/implemented/[taskName]"
+  Value: "[workspace]/.gotham/docs/changes/implemented/[taskName]"
 
 - Execute: "[workflow]/Repository/Commit.yaml"
 

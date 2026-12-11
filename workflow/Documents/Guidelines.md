@@ -10,7 +10,7 @@
 
 ## README.md
 
-Location: [project]/README.md
+Location: [projectPath]/README.md
 
 Purpose:
 Present the project to human readers.
@@ -28,7 +28,7 @@ capabilities or usage change.
 
 ## Overall.md
 
-Location: [project]/.docs/architecture/Overall.md
+Location: [projectPath]/.gotham/docs/architecture/Overall.md
 
 Purpose:
 Provide a short technical map of the project.
@@ -47,7 +47,7 @@ Update when the general project structure changes.
 
 ## Architecture documents
 
-Location: [project]/.docs/architecture/
+Location: [projectPath]/.gotham/docs/architecture/
 
 Purpose:
 Help agents understand specific technical subjects
@@ -69,7 +69,7 @@ relationships or guarantees change.
 
 ## Routine documents
 
-Location: [project]/.docs/routine/
+Location: [projectPath]/.gotham/docs/routine/
 
 Purpose:
 Preserve established methods for recurring operations.

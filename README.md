@@ -18,5 +18,6 @@ Plan creates a branch and deterministic isolated worktree. Assigned roles establ
 and reuse or create its worktree. Finalize integrates and removes task resources; Reflection uses an
 isolated checkout of the integrated branch. Never switch or overwrite a shared checkout.
 Project overrides own credential setup, runtime isolation and release requirements.
+Project documentation and task records live under `.gotham/docs/`.
 
 Gotham defines the workflow. The console interprets YAML.

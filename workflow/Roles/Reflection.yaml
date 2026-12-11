@@ -12,7 +12,7 @@
     Ensure .gotham/worktrees/ is ignored locally.
 
 - Set: operating
-  Value: "[workspace]/.docs/changes/implemented/[taskName]"
+  Value: "[workspace]/.gotham/docs/changes/implemented/[taskName]"
 
 - Do: |
     Read available steps.md and changes.md in [operating].

@@ -68,7 +68,7 @@ Mod: workflow.md // Retain legacy entry point and update role-order link.
 Mod: .gotham/project.md // Authoring standard reference.
 Mod: .gotham/finalize.md // Standard syntax.
 Mod: README.md // Directory structure and reference changes.
-Mod: .docs/architecture/overview.md // Directory responsibilities and logical roots.
+Mod: .gotham/docs/architecture/overview.md // Directory responsibilities and logical roots.
 
 ## Logical flow
 

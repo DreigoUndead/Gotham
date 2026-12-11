@@ -1,0 +1,20 @@
+- Do: |
+    Verify changed workflow procedures against the Gotham
+    interpreter's supported syntax.
+
+    Verify affected procedure references, variable dependencies,
+    outcome handlers and execution paths.
+
+    Exercise representative affected paths using Gotham Console.
+    Verify that existing required behavior is preserved.
+
+- Ask: Were any problems identified?
+  Options: [Yes, No]
+
+  Yes:
+    - Do: Correct the identified problems and repeat verification.
+    - Execute: "[workflow]/Documents/Changes.yaml"
+    - Loop
+
+- Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: CodeReview

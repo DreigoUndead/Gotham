@@ -1,11 +1,11 @@
 - Read: "[projectPath]/README.md"
-- Read: "[projectPath]/.docs/architecture/Overall.md"
+- Read: "[projectPath]/.gotham/docs/architecture/Overall.md"
 
 - Do: |
     Identify and read relevant architecture documentation and applicable
-    routines in [projectPath]/.docs/.
+    routines in [projectPath]/.gotham/docs/.
 
 - Ask: Would previous change specifications provide additional information necessary for this task?
   Options: [Yes, No]
   Yes:
-    - Do: Find and read relevant parts of previous change specifications in [projectPath]/.docs/changes/implemented/.
+    - Do: Find and read relevant parts of previous change specifications in [projectPath]/.gotham/docs/changes/implemented/.

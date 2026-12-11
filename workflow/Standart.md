@@ -17,6 +17,8 @@
 
 ## Project and environment
 
+- Keep project architecture, routines and task records in .gotham/docs/. Preserve existing documentation when migrating from the legacy location.
+
 - Gotham workflow requires command execution and a local projectPath. workflowPath may be local or a GitHub workflow directory URL.
 - The workflow variable contains only the default Gotham root and project .gotham/workflow root. The latter has priority. Environment files define tool guidance, not workflow overrides.
 - Explicitly execute variable files for required informational prerequisites. Do not implicitly provision task resources when resolving variables.

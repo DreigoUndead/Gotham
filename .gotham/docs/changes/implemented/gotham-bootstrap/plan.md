@@ -28,7 +28,7 @@ Use `wayne/`, `roles/`, `skills/`, `conventions/` and
 `environments/`. Rename Deploy to Finalize. Keep the existing MEŽS
 repository and release strategy as the default. Keep MEŽS product
 testing, product-specific debugging guidance and generated data outside Gotham.
-Use the project-owned `.docs/` structure for documentation.
+Use the project-owned `.gotham/docs/` structure for documentation.
 Use explicit project and environment overrides.
 
 ## Steps

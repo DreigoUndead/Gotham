@@ -15,6 +15,6 @@
 - Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
 
 - Set: operating
-  Value: "[workspace]/.docs/changes/current/[taskName]"
+  Value: "[workspace]/.gotham/docs/changes/current/[taskName]"
 
 - Execute: "[workflow]/Documents/Specification.yaml"
