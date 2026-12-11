@@ -17,6 +17,11 @@
   Yes:
     - If: "IsSet(workspace)"
       No:
+        - Set: workspace
+          Value: null
+
+    - If: "workspace = null"
+      Yes:
         - Ask: Provide a temporary research branch name in kebab-case.
           Set: researchBranch
         - Set: branch
@@ -45,6 +50,11 @@
       Options: [Yes, No]
       Yes:
         - If: "IsSet(operating)"
+          No:
+            - Set: operating
+              Value: null
+
+        - If: "operating != null"
           Yes:
             - Do: Update or create the relevant documentation.
           No:

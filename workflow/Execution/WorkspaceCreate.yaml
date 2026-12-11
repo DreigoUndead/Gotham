@@ -11,8 +11,9 @@
     Fetch the task branch:
       git fetch origin refs/heads/[branch]:refs/remotes/origin/[branch]
 
-    If [workspace] exists, confirm it is a worktree of this repository
-    on branch [branch]. Preserve existing uncommitted changes.
+    If [workspace] exists, confirm it is a real worktree of this repository
+    on branch [branch], not a symbolic link or a shared checkout.
+    Preserve existing uncommitted changes.
 
     Otherwise, if the local branch exists:
       git worktree add "[workspace]" [branch]
