@@ -1,0 +1,6 @@
+- Do: |
+    Review pending task changes in [workspace],
+    commit intended changes,
+    and push HEAD to refs/heads/[branch] without force.
+    Do not commit credentials, unrelated changes or generated files
+    excluded by project instructions.

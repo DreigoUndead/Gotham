@@ -1,0 +1,13 @@
+- Do: |
+    If the agreed requirements changed, replace
+    [operating]/specification.md with the updated specification.
+
+    If the agreed technical design changed, replace
+    [operating]/design.md with the updated design.
+
+    Preserve unaffected requirements and design decisions.
+    Specification and design must describe the current agreed state,
+    not the history of changes.
+
+- Read: "[workflow]/Templates/Changes.md"
+- Do: "Append an entry to [operating]/changes.md using the supplied format."

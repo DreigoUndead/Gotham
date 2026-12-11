@@ -1,0 +1,13 @@
+- Global:
+    - Set: workflow
+- If: "IsSet(workflow)"
+  Yes:
+    - Return
+
+- Execute: workflowPath.yaml
+- Execute: projectPath.yaml
+
+- Set: workflow
+  Value:
+    - "[workflowPath]"
+    - "[projectPath]/.gotham/workflow"

@@ -1,0 +1,37 @@
+- Ask: Has a previous investigation of this problem failed to establish its cause?
+  Options: [Yes, No]
+  Yes:
+    - Ask: Is there new evidence or an untested hypothesis that can materially advance the investigation?
+      Options: [Yes, No]
+      No:
+        - Execute: "[workflow]/Owner/Escalate.yaml"
+
+- Do: Identify expected and observed behavior.
+  Options: [Complete, Already established, Fail]
+
+- Set: debugInstance
+  Value: null
+
+- Ask: Does the investigation require starting an additional application instance?
+  Options: [Yes, No]
+  Yes:
+    - Execute: "[workflow]/Execution/Run.yaml"
+      Set: debugInstance
+
+- Do: |
+    Reproduce the problem using available tests or runtime execution.
+    Trace affected data and control flow.
+    Identify and verify the root cause.
+
+- Ask: Is the cause established?
+  Options: [Yes, No]
+  No:
+    - Execute: "[workflow]/Owner/Escalate.yaml"
+
+- Do: Identify other occurrences of the same root cause.
+  Options: [Complete, Already established, Fail]
+
+- If: "debugInstance != null"
+  Yes:
+    - Execute: "[workflow]/Execution/Cleanup.yaml"
+      Arguments: "[debugInstance]"

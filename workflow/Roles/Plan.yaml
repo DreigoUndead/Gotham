@@ -1,0 +1,20 @@
+- Print: "Step [step] — [role]"
+
+- Execute: "[workflow]/Analysis/Scope.yaml"
+- Execute: "[workflow]/Analysis/Sanity.yaml"
+
+- Ask: |
+    Select a short task name in kebab-case that describes
+    the requested change.
+  Set: taskName
+
+- Set: branch
+  Value: "[taskName]"
+
+- Execute: "[workflow]/Repository/BranchCreate.yaml"
+- Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
+
+- Set: operating
+  Value: "[workspace]/.gotham/docs/changes/current/[taskName]"
+
+- Execute: "[workflow]/Documents/Specification.yaml"

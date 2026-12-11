@@ -1,0 +1,14 @@
+- Print: |
+    If branch [branch] already exists, obtain owner approval
+    before reusing it. Do not switch any existing checkout.
+
+- Do: |
+    Use Git in [projectPath]. Confirm origin is the intended repository
+    and the task branch name is valid and is not a protected branch.
+    Do not switch any existing checkout.
+
+    Execute:
+      git fetch origin refs/heads/main:refs/remotes/origin/main
+      git push --force-with-lease=refs/heads/[branch]: origin refs/remotes/origin/main:refs/heads/[branch]
+
+    If the branch exists, do not overwrite it. Reuse it only with owner approval.

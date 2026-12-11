@@ -1,0 +1,16 @@
+- Ask: "Does the request make sense in this project?"
+  Options: ["Yes","No","Unknown"]
+  No:
+    - Do: "Discuss concerns with the owner."
+- Ask: "Is the requested functionality already implemented?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Discuss findings with the owner."
+- Ask: "Are there unresolved requirements or assumptions?"
+  Options: ["Yes", "No"]
+  Yes:
+    - Execute: "[workflow]/Owner/GrillMe.yaml"
+- Ask: "Are there substantial risks?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Identify risks and discuss those requiring an owner decision."

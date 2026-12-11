@@ -1,0 +1,5 @@
+- Do: Present the problem and supporting evidence to the owner.
+- Execute: "[workflow]/Owner/GrillMe.yaml"
+- Do: Apply the owner's decision.
+- Execute: "[workflow]/Documents/Changes.yaml"
+- Execute: "[workflow]/Repository/Commit.yaml"

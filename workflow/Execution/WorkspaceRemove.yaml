@@ -1,0 +1,13 @@
+- Do: |
+    Verify [workspace] is the intended task-owned Git worktree
+    of [projectPath]. Stop any task-owned processes using it.
+    Ensure no unpublished or uncommitted changes will be lost.
+    If the worktree exists, run from [projectPath]:
+      git worktree remove "[workspace]"
+    Do not use force, delete a shared checkout, or follow links.
+    Treat an already removed worktree as success.
+
+- Set: workspace
+  Value: null
+- Set: operating
+  Value: null

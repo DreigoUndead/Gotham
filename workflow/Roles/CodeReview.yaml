@@ -1,0 +1,42 @@
+- Set: "role"
+  Value: "CodeReview"
+- Print: "Step [step] — [role]"
+- Do: "Review the resulting implementation against the specification and approved design."
+- Execute: "[workflow]/Wayne/Batman.yaml"
+- Execute: "[workflow]/Wayne/Joker.yaml"
+- Ask: "Is there an unprocessed confirmed finding? If Yes, consider the next one."
+  Options: ["Yes", "No"]
+  Yes:
+    - Ask: "Does the finding invalidate a previous correction?"
+      Options: ["Yes","No","Unknown"]
+      Yes:
+        - Execute: "[workflow]/Owner/Escalate.yaml"
+      No:
+        - Do: "Correct the identified problem."
+    - Loop
+- Do: "Synchronize the operating branch with main or the base branch specified by the owner."
+- Ask: "Were code changes made?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Analysis/AutomatedTests.yaml"
+- Ask: "Were any corrections made or decisions accepted?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Documents/Changes.yaml"
+- Ask: "Do the changes change observable behavior for which previous verification is no longer sufficient and automated tests cannot establish correctness?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Do: "Identify the specific scenarios requiring live verification."
+    - Execute: "[workflow]/Repository/Commit.yaml"
+    - Execute: "[workflow]/Execution/Handoff.yaml"
+      Arguments: "Testing"
+- Ask: "Do the changes require further independent review?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Repository/Commit.yaml"
+    - Execute: "[workflow]/Execution/Handoff.yaml"
+      Arguments: "CodeReview"
+- Execute: "[workflow]/Documents/Update.yaml"
+- Execute: "[workflow]/Owner/Approval.yaml"
+- Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: "Finalize"

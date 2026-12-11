@@ -1,0 +1,83 @@
+- Execute: "[workflow]/Onboarding.yaml"
+
+- If: "Exists([projectPath]/.gotham/project.md)"
+  Yes:
+    - Read: "[projectPath]/.gotham/project.md"
+
+- Global:
+    - Set: role
+
+- If: "IsSet(role)"
+  No:
+    - Ask: What type of task is this?
+      Options: [New change, Assigned role, Bug fix, Research, Other]
+
+      New change:
+        - Set: role
+          Value: Plan
+
+      Assigned role:
+        - Ask: What is your role?
+          Set: role
+          Options: [Plan, Design, PlanReview, Development, Testing, CodeReview, Finalize, Reflection]
+
+      Bug fix:
+        - Set: role
+          Value: Plan
+
+      Research:
+        - Set: role
+          Value: Research
+
+      Other:
+        - Print: Respond directly.
+        - End
+
+- If: "role = null"
+  Yes:
+    - Return
+
+- If: "role = Research"
+  Yes:
+    - Execute: "[workflow]/Roles/Research.yaml"
+    - Return
+
+- Global:
+    - Set: taskName
+    - Set: branch
+    - Set: workspace
+    - Set: operating
+    - Set: step
+    - Set: integratedBranch
+
+- If: "role = Plan"
+  Yes:
+    - Set: step
+      Value: "1"
+    - Execute: "[workflow]/Roles/Plan.yaml"
+  No:
+    - Execute: "[workflow]/Roles/Assigned.yaml"
+
+- If: "role = Reflection"
+  Yes:
+    - Execute: "[workflow]/Roles/Reflection.yaml"
+    - Return
+
+- Execute: "[workflow]/Roles/Run.yaml"
+
+- If: "role = Finalize"
+  Yes:
+    - Execute: "[workflow]/Execution/WorkspaceRemove.yaml"
+    - Execute: "[workflow]/Repository/BranchRemove.yaml"
+    - Set: branch
+      Value: "[integratedBranch]"
+    - Set: role
+      Value: Reflection
+    - Ask: Would independent judgment materially improve reflection?
+      Options: [Yes, No]
+      Yes:
+        - Execute: "[workflow]/Execution/Handoff.yaml"
+          Arguments: Reflection
+    - Set: step
+      Value: "[step] + 1"
+    - Execute: "[workflow]/Roles/Reflection.yaml"

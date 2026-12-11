@@ -1,7 +1,13 @@
 # AGENTS
 
-- Do: Apply explicit owner instructions.
-- Do: Use the target project as the root for project paths.
-- Execute: [workflow/init.md](workflow/init.md)
-
-For manual project setup, initialize the path roots, then execute [workflow]/Onboarding.md.
+- Apply explicit owner instructions.
+- Gotham requires a command-execution environment with the installed Gotham console.
+- Start the target project's entry file: `Gotham.exe Start .gotham/workflow/init.yaml`.
+  If the project has no entry, start the Gotham workflow/init.yaml file.
+- Execute only the instruction presented by Gotham. Do not select or invent workflow steps.
+- Use `Gotham.exe Resume` to redisplay the instruction. Decline restart unless the owner requests it.
+- Respond with the option number or requested value. For Do include a result description.
+- Use StepBack to correct a mistaken instruction or decision; it does not undo external actions.
+- Use Execute to enter an explicitly requested YAML procedure and return to the pending instruction.
+- Do not build or modify Gotham merely to make it available; use the installed application.
+- Standalone manual execution in web chat is not supported.

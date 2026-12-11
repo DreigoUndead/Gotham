@@ -1,0 +1,17 @@
+- Set: "role"
+  Value: "Development"
+- Print: "Step [step] — [role]"
+- Do: "Implement the approved design."
+- Execute: "[workflow]/Wayne/Joker.yaml"
+  Arguments: "the implemented changes as the scope"
+- Ask: "Are there confirmed findings?"
+  Options: ["Yes", "No"]
+  Yes:
+    - Do: "Correct identified code problems."
+- Execute: "[workflow]/Analysis/AutomatedTests.yaml"
+- Ask: "Were any corrections made or decisions accepted?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Documents/Changes.yaml"
+- Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: "Testing"

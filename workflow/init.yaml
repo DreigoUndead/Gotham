@@ -1,0 +1,26 @@
+- Execute: variables/workflow.yaml
+- Execute: variables/environment.yaml
+
+- Global:
+    - Ask: Any
+      Unknown:
+        - Ask: Does this block the task?
+          Options: [Yes, No]
+          Yes:
+            - Do: Present the problem and supporting evidence to the owner.
+            - Execute: "[workflow]/Owner/GrillMe.yaml"
+            - Do: Apply the owner's decision.
+
+    - Execute: Any
+      Fail:
+        - Do: Present the problem and supporting evidence to the owner.
+        - Execute: "[workflow]/Owner/GrillMe.yaml"
+        - Do: Apply the owner's decision.
+
+- Print: Gotham setup complete.
+
+- Ask: Select workflow file
+  Set: entryPoint
+  Default: main.yaml
+
+- Execute: "[workflow]/[entryPoint]"

@@ -1,0 +1,7 @@
+- Do: |
+    Integrate the owner-approved task branch [branch] into main
+    without switching a shared checkout. Verify the integrated
+    revision before reporting success.
+- Set: integrated
+  Value: main
+- Return: integrated

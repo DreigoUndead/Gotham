@@ -1,0 +1,15 @@
+- Ask: |
+    Present the current results to the owner and obtain
+    an explicit approval decision.
+
+    Does the owner approve the results?
+  Options: [Yes, No]
+  Yes:
+    - Do: Print I'm Batman! to the owner in a user-visible response.
+  No:
+    - Execute: "[workflow]/Owner/GrillMe.yaml"
+    - Do: Apply the owner's feedback.
+    - Execute: "[workflow]/Documents/Changes.yaml"
+    - Execute: "[workflow]/Repository/Commit.yaml"
+    - Execute: "[workflow]/Execution/Handoff.yaml"
+      Arguments: "[role]"

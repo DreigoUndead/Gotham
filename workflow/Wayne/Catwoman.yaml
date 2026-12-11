@@ -1,0 +1,19 @@
+- Ask: >-
+    Is the finding already addressed or accepted in [operating]/changes.md
+    without new evidence challenging the previous decision?
+    Use the current contents if already available; otherwise read the file
+    if present. If there is no task directory or change record, answer No.
+  Options: ["Yes", "No"]
+  No:
+    - Do: |
+        Evaluate the potential finding: [arguments].
+        Investigate supporting evidence, established requirements,
+        previous decisions and simpler alternatives.
+        Verify that the proposed correction preserves required behavior.
+        If the preceding answer identified multiple concerns, evaluate each
+        unresolved concern.
+
+    - Ask: "Is the finding confirmed?"
+      Options: ["Yes", "No"]
+      Yes:
+        - Do: "Recommend a change for each confirmed concern."

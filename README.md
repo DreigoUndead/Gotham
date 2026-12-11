@@ -1,54 +1,23 @@
 # Gotham
 
-A reusable development workflow for AI coding agents and their owners.
+Reusable development workflow for AI coding agents and owners. Requires the Gotham console,
+local command execution and a local project directory. Standalone web chat is not supported.
 
-## Use Gotham
+Start the project's entry file:
 
-Add a reference to [Gotham's agent instructions](https://github.com/DreigoUndead/Gotham/blob/main/AGENTS.md)
-in the target project's AGENTS.md.
+    Gotham.exe Start .gotham/workflow/init.yaml
 
-After initialization, execute `[workflow]/Onboarding.md` to establish project documentation,
-project instructions and finalization. Onboarding requires owner approval.
+Or run Gotham without arguments and enter a YAML file. For a project without an entry,
+start Gotham's workflow/init.yaml. Use Resume, Response, StepBack and Execute as needed.
 
-## Workflow
+The two workflow roots are Gotham's workflow directory and the project's .gotham/workflow directory.
+Project files override matching Gotham files. Environment YAML files provide tool guidance, not override trees.
+See [version](version.md), [changelog](changelog.md), [standard](workflow/Standart.md) and [role order](workflow/Roles/Order.md).
 
-1. Plan
-2. Design
-3. PlanReview — owner approval
-4. Development
-5. Testing
-6. CodeReview — owner approval
-7. Finalize
-8. Reflection
+Plan creates a branch and deterministic isolated worktree. Assigned roles establish the existing task
+and reuse or create its worktree. Finalize integrates and removes task resources; Reflection uses an
+isolated checkout of the integrated branch. Never switch or overwrite a shared checkout.
+Project overrides own credential setup, runtime isolation and release requirements.
+Project documentation and task records live under `.gotham/docs/`.
 
-See [Role order](workflow/Roles/Order.md) for the role order and
-[Initialization](workflow/init.md) for execution instructions.
-
-## Repository structure
-
-| Location | Responsibility |
-| --- | --- |
-| workflow/Standart.md | Authoring and review standard for workflow procedures |
-| workflow/Onboarding.md | Project setup |
-| workflow/Roles/ | Role entry points and role order |
-| workflow/Documents/ | Task document maintenance |
-| workflow/Wayne/ | Technical challenge and finding validation |
-| workflow/Owner/ | Owner decisions |
-| workflow/Execution/ | Role and agent transitions |
-| workflow/Repository/ | Repository operations and step persistence |
-| workflow/Analysis/ | Investigation and verification |
-| environments/ | Environment-specific procedure overrides |
-| .gotham/ | Gotham's own project instructions |
-| .docs/ | Gotham's own documentation |
-
-Project procedure overrides take precedence over environment overrides,
-which take precedence over default Gotham procedures. Resolve `[workflow]`
-references against the three workflow roots defined in initialization.
-The `[project]` and `[operating]` roots refer to the target project and task directory.
-
-The previous workflow is preserved on the
-[backup/workflow-v1](https://github.com/DreigoUndead/Gotham/tree/backup/workflow-v1)
-branch. Existing projects must adapt their documentation and project
-instructions to the new structure before using the complete workflow.
-
-Gotham is an instruction repository, not an execution runtime.
+Gotham defines the workflow. The console interprets YAML.

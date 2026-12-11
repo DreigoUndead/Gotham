@@ -1,0 +1,85 @@
+- Execute: variables/workflow.yaml
+
+- If: "Exists([projectPath]/.gotham/version.md)"
+  Yes:
+    - Read: "[workflowPath]/../version.md"
+      Set: gothamVersion
+
+    - Read: "[projectPath]/.gotham/version.md"
+      Set: projectVersion
+
+    - If: "gothamVersion = [projectVersion]"
+      Yes:
+        - Return
+
+    - Print: "Gotham version: [gothamVersion]"
+    - Print: "Project version: [projectVersion]"
+
+    - Ask: Is the project workflow version outdated?
+      Options: [Yes, No]
+      Yes:
+        - Do: |
+            Locate and review only the relevant changes in
+            [workflowPath]/../changelog.md introduced since
+            the project Gotham version.
+
+        - Read: "[workflow]/Standart.md"
+
+        - Ask: |
+            Review the relevant workflow changes.
+            Identify project overrides corresponding to added, modified and removed
+            files listed in the relevant changelog entries.
+            Review project configuration affected by the migration requirements.
+            Prepare the required migration changes. Move any legacy
+            .docs/ directory to .gotham/docs/ when required; preserve
+            task records and update affected references.
+            Ensure existing project override behavior is preserved without regressions.
+
+            Do the proposed changes introduce conflicts, regressions or unnecessary complexity?
+          Options: [Yes, No]
+          Yes:
+            - Execute: "[workflow]/Owner/GrillMe.yaml"
+
+        - Ask: |
+            Present the proposed changes to the owner.
+            Does the owner approve the proposed changes?
+          Options: [Yes, No]
+          No:
+            - Execute: "[workflow]/Owner/GrillMe.yaml"
+            - Do: Revise the proposed changes based on the owner's feedback.
+            - Loop
+
+        - Do: |
+            Apply the approved migration changes.
+            Update [projectPath]/.gotham/version.md to the current
+            Gotham workflow version after successful migration.
+
+  No:
+    - Do: |
+        Investigate the existing project structure, architecture,
+        documentation and development practices.
+        Identify project-specific requirements for development,
+        testing and finalization.
+
+    - Execute: "[workflow]/Owner/GrillMe.yaml"
+    - Read: "[workflow]/Documents/Guidelines.md"
+    - Read: "[workflow]/Standart.md"
+
+    - Do: |
+        Prepare the proposed project documentation under
+        [projectPath]/.gotham/docs/, workflow configuration,
+        entry point, finalization and required overrides.
+
+    - Ask: |
+        Present the proposed changes to the owner.
+        Does the owner approve the proposed changes?
+      Options: [Yes, No]
+      No:
+        - Execute: "[workflow]/Owner/GrillMe.yaml"
+        - Do: Revise the proposed changes based on the owner's feedback.
+        - Loop
+
+    - Do: |
+        Apply the approved onboarding changes.
+        Create [projectPath]/.gotham/version.md with the current
+        Gotham workflow version after successful onboarding.

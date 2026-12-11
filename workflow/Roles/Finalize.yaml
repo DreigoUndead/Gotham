@@ -1,0 +1,13 @@
+- Print: "Step [step] — [role]"
+
+- Do: Move [operating]/ to [workspace]/.gotham/docs/changes/implemented/.
+
+- Set: operating
+  Value: "[workspace]/.gotham/docs/changes/implemented/[taskName]"
+
+- Execute: "[workflow]/Repository/Commit.yaml"
+
+- Execute: "[projectPath]/.gotham/finalize.yaml"
+  Set: integratedBranch
+
+- Print: Integration completed. Return to the lifecycle entry point for workspace and branch cleanup.

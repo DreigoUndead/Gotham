@@ -1,0 +1,30 @@
+- If: "IsSet(taskName)"
+  No:
+    - Ask: |
+        Provide the assigned task name from the handoff or owner.
+        Ask the owner only if it cannot be established.
+      Set: taskName
+
+- If: "IsSet(branch)"
+  No:
+    - Ask: |
+        Provide the assigned branch from the handoff or owner.
+        For Reflection use the integrated branch.
+      Set: branch
+
+- If: "IsSet(step)"
+  No:
+    - Ask: Provide the assigned step number from the handoff or task record.
+      Set: step
+
+- If: "role = Reflection"
+  Yes:
+    - Return
+
+- Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
+
+- Set: operating
+  Value: "[workspace]/.gotham/docs/changes/current/[taskName]"
+
+- Read: "[operating]/specification.md"
+- Do: Read the approved design and relevant task records if present.

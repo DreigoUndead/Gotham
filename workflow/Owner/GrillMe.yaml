@@ -1,0 +1,11 @@
+- Ask: |
+    Identify unresolved questions, conflicting requirements
+    and ambiguous decisions.
+    Resolve what can be resolved using available information.
+
+    Do any questions requiring an owner decision remain?
+  Options: [Yes, No]
+  Yes:
+    - Read: ../Templates/GrillMe.md
+    - Do: Present the most consequential unresolved question and obtain an unambiguous owner decision.
+    - Loop

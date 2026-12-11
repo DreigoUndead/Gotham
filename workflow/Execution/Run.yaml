@@ -1,0 +1,8 @@
+- Do: |
+    Start the application from [workspace] with isolated runtime resources.
+    Verify startup and identify the instance for later cleanup.
+
+- Ask: Provide the identifier or location of the started instance.
+  Set: instance
+
+- Return: instance

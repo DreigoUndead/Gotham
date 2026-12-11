@@ -1,114 +1,41 @@
 # Standart
 
-## Structure
+## Structure and syntax
 
-- Use one procedure per file.
-- Match the procedure title to the filename.
-- Write each instruction as a separate Markdown bullet.
-- Use four spaces per nesting level.
-- Indent conditional and loop instructions under their parent.
-- Do not place instructions on the same line as a branch label.
-- Align wrapped instruction text with the instruction text.
-- Use blank lines to separate logical groups.
-- Place output templates in separate sections after instructions.
-- Use Simplified Technical English principles (ASD-STE100).
+- Every YAML file is a list of instructions.
+- Do requests an action and result; defaults to Complete and Fail.
+- Ask requests a decision or value. With Set it assigns the response using the same assignment function as Set. Options restrict choices; Default supplies a suggested value.
+- Set creates or updates a variable. Value is a scalar, sequence or native null. A scalar is a one-element list. A Set without Value declares an unassigned variable.
+- Validate names a native validator. Validation errors leave the instruction pending.
+- If supports =, !=, Exists(path) and IsSet(variable). IsSet distinguishes missing from assigned null. Integer + and - are supported in Set.
+- Execute calls a YAML file. Arguments and Set can transfer inputs and return values.
+- Return exits a file, optionally returning a variable.
+- Loop repeats the nearest enclosing instruction.
+- End ends execution.
+- Read prints a required file. With Set it assigns the file content to a variable instead of printing it. Surrounding whitespace is trimmed.
+- Print supplies guidance.
+- Global is an instruction containing normal Set or Ask definitions and action outcome handlers. Global variables survive frame exit; local variables and handlers remain frame scoped. Local outcome handlers take priority; nearest frame-global handler is the fallback.
+- Missing variables request a value. Explicit null and empty are distinct.
+- Failed instructions remain pending until completed.
+- StepBack restores interpreter state, not external side effects.
+- Resolve relative file references against the containing YAML. Absolute local paths and HTTP URLs are supported. Arrays are searched from last to first for file paths.
 
-## Syntax
+## Workflow design
 
-### Actions
-
-- Do: [action]
-- Read: [file]
-
-Use Do for obtaining owner decisions.
-
-### Questions
-
-- Ask: [question]
-    - Yes:
-        - [instructions]
-    - No:
-        - [instructions]
-    - Unknown:
-        - [instructions]
-
-The default outcomes are Yes, No and Unknown.
-
-Specify custom outcomes when necessary:
-
-- Ask: [question] ([outcome A], [outcome B], [outcome C])
-    - [outcome A]:
-        - [instructions]
-    - [outcome B]:
-        - [instructions]
-
-Specify only branches that require instructions.
-
-### Loops
-
-- While: [condition]
-    - [instructions]
-
-- For each [item or description]:
-    - [instructions]
-
-### Procedures
-
-- Execute: [procedure]
-- Execute: [procedure] with [arguments]
-
-Use logical path roots defined in [workflow]/init.md.
-
-### Paths
-
-- [workflow]/[file]
-- [operating]/[file]
-- [project]/[file]
-
-Use logical path roots for file references.
-
-### Control flow
-
-- Return
-- Return: [result]
-- End execution
-
-## Content
-
+- Use Simplified Technical English.
 - Give each procedure one responsibility.
-- Do not create a separate procedure for a single instruction
-  unless it provides an override point or is reused.
-- Keep instructions concise and unambiguous.
-- Use existing procedures instead of duplicating logic.
-- Use executable scripts for deterministic operations
-  instead of repeating their implementation in instructions.
-- Reuse previously collected information.
-- Avoid unnecessary research and verification.
-- Define questions using meaningful and observable criteria.
-- Ensure loops have achievable termination conditions.
-- Describe required behavior rather than implementation details.
-- Refer to established entities by meaningful names.
-- Avoid mutable variables and explicit execution state management.
-- Keep project-specific instructions in project overrides.
-- Keep environment-specific instructions in environment overrides.
-- Keep tool selection in Workspace.md.
-- Use [workflow]/Documents/Changes.md to record meaningful changes and decisions.
-- Use existing escalation and approval procedures.
-- Do not duplicate global execution rules.
-- Do not introduce unnecessary abstractions or defensive instructions.
-- Before presenting proposed workflow changes to the owner,
-  execute [workflow]/Wayne/Alfred.md and correct confirmed
-  findings that do not require an owner decision.
-
-## Templates
-
-- Place templates under descriptive headings.
-- Use bracketed placeholders for substitution.
-- Separate templates from executable instructions.
-
-## Compatibility
-
-- Use syntax that is self-explanatory to AI agents.
-- Preserve deterministic interpretation of procedure structure.
-- Do not introduce syntax that requires additional explanation
-  to be understood by modern AI models.
+- Keep control flow in YAML and document templates in Markdown.
+- Use only supported instructions and syntax.
+- Use conditions for decisions that affect workflow routing.
+- Delegate decisions within an assigned responsibility to the agent.
+- Combine adjacent Do instructions unless a meaningful checkpoint or independent verification is required.
+- Provide exact commands as text for deterministic operations.
+- Ask only necessary questions.
+- Reuse established variables and available evidence.
+- Explicitly establish prerequisites in callers.
+- Do not require every file to execute outside its intended context.
+- Read known required files. Use Do for optional or dynamically discovered files.
+- Keep supplied context relevant to the current responsibility.
+- Handle failures explicitly.
+- Do not repeat completed external side effects.
+- Do not introduce unnecessary complexity.

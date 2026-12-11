@@ -1,0 +1,18 @@
+- Execute: "[workflow]/Repository/Commit.yaml"
+- Print: "Next role: [arguments]"
+
+- Ask: |
+    Would independent judgment or a fresh context materially
+    improve the next role's result?
+  Options: [Yes, No]
+  Yes:
+    - Execute: "[workflow]/Execution/Handoff.yaml"
+      Arguments: "[arguments]"
+
+- Set: step
+  Value: "[step] + 1"
+
+- Set: role
+  Value: "[arguments]"
+
+- Execute: "[workflow]/Roles/[role].yaml"

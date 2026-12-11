@@ -1,0 +1,28 @@
+- Set: "role"
+  Value: "PlanReview"
+- Print: "Step [step] — [role]"
+- Do: "Validate the architecture resulting from the proposed design against the specification and source code."
+- Execute: "[workflow]/Wayne/Batman.yaml"
+- Ask: "Is there an unprocessed confirmed finding? If Yes, consider the next one."
+  Options: ["Yes", "No"]
+  Yes:
+    - Ask: "Does the finding invalidate a previous correction?"
+      Options: ["Yes","No","Unknown"]
+      Yes:
+        - Execute: "[workflow]/Owner/Escalate.yaml"
+      No:
+        - Do: "Correct the identified problem."
+    - Loop
+- Ask: "Were any corrections made or decisions accepted?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Documents/Changes.yaml"
+- Ask: "Do the corrections substantially change the logical design?"
+  Options: ["Yes","No","Unknown"]
+  Yes:
+    - Execute: "[workflow]/Repository/Commit.yaml"
+    - Execute: "[workflow]/Execution/Handoff.yaml"
+      Arguments: "PlanReview"
+- Execute: "[workflow]/Owner/Approval.yaml"
+- Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: "Development"

@@ -1,0 +1,23 @@
+- Do: |
+    Identify automated tests related to the current task or previous change.
+    Add or update tests to cover changed behavior and identified defects.
+    Build if required and execute only the related tests in [workspace].
+    Do not execute unrelated tests or tests whose prerequisites failed.
+    Report verification results and limitations.
+  Options: [Complete, Not applicable, Verification failed, Unavailable]
+
+  Verification failed:
+    - Execute: "[workflow]/Analysis/Debug.yaml"
+
+    - Ask: Does the identified problem require correction within this task?
+      Options: [Yes, No]
+      Yes:
+        - Do: Correct the identified problem and add regression tests where possible.
+      No:
+        - Do: Report the evidence that the failure is outside the task scope. Obtain an owner decision if incomplete verification prevents acceptance.
+        - Return
+
+    - Loop
+
+  Unavailable:
+    - Execute: "[workflow]/Owner/Escalate.yaml"

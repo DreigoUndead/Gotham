@@ -1,0 +1,25 @@
+- Print: |
+    Do not remove main or another protected branch.
+    Ensure no unpublished changes are lost.
+
+- Do: |
+    Use Git in [projectPath]. Do not switch any existing checkout.
+    Ensure the branch has no remaining worktree.
+
+    Obtain the remote revision, if the branch exists:
+      git ls-remote --heads origin refs/heads/[branch]
+
+    Fetch and inspect that revision. Confirm the local branch has no
+    unpublished commits and that the checked remote revision was
+    integrated or is explicitly approved for removal.
+
+    If a local branch exists:
+      git branch -d [branch]
+
+    If the remote branch exists, use the exact revision checked above
+    as the lease:
+      git push --force-with-lease=refs/heads/[branch]:<checked-revision> origin :refs/heads/[branch]
+
+    If the lease fails, stop and resolve the changed remote branch.
+    Treat an already removed branch as success. Do not force local
+    branch deletion or remove a remotely advanced branch.

@@ -1,0 +1,36 @@
+- Print: "Step [step] — [role]"
+
+- Set: workspace
+  Value: "[projectPath]/.gotham/worktrees/[taskName]-reflection"
+
+- Do: |
+    Prepare an isolated detached worktree for the integrated branch
+    [branch] at [workspace]. Never switch the shared checkout.
+    Fetch origin/[branch] and use git worktree add --detach
+    "[workspace]" origin/[branch]. If the path exists, verify it is the
+    correct task-owned reflection worktree before reusing it.
+    Ensure .gotham/worktrees/ is ignored locally.
+
+- Set: operating
+  Value: "[workspace]/.gotham/docs/changes/implemented/[taskName]"
+
+- Do: |
+    Read available task records in [operating].
+    Analyze available execution evidence.
+    Identify unnecessary work, context consumption, incorrect
+    instructions, missing project information and unhelpful handoffs.
+    Determine causes and recommend improvements for confirmed findings.
+
+- Ask: Are any findings caused by the workflow?
+  Options: [Yes, No]
+  Yes:
+    - Read: "[workflow]/Standart.md"
+    - Do: Identify affected instructions and recommend corrections.
+
+- Do: |
+    Write findings and recommendations to [operating]/reflection.md.
+    Present them to the owner. Do not apply recommendations without
+    owner approval.
+
+- Execute: "[workflow]/Repository/Commit.yaml"
+- Execute: "[workflow]/Execution/WorkspaceRemove.yaml"
