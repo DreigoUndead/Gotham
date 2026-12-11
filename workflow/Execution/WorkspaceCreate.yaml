@@ -24,3 +24,24 @@
       git merge --ff-only origin/[branch]
     when safe. Do not reset or discard work. Resolve divergence or
     an occupied branch with the owner before continuing.
+
+- If: "environment = mezhs"
+  Yes:
+    - If: "role = Plan"
+      Yes:
+        - Do: |
+            Create a new MEŽS group named
+            "<project-name>/[taskName] - Gotham".
+            Derive the project name from [projectPath].
+            Move the current agent chat into this group.
+
+            Establish the running Agent API address from
+            its effective agent.yaml configuration (server.listen),
+            including any active configuration overrides.
+
+            Use:
+              GET /v1/executions/{executionId}
+              POST /v1/categories
+                {"name": "<groupName>"}
+              PATCH /v1/chats/{chatId}
+                {"categoryId": "<createdCategoryId>"}

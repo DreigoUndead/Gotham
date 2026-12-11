@@ -8,6 +8,26 @@
     Operating branch: [branch]
     Start Gotham with the target project's entry YAML and select Assigned role.
 
+- If: "environment = mezhs"
+  Yes:
+    - Print: |
+        Create the independent agent in the same
+        MEŽS group as the current agent.
+        Use the complete handoff prompt.
+
+        Establish the running Agent API address from
+        its effective agent.yaml configuration (server.listen),
+        including any active configuration overrides.
+
+        Use:
+          GET /v1/executions/{executionId}
+          GET /v1/chats/{chatId}
+          GET /v1/policies/{policyId}
+          POST /v1/chats
+            {"connectionId": "<policyConnectionId>", "categoryId": "<currentCategoryId>"}
+          POST /v1/executions
+            {"policyId": "<currentPolicyId>", "chatId": "<newChatId>", "model": "<policyDefaultModel>", "input": "<handoffPrompt>"}
+
 - Ask: |
     Create an independent agent using the environment's established
     capabilities and the supplied handoff prompt if possible.

@@ -1,5 +1,31 @@
 # Gotham workflow changes
 
+## 1.2.0
+
+### Modified workflow files
+
+- workflow/Execution/WorkspaceCreate.yaml
+  Create a MEŽS group for a new task during Plan and move the current
+  agent chat into it. Derive the project name from projectPath.
+- workflow/Execution/Handoff.yaml
+  Create independent MEŽS agent chats in the current agent's group.
+  Supply the Agent API endpoints at handoff.
+- workflow/environments/mezhs.yaml
+  Limit environment guidance to internal Git reads and writes.
+
+### Modified documentation
+
+- .gotham/version.md, version.md
+  Record the migrated workflow version.
+
+### Migration requirements
+
+- Review project overrides of WorkspaceCreate.yaml and Handoff.yaml.
+  Preserve the shared workspace creation and handoff behavior.
+- For existing MEŽS tasks without a group, assign the current chat to
+  the task group before an independent handoff.
+- No interpreter or MEŽS API changes are required.
+
 ## 1.1.0
 
 ### Interpreter
