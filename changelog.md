@@ -67,6 +67,9 @@
 - workflow/variables/taskName.yaml
 - workflow/variables/workflow.yaml
 - workflow/variables/workflowPath.yaml
+- README.md
+- AGENTS.md
+- .gotham/docs/architecture/Overall.md
 - changelog.md
 
 ### Removed files

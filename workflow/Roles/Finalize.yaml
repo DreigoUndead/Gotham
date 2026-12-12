@@ -16,7 +16,8 @@
     - Do: |
         Move [operating] to
         [workspace]/.gotham/docs/changes/implemented/[taskName].
-        Preserve all task records.
+        Preserve all task records. If the destination already exists,
+        resolve the conflict without overwriting existing records.
 
 - Execute: "[workflow]/variables/operating.yaml"
 

@@ -1,5 +1,7 @@
 - Global:
-    - Set: role
+    - Ask: What is your assigned role?
+      Set: role
+      Options: [Plan, Design, PlanReview, Development, Testing, CodeReview, Finalize, Reflection, Research]
 - If: "IsSet(role)"
   No:
     - Ask: What type of task is this?

@@ -32,6 +32,7 @@
         - Do: |
             Create an isolated temporary local Git worktree
             from the relevant revision.
+            Use a detached worktree, or a temporary local branch only if required.
             Do not create a remote branch or switch an existing checkout.
             Return the temporary worktree path.
           Set: temporaryWorkspace
@@ -68,7 +69,8 @@
     - Do: |
         Preserve relevant findings and evidence.
         Stop research-owned processes and release their resources.
-        Remove the temporary worktree without losing relevant work.
+        Remove the temporary worktree and any research-only local branch
+        without losing relevant work.
         Do not modify shared or owner-operated resources.
 
 - Do: Provide findings, supporting evidence and uncertainties.

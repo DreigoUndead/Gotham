@@ -49,7 +49,7 @@
                 - Ask: Has the owner explicitly approved proceeding with incomplete automated verification?
                   Options: [Yes, No]
                   No:
-                    - Do: Report the unresolved verification and stop the task.
+                    - Do: Stop task-owned test applications, clean up temporary runtime resources and report unresolved verification.
                     - End
           No:
             - Do: Obtain an owner decision regarding the unresolved verification failure.
@@ -80,7 +80,10 @@
           No:
             - End
   No:
-    - Do: Record why live application testing is not applicable.
+    - Do: |
+        Record why live application testing is not applicable.
+        If live verification is required by the agreed acceptance criteria,
+        obtain an explicit owner decision before omitting it.
 
 - Execute: "[workflow]/Repository/Commit.yaml"
   Arguments: "[taskName]"

@@ -16,6 +16,7 @@
 - Print supplies guidance.
 - Global is an instruction containing normal Set or Ask definitions and action outcome handlers. Global variables and outcome handlers survive frame exit. Redeclaring a global handler replaces the same action/outcome key. Inline outcome handlers take priority. Relative paths in a global handler resolve against its declaring file. Local variables remain frame scoped.
 - Start accepts quoted name=value arguments; repeated names form lists, a bare name represents null, and name[] represents an empty list. Validate imported values when global definitions are registered.
+- Keep sensitive values out of global workflow variables; use authorized project credential sources.
 - Missing variables request a value. Explicit null and empty are distinct.
 - Failed instructions remain pending until completed.
 - StepBack restores interpreter state, not external side effects.
