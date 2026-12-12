@@ -1,13 +1,47 @@
+- Set: role
+  Value: Finalize
+
+- Execute: SetupRole.yaml
+- Execute: "[workflow]/variables/taskName.yaml"
+- Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
+- Execute: "[workflow]/variables/operating.yaml"
+
 - Print: "Step [step] — [role]"
 
-- Do: Move [operating]/ to [workspace]/.gotham/docs/changes/implemented/.
+- Global:
+    - Set: integratedBranch
 
-- Set: operating
-  Value: "[workspace]/.gotham/docs/changes/implemented/[taskName]"
+- If: "Exists([workspace]/.gotham/docs/changes/current/[taskName])"
+  Yes:
+    - Do: |
+        Move [operating] to
+        [workspace]/.gotham/docs/changes/implemented/[taskName].
+        Preserve all task records.
+
+- Execute: "[workflow]/variables/operating.yaml"
 
 - Execute: "[workflow]/Repository/Commit.yaml"
+  Arguments: "[taskName]"
 
+- Set: integratedBranch
 - Execute: "[projectPath]/.gotham/finalize.yaml"
   Set: integratedBranch
 
-- Print: Integration completed. Return to the lifecycle entry point for workspace and branch cleanup.
+- If: "IsSet(integratedBranch)"
+  No:
+    - Do: Report missing integration result to the owner. Do not remove the task branch or workspace.
+    - End
+- If: "integratedBranch = null"
+  Yes:
+    - Do: Report missing integration result to the owner. Do not remove the task branch or workspace.
+    - End
+
+- Do: |
+    Verify that the owner-approved task and its implemented records
+    are published on [integratedBranch].
+    Do not remove task resources unless integration is verified.
+
+- Execute: "[workflow]/Execution/WorkspaceRemove.yaml"
+- Execute: "[workflow]/Repository/BranchRemove.yaml"
+- Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: Reflection

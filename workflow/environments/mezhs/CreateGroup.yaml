@@ -1,0 +1,20 @@
+- Do: |
+    Create a MEŽS group named
+    "<project-name>/[taskName] - Gotham".
+    Derive the project name from [projectPath].
+    Reuse the intended group if it already exists.
+    Move the current agent chat into this group.
+
+    Establish the running Agent API address from
+    its effective agent.yaml configuration (server.listen),
+    including any active configuration overrides.
+
+    Use:
+      GET /v1/executions/{executionId}
+      GET /v1/categories
+      POST /v1/categories
+        {"name": "<groupName>"}
+      PATCH /v1/chats/{chatId}
+        {"categoryId": "<groupId>"}
+
+    Verify that the current chat belongs to the intended group.

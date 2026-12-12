@@ -1,0 +1,9 @@
+- Global:
+    - Set: taskName
+- If: "IsSet(taskName)"
+  No:
+    - Do: |
+        Identify the task name from the user's request.
+        If an existing branch is specified, use its name.
+        Otherwise, create a short kebab-case task name.
+      Set: taskName

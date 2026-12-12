@@ -1,42 +1,103 @@
-- Set: "role"
-  Value: "CodeReview"
+- Set: role
+  Value: CodeReview
+
+- Execute: SetupRole.yaml
+- Execute: "[workflow]/variables/taskName.yaml"
+- Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
+- Execute: "[workflow]/variables/operating.yaml"
+
 - Print: "Step [step] — [role]"
-- Do: "Review the resulting implementation against the specification and approved design."
-- Execute: "[workflow]/Wayne/Batman.yaml"
-- Execute: "[workflow]/Wayne/Joker.yaml"
-- Ask: "Is there an unprocessed confirmed finding? If Yes, consider the next one."
-  Options: ["Yes", "No"]
+
+- Do: |
+    Update [workspace] if it is not up to date with
+    latest main or the owner-specified base branch.
+    Preserve existing changes.
+- Read: "[operating]/specification.md"
+- If: "Exists([operating]/plan.md)"
   Yes:
-    - Ask: "Does the finding invalidate a previous correction?"
-      Options: ["Yes","No","Unknown"]
-      Yes:
-        - Execute: "[workflow]/Owner/Escalate.yaml"
-      No:
-        - Do: "Correct the identified problem."
-    - Loop
-- Do: "Synchronize the operating branch with main or the base branch specified by the owner."
-- Ask: "Were code changes made?"
-  Options: ["Yes","No","Unknown"]
+    - Read: "[operating]/plan.md"
+  No:
+    - Do: Plan is not present in [operating]. Try to find the plan.
+      Options: [Complete, Fail, Ignore]
+- If: "Exists([operating]/design.md)"
+  Yes:
+    - Read: "[operating]/design.md"
+  No:
+    - Do: Design is not present in [operating]. Try to find the design.
+      Options: [Complete, Fail, Ignore]
+- If: "Exists([operating]/changes.md)"
+  Yes:
+    - Read: "[operating]/changes.md"
+
+- Print: Review the resulting implementation against the specification and approved design.
+- Do: Record findings and supporting evidence.
+  Options: [Found, Not found, Fail]
+  Found:
+    - Execute: "[workflow]/Analysis/CorrectImplementation.yaml"
+
+- Print: Inspect method bodies within the supplied scope.
+- Read: "[workflow]/Wayne/Joker.md"
+- Do: Record findings and supporting evidence.
+  Options: [Found, Not found, Fail]
+  Found:
+    - Execute: "[workflow]/Analysis/CorrectImplementation.yaml"
+
+- Print: Inspect the architecture and surrounding implementation.
+- Read: "[workflow]/Wayne/Batman.md"
+- Do: Record architectural findings and supporting evidence.
+  Options: [Found, Not found, Fail]
+  Found:
+    - Execute: "[workflow]/Wayne/Catwoman.yaml"
+
+- Ask: Are there confirmed architectural issues remaining?
+  Options: [Yes, No]
+  Yes:
+    - Execute: "[workflow]/Analysis/CorrectImplementation.yaml"
+
+- Ask: Were code changes made during synchronization or review?
+  Options: [Yes, No]
   Yes:
     - Execute: "[workflow]/Analysis/AutomatedTests.yaml"
-- Ask: "Were any corrections made or decisions accepted?"
-  Options: ["Yes","No","Unknown"]
+      Set: verificationResult
+
+    - If: "verificationResult = Incomplete"
+      Yes:
+        - Ask: Has the owner explicitly approved proceeding with incomplete automated verification?
+          Options: [Yes, No]
+          No:
+            - Do: Report the unresolved verification and stop the task.
+            - End
+
+- Ask: Were any corrections made or decisions accepted?
+  Options: [Yes, No]
   Yes:
     - Execute: "[workflow]/Documents/Changes.yaml"
-- Ask: "Do the changes change observable behavior for which previous verification is no longer sufficient and automated tests cannot establish correctness?"
-  Options: ["Yes","No","Unknown"]
+
+- Ask: |
+    Do the changes affect observable behavior for which
+    previous verification is insufficient and automated
+    tests cannot establish correctness?
+  Options: [Yes, No]
   Yes:
-    - Do: "Identify the specific scenarios requiring live verification."
+    - Do: Identify the specific scenarios requiring live verification.
     - Execute: "[workflow]/Repository/Commit.yaml"
+      Arguments: "[taskName]"
     - Execute: "[workflow]/Execution/Handoff.yaml"
-      Arguments: "Testing"
-- Ask: "Do the changes require further independent review?"
-  Options: ["Yes","No","Unknown"]
+      Arguments: Testing
+
+- Ask: Do the changes require further independent review?
+  Options: [Yes, No]
   Yes:
     - Execute: "[workflow]/Repository/Commit.yaml"
+      Arguments: "[taskName]"
     - Execute: "[workflow]/Execution/Handoff.yaml"
-      Arguments: "CodeReview"
+      Arguments: CodeReview
+
 - Execute: "[workflow]/Documents/Update.yaml"
 - Execute: "[workflow]/Owner/Approval.yaml"
+
+- Execute: "[workflow]/Repository/Commit.yaml"
+  Arguments: "[taskName]"
+
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
-  Arguments: "Finalize"
+  Arguments: Finalize

@@ -1,16 +1,33 @@
+- Set: role
+  Value: Reflection
+- Execute: SetupRole.yaml
+- Execute: "[workflow]/variables/taskName.yaml"
+
+- Global:
+    - Ask: Establish the branch into which the task was integrated.
+      Set: integratedBranch
+    - Set: workspace
+    - Set: operating
+    - Do: Any
+      Fail:
+        - Execute: "[workflow]/Owner/Escalate.yaml"
+          Arguments: "[integratedBranch]"
+
 - Print: "Step [step] — [role]"
-
-- Set: workspace
+- Set: reflectionWorkspace
   Value: "[projectPath]/.gotham/worktrees/[taskName]-reflection"
-
 - Do: |
     Prepare an isolated detached worktree for the integrated branch
-    [branch] at [workspace]. Never switch the shared checkout.
-    Fetch origin/[branch] and use git worktree add --detach
-    "[workspace]" origin/[branch]. If the path exists, verify it is the
-    correct task-owned reflection worktree before reusing it.
+    [integratedBranch] at [reflectionWorkspace].
+    Validate the task name and destination. Never switch a shared checkout.
     Ensure .gotham/worktrees/ is ignored locally.
-
+    Fetch origin/[integratedBranch] and use git worktree add --detach
+    "[reflectionWorkspace]" origin/[integratedBranch].
+    If the path exists, verify it is the correct task-owned reflection
+    worktree, preserve pending changes and synchronize safely.
+    Do not reset or discard work.
+- Set: workspace
+  Value: "[reflectionWorkspace]"
 - Set: operating
   Value: "[workspace]/.gotham/docs/changes/implemented/[taskName]"
 
@@ -25,12 +42,13 @@
   Options: [Yes, No]
   Yes:
     - Read: "[workflow]/Standart.md"
+    - Read: "[workflow]/Wayne/Alfred.md"
     - Do: Identify affected instructions and recommend corrections.
 
 - Do: |
     Write findings and recommendations to [operating]/reflection.md.
     Present them to the owner. Do not apply recommendations without
     owner approval.
-
 - Execute: "[workflow]/Repository/Commit.yaml"
+  Arguments: "[integratedBranch]"
 - Execute: "[workflow]/Execution/WorkspaceRemove.yaml"

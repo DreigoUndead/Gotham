@@ -8,8 +8,9 @@
     - Do: Print I'm Batman! to the owner in a user-visible response.
   No:
     - Execute: "[workflow]/Owner/GrillMe.yaml"
-    - Do: Apply the owner's feedback.
+    - Do: Apply the owner's feedback within the authorized scope.
     - Execute: "[workflow]/Documents/Changes.yaml"
     - Execute: "[workflow]/Repository/Commit.yaml"
+      Arguments: "[taskName]"
     - Execute: "[workflow]/Execution/Handoff.yaml"
       Arguments: "[role]"

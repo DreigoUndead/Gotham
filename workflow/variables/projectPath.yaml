@@ -1,10 +1,7 @@
 - Global:
-    - Set: projectPath
-- If: "IsSet(projectPath)"
-  No:
     - Ask: |
-        Provide the absolute path to the target project's
-        local root directory.
-        Ask the user for the project path if not known.
+        What is the absolute path to the project's root directory?
+        Establish it from the user's request or execution environment.
+        Ask the owner only if it cannot be established.
       Set: projectPath
       Validate: ValidLocalDir

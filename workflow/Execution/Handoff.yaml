@@ -1,24 +1,34 @@
 - Set: nextStep
   Value: "[step] + 1"
-
-- Print: |
-    Handoff prompt:
+- Set: roleFile
+  Value: "[workflowPath]/Roles/[arguments].yaml"
+- If: "Exists([projectPath]/.gotham/workflow/Roles/[arguments].yaml)"
+  Yes:
+    - Set: roleFile
+      Value: "[projectPath]/.gotham/workflow/Roles/[arguments].yaml"
+- If: "Exists([roleFile])"
+  No:
+    - Do: |
+        Next role file [roleFile] not found.
+        Ask the owner for help and resolve the problem.
+    - Loop
+- Set: handoffVariables
+  From: Globals
+  Exclude: [role, step, branch, workspace, operating, workflow, entryPoint]
+  Format: Arguments
+- Set: handoffPrompt
+  Value: |
     [taskName] - [arguments] - #[nextStep]
-    Project directory: [projectPath]
-    Operating branch: [branch]
-    Start Gotham with the target project's entry YAML and select Assigned role.
-
+    Execute the Gotham console application using these arguments: Start "[roleFile]" "role=[arguments]" "step=[nextStep]" [handoffVariables]
+- Print: "[handoffPrompt]"
 - If: "environment = mezhs"
   Yes:
     - Print: |
         Create the independent agent in the same
         MEŽS group as the current agent.
-        Use the complete handoff prompt.
-
         Establish the running Agent API address from
         its effective agent.yaml configuration (server.listen),
         including any active configuration overrides.
-
         Use:
           GET /v1/executions/{executionId}
           GET /v1/chats/{chatId}
@@ -27,16 +37,11 @@
             {"connectionId": "<policyConnectionId>", "categoryId": "<currentCategoryId>"}
           POST /v1/executions
             {"policyId": "<currentPolicyId>", "chatId": "<newChatId>", "model": "<policyDefaultModel>", "input": "<handoffPrompt>"}
-
-- Ask: |
-    Create an independent agent using the environment's established
-    capabilities and the supplied handoff prompt if possible.
-    Verify that the agent was created. If creation is uncertain,
-    resolve its status before retrying.
-
-    Was the independent agent created?
-  Options: [Yes, No]
-  No:
+- Do: |
+    Create an independent agent using the complete handoff prompt.
+    Verify successful creation.
+    Resolve uncertain creation results before retrying.
+  Options: [Complete, Unavailable, Fail]
+  Unavailable:
     - Do: Present the handoff prompt to the owner.
-
 - End

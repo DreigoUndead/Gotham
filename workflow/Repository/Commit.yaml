@@ -1,6 +1,9 @@
 - Do: |
-    Review pending task changes in [workspace],
-    commit intended changes,
-    and push HEAD to refs/heads/[branch] without force.
+    Review pending task changes in [workspace].
+    Confirm origin is the intended repository and [arguments]
+    is the authorized destination branch for this workspace.
+    Commit intended changes if necessary.
+    Push HEAD to refs/heads/[arguments] without force.
+
     Do not commit credentials, unrelated changes or generated files
     excluded by project instructions.

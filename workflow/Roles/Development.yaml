@@ -1,17 +1,45 @@
-- Set: "role"
-  Value: "Development"
+- Set: role
+  Value: Development
+
+- Execute: SetupRole.yaml
+- Execute: "[workflow]/variables/taskName.yaml"
+- Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
+- Execute: "[workflow]/variables/operating.yaml"
+
 - Print: "Step [step] — [role]"
-- Do: "Implement the approved design."
-- Execute: "[workflow]/Wayne/Joker.yaml"
-  Arguments: "the implemented changes as the scope"
-- Ask: "Are there confirmed findings?"
-  Options: ["Yes", "No"]
+
+- Read: "[operating]/specification.md"
+- Read: "[operating]/design.md"
+
+- If: "Exists([operating]/changes.md)"
   Yes:
-    - Do: "Correct identified code problems."
+    - Read: "[operating]/changes.md"
+
+- Do: Implement the approved design.
+- Read: "[workflow]/Wayne/Joker.md"
+- Do: Review the implemented changes and record findings.
+  Options: [Found, Not found, Fail]
+  Found:
+    - Execute: "[workflow]/Analysis/CorrectImplementation.yaml"
+
 - Execute: "[workflow]/Analysis/AutomatedTests.yaml"
-- Ask: "Were any corrections made or decisions accepted?"
-  Options: ["Yes","No","Unknown"]
+  Set: verificationResult
+
+- If: "verificationResult = Incomplete"
+  Yes:
+    - Ask: Has the owner explicitly approved proceeding with incomplete automated verification?
+      Options: [Yes, No]
+      No:
+        - Do: Report the unresolved verification and stop the task.
+        - End
+
+- Ask: Were any corrections made or decisions accepted?
+  Options: [Yes, No]
   Yes:
     - Execute: "[workflow]/Documents/Changes.yaml"
+
+- Execute: "[workflow]/Repository/Commit.yaml"
+  Arguments: "[taskName]"
+
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
-  Arguments: "Testing"
+  Arguments: Testing

@@ -1,12 +1,7 @@
-- Global:
-    - Set: workflow
-- If: "IsSet(workflow)"
-  Yes:
-    - Return
-
 - Execute: workflowPath.yaml
 - Execute: projectPath.yaml
-
+- Global:
+    - Set: workflow
 - Set: workflow
   Value:
     - "[workflowPath]"

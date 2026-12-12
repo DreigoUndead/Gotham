@@ -1,28 +1,65 @@
-- Set: "role"
-  Value: "PlanReview"
+- Set: role
+  Value: PlanReview
+
+- Execute: SetupRole.yaml
+- Execute: "[workflow]/variables/taskName.yaml"
+- Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
+- Execute: "[workflow]/variables/operating.yaml"
+
 - Print: "Step [step] — [role]"
-- Do: "Validate the architecture resulting from the proposed design against the specification and source code."
-- Execute: "[workflow]/Wayne/Batman.yaml"
-- Ask: "Is there an unprocessed confirmed finding? If Yes, consider the next one."
-  Options: ["Yes", "No"]
+
+- Read: "[operating]/specification.md"
+- Read: "[operating]/design.md"
+
+- If: "Exists([operating]/changes.md)"
   Yes:
-    - Ask: "Does the finding invalidate a previous correction?"
-      Options: ["Yes","No","Unknown"]
+    - Read: "[operating]/changes.md"
+
+- Do: |
+    Validate the proposed design against the
+    specification and existing source code.
+    Record findings and supporting evidence.
+  Options: [Found, Not found, Fail]
+  Found:
+    - Execute: "[workflow]/Wayne/Catwoman.yaml"
+
+- Read: "[workflow]/Wayne/Batman.md"
+
+- Do: Evaluate the resulting architecture and record findings.
+  Options: [Found, Not found, Fail]
+  Found:
+    - Execute: "[workflow]/Wayne/Catwoman.yaml"
+
+- Ask: Are there confirmed findings requiring design corrections?
+  Options: [Yes, No]
+  Yes:
+    - Ask: |
+        Does resolving any finding require changing agreed
+        requirements or invalidating a previous correction
+        or owner decision?
+      Options: [Yes, No]
       Yes:
         - Execute: "[workflow]/Owner/Escalate.yaml"
-      No:
-        - Do: "Correct the identified problem."
-    - Loop
-- Ask: "Were any corrections made or decisions accepted?"
-  Options: ["Yes","No","Unknown"]
+
+    - Do: Address confirmed and authorized findings.
+
+- Ask: Were any corrections made or decisions accepted?
+  Options: [Yes, No]
   Yes:
     - Execute: "[workflow]/Documents/Changes.yaml"
-- Ask: "Do the corrections substantially change the logical design?"
-  Options: ["Yes","No","Unknown"]
+
+- Ask: Do the corrections substantially change the logical design?
+  Options: [Yes, No]
   Yes:
     - Execute: "[workflow]/Repository/Commit.yaml"
+      Arguments: "[taskName]"
     - Execute: "[workflow]/Execution/Handoff.yaml"
-      Arguments: "PlanReview"
+      Arguments: PlanReview
+
 - Execute: "[workflow]/Owner/Approval.yaml"
+
+- Execute: "[workflow]/Repository/Commit.yaml"
+  Arguments: "[taskName]"
+
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
-  Arguments: "Development"
+  Arguments: Development

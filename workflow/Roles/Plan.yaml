@@ -1,20 +1,27 @@
-- Print: "Step [step] — [role]"
+- Set: role
+  Value: Plan
+- If: "IsSet(step)"
+  No:
+    - Set: step
+      Value: "1"
+- Execute: SetupRole.yaml
 
+- Print: "Step [step] — [role]"
 - Execute: "[workflow]/Analysis/Scope.yaml"
 - Execute: "[workflow]/Analysis/Sanity.yaml"
+- Execute: "[workflow]/variables/taskName.yaml"
 
-- Ask: |
-    Select a short task name in kebab-case that describes
-    the requested change.
-  Set: taskName
-
-- Set: branch
-  Value: "[taskName]"
+- If: "environment = mezhs"
+  Yes:
+    - Execute: "[workflow]/environments/mezhs/CreateGroup.yaml"
 
 - Execute: "[workflow]/Repository/BranchCreate.yaml"
 - Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
-
-- Set: operating
-  Value: "[workspace]/.gotham/docs/changes/current/[taskName]"
-
+- Execute: "[workflow]/variables/operating.yaml"
 - Execute: "[workflow]/Documents/Specification.yaml"
+
+- Execute: "[workflow]/Repository/Commit.yaml"
+  Arguments: "[taskName]"
+
+- Execute: "[workflow]/Execution/RoleSwitch.yaml"
+  Arguments: Design

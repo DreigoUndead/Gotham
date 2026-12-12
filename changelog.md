@@ -1,5 +1,95 @@
 # Gotham workflow changes
 
+## 2.0.0
+
+### Interpreter requirements
+
+- Execution-wide global outcome handlers, local outcome precedence and recursion protection.
+- Startup variables, variadic quoted arguments, `Do` with `Set`, `Set From: Globals` and unchanged-document suppression.
+- Restart active executions when migrating; old frames retain their original instructions.
+
+### Workflow changes
+
+- Direct role entry, shared role setup, task name as task branch and independently resolved operating location.
+- Direct handoff arguments, explicit commit destinations, role-owned transitions and finalization.
+- Batched Wayne review criteria, explicit verification results and owner escalation safeguards.
+- Agents manage task-owned runtime resources; standalone research needs no remote branch.
+
+### Added or modified files
+
+- .gotham/finalize.yaml
+- .gotham/version.md
+- .gotham/workflow/Roles/Testing.yaml
+- version.md
+- workflow/Analysis/AutomatedTests.yaml
+- workflow/Analysis/CorrectImplementation.yaml
+- workflow/Analysis/Debug.yaml
+- workflow/Analysis/Sanity.yaml
+- workflow/Analysis/Scope.yaml
+- workflow/Documents/Changes.yaml
+- workflow/Documents/Update.yaml
+- workflow/Execution/Handoff.yaml
+- workflow/Execution/RoleSwitch.yaml
+- workflow/Execution/WorkspaceCreate.yaml
+- workflow/Execution/WorkspaceRemove.yaml
+- workflow/Owner/Approval.yaml
+- workflow/Owner/Escalate.yaml
+- workflow/Owner/GrillMe.yaml
+- workflow/Repository/BranchCreate.yaml
+- workflow/Repository/BranchRemove.yaml
+- workflow/Repository/Commit.yaml
+- workflow/Roles/CodeReview.yaml
+- workflow/Roles/Design.yaml
+- workflow/Roles/Development.yaml
+- workflow/Roles/Finalize.yaml
+- workflow/Roles/Plan.yaml
+- workflow/Roles/PlanReview.yaml
+- workflow/Roles/Reflection.yaml
+- workflow/Roles/Research.yaml
+- workflow/Roles/SetupRole.yaml
+- workflow/Roles/Testing.yaml
+- workflow/Standart.md
+- workflow/Wayne/Alfred.md
+- workflow/Wayne/Batman.md
+- workflow/Wayne/Catwoman.yaml
+- workflow/Wayne/Joker.md
+- workflow/Wayne/Robin.md
+- workflow/environments/codex.md
+- workflow/environments/mezhs.md
+- workflow/environments/mezhs/CreateGroup.yaml
+- workflow/init.yaml
+- workflow/main.yaml
+- workflow/variables/environment.yaml
+- workflow/variables/operating.yaml
+- workflow/variables/projectPath.yaml
+- workflow/variables/role.yaml
+- workflow/variables/step.yaml
+- workflow/variables/taskName.yaml
+- workflow/variables/workflow.yaml
+- workflow/variables/workflowPath.yaml
+- changelog.md
+
+### Removed files
+
+- workflow/Execution/Run.yaml
+- workflow/Execution/Cleanup.yaml
+- workflow/Roles/Assigned.yaml
+- workflow/Roles/Run.yaml
+- workflow/Wayne/Joker.yaml
+- workflow/Wayne/Batman.yaml
+- workflow/Wayne/Robin.yaml
+- workflow/Wayne/Alfred.yaml
+- workflow/environments/mezhs.yaml
+- workflow/environments/codex.yaml
+
+### Migration requirements
+
+- Upgrade Gotham Console before using this workflow version. Restart existing workflow sessions to load the new procedures.
+- Update project overrides, including direct-role setup, branch references, commit arguments and finalization.
+- Preserve project-specific runtime isolation instructions and scripts when removing Run/Cleanup overrides.
+- Remove or locally handle remaining Unknown outcomes. Do not transfer sensitive globals in handoffs.
+- Check Windows symbolic-link removal before removing the MEŽS workspace cleanup override.
+
 ## 1.2.0
 
 ### Modified workflow files

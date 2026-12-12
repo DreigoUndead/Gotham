@@ -1,0 +1,8 @@
+- Ask: |
+    Does resolving any confirmed finding require changing
+    the approved design or agreed requirements or invalidating
+    a previous correction or owner decision?
+  Options: [Yes, No]
+  Yes:
+    - Execute: "[workflow]/Owner/Escalate.yaml"
+- Do: Correct confirmed and authorized implementation problems.

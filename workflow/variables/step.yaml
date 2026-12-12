@@ -1,0 +1,10 @@
+- Global:
+    - Ask: |
+        What is your assigned step number?
+        Establish it from the task prompt or available task records.
+        Use the assigned role number if it cannot be established.
+      Set: step
+- If: "IsSet(step)"
+  No:
+    - Read: "[workflow]/Roles/Order.md"
+    - Print: "Step [step]"

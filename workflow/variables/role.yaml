@@ -1,0 +1,9 @@
+- Global:
+    - Ask: What is your assigned role?
+      Set: role
+      Options: [Plan, Design, PlanReview, Development, Testing, CodeReview, Finalize, Reflection, Unknown]
+- If: "role = Unknown"
+  Yes:
+    - Ask: Ask the owner to identify your assigned role.
+      Set: role
+      Options: [Plan, Design, PlanReview, Development, Testing, CodeReview, Finalize, Reflection]

@@ -1,4 +1,19 @@
+- Set: role
+  Value: Testing
+
+- Execute: SetupRole.yaml
+- Execute: "[workflow]/variables/taskName.yaml"
+- Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
+- Execute: "[workflow]/variables/operating.yaml"
+
 - Print: "Step [step] — [role]"
+
+- Read: "[operating]/specification.md"
+- Read: "[operating]/design.md"
+
+- If: "Exists([operating]/changes.md)"
+  Yes:
+    - Read: "[operating]/changes.md"
 
 - Ask: Is live application testing applicable to this task?
   Options: [Yes, No]
@@ -6,25 +21,43 @@
     - Do: Identify scenarios covering the acceptance criteria and affected existing functionality.
       Options: [Complete, Already established, Fail]
 
-    - Execute: "[workflow]/Execution/Run.yaml"
-      Set: instance
+    - Set: liveVerification
+      Value: Incomplete
 
     - Do: |
-        Execute the scenarios using the running application.
+        Execute the identified test scenarios in an isolated
+        environment using the current implementation.
+        Follow project-specific execution instructions.
         Report verification results and limitations.
-        Select Verification failed if confirmed or unexplained
-        test failures remain.
-      Options: [Complete, Verification failed, Unavailable]
+      Options: [Complete, Verification failed, Unavailable, Fail]
+
+      Complete:
+        - Set: liveVerification
+          Value: Passed
+
       Verification failed:
         - Execute: "[workflow]/Analysis/Debug.yaml"
-        - Do: Correct the identified problems.
-        - Execute: "[workflow]/Analysis/AutomatedTests.yaml"
+          Set: debugResult
+        - If: "debugResult = Established"
+          Yes:
+            - Execute: "[workflow]/Analysis/CorrectImplementation.yaml"
+            - Execute: "[workflow]/Analysis/AutomatedTests.yaml"
+              Set: verificationResult
+
+            - If: "verificationResult = Incomplete"
+              Yes:
+                - Ask: Has the owner explicitly approved proceeding with incomplete automated verification?
+                  Options: [Yes, No]
+                  No:
+                    - Do: Report the unresolved verification and stop the task.
+                    - End
+          No:
+            - Do: Obtain an owner decision regarding the unresolved verification failure.
+
       Unavailable:
         - Execute: "[workflow]/Owner/Escalate.yaml"
-        - Do: Confirm that the owner approved omitting unavailable verification or that further live verification is required.
 
-    - Execute: "[workflow]/Execution/Cleanup.yaml"
-      Arguments: "[instance]"
+    - Do: Stop task-owned test applications and clean up temporary runtime resources.
 
     - Ask: Were any corrections made or decisions accepted?
       Options: [Yes, No]
@@ -35,11 +68,22 @@
       Options: [Yes, No]
       Yes:
         - Execute: "[workflow]/Repository/Commit.yaml"
-        - Execute: "[workflow]/Execution/Handoff.yaml"
+          Arguments: "[taskName]"
+
+        - Execute: "[workflow]/Execution/RoleSwitch.yaml"
           Arguments: Testing
+
+    - If: "liveVerification = Incomplete"
+      Yes:
+        - Ask: Has the owner explicitly approved proceeding with incomplete live verification?
+          Options: [Yes, No]
+          No:
+            - End
   No:
-    - Execute: "[workflow]/Owner/Escalate.yaml"
-    - Do: Confirm that the owner approved omitting live application testing or that required verification was completed.
+    - Do: Record why live application testing is not applicable.
+
+- Execute: "[workflow]/Repository/Commit.yaml"
+  Arguments: "[taskName]"
 
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
   Arguments: CodeReview

@@ -1,0 +1,14 @@
+- Execute: "../variables/workflow.yaml"
+
+- Global:
+    - Do: Any
+      Fail:
+        - Execute: "[workflow]/Owner/Escalate.yaml"
+
+- Execute: "../variables/environment.yaml"
+- Execute: "../variables/role.yaml"
+- Execute: "../variables/step.yaml"
+
+- If: "Exists([projectPath]/.gotham/project.md)"
+  Yes:
+    - Read: "[projectPath]/.gotham/project.md"

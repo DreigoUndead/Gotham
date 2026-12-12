@@ -1,0 +1,18 @@
+- Global:
+    - Set: operating
+- Set: operatingRoot
+  Value: "[projectPath]/.gotham/docs/changes"
+- If: "IsSet(workspace)"
+  Yes:
+    - If: "Exists([workspace])"
+      Yes:
+        - Set: operatingRoot
+          Value: "[workspace]/.gotham/docs/changes"
+- Set: operating
+  Value: "[operatingRoot]/current/[taskName]"
+- If: "Exists([operating])"
+  No:
+    - If: "Exists([operatingRoot]/implemented/[taskName])"
+      Yes:
+        - Set: operating
+          Value: "[operatingRoot]/implemented/[taskName]"

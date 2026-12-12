@@ -1,5 +1,5 @@
 - Do: |
-    Integrate the owner-approved task branch [branch] into main
+    Integrate the owner-approved task branch [taskName] into main
     without switching a shared checkout. Verify the integrated
     revision before reporting success.
 - Set: integrated

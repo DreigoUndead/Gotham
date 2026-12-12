@@ -2,10 +2,11 @@
 - Read: "[projectPath]/.gotham/docs/architecture/Overall.md"
 
 - Do: |
-    Identify and read relevant architecture documentation and applicable
-    routines in [projectPath]/.gotham/docs/.
+    Identify and read relevant architecture documentation
+    and applicable routines in [projectPath]/.gotham/docs/.
 
-- Ask: Would previous change specifications provide additional information necessary for this task?
-  Options: [Yes, No]
-  Yes:
-    - Do: Find and read relevant parts of previous change specifications in [projectPath]/.gotham/docs/changes/implemented/.
+    Consult previous implemented change specifications
+    when relevant to the requested task.
+
+    Establish the affected components, their responsibilities
+    and relevant existing functionality.

@@ -8,6 +8,8 @@
     Preserve unaffected requirements and design decisions.
     Specification and design must describe the current agreed state,
     not the history of changes.
-
 - Read: "[workflow]/Templates/Changes.md"
-- Do: "Append an entry to [operating]/changes.md using the supplied format."
+- Do: |
+    Append new corrections and owner decisions to [operating]/changes.md
+    using the supplied format. Do not duplicate decisions already recorded.
+    Preserve verification evidence and limitations.

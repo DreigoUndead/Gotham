@@ -1,20 +1,27 @@
+- Set: role
+  Value: Testing
+- Execute: "[workflowPath]/Roles/SetupRole.yaml"
+- Execute: "[workflow]/variables/taskName.yaml"
+- Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
+- Execute: "[workflow]/variables/operating.yaml"
+- Print: "Step [step] — [role]"
+- Read: "[operating]/specification.md"
+- Read: "[operating]/design.md"
 - Do: |
     Verify changed workflow procedures against the Gotham
     interpreter's supported syntax.
-
     Verify affected procedure references, variable dependencies,
     outcome handlers and execution paths.
-
     Exercise representative affected paths using Gotham Console.
     Verify that existing required behavior is preserved.
-
 - Ask: Were any problems identified?
   Options: [Yes, No]
-
   Yes:
-    - Do: Correct the identified problems and repeat verification.
+    - Execute: "[workflow]/Analysis/CorrectImplementation.yaml"
     - Execute: "[workflow]/Documents/Changes.yaml"
     - Loop
+- Execute: "[workflow]/Repository/Commit.yaml"
+  Arguments: "[taskName]"
 
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
   Arguments: CodeReview

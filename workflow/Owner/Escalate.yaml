@@ -1,5 +1,26 @@
 - Do: Present the problem and supporting evidence to the owner.
 - Execute: "[workflow]/Owner/GrillMe.yaml"
 - Do: Apply the owner's decision.
+
+- If: "IsSet(workspace)"
+  No:
+    - Return
+- If: "Exists([workspace])"
+  No:
+    - Return
+- If: "IsSet(operating)"
+  No:
+    - Return
+- If: "Exists([operating]/specification.md)"
+  No:
+    - Return
+
 - Execute: "[workflow]/Documents/Changes.yaml"
-- Execute: "[workflow]/Repository/Commit.yaml"
+
+- If: "arguments = null"
+  Yes:
+    - Execute: "[workflow]/Repository/Commit.yaml"
+      Arguments: "[taskName]"
+  No:
+    - Execute: "[workflow]/Repository/Commit.yaml"
+      Arguments: "[arguments]"

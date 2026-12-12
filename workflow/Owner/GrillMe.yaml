@@ -6,6 +6,6 @@
     Do any questions requiring an owner decision remain?
   Options: [Yes, No]
   Yes:
-    - Read: ../Templates/GrillMe.md
+    - Read: "[workflow]/Templates/GrillMe.md"
     - Do: Present the most consequential unresolved question and obtain an unambiguous owner decision.
     - Loop

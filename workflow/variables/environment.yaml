@@ -1,12 +1,7 @@
 - Global:
-    - Set: environment
-
-- If: "IsSet(environment)"
-  No:
-    - Ask: What environment are you executing the workflow in?
+    - Ask: What environment are you executing in?
       Set: environment
       Options: [mezhs, codex, other]
-
-- If: "Exists(../environments/[environment].yaml)"
+- If: "Exists([workflow]/environments/[environment].md)"
   Yes:
-    - Execute: "../environments/[environment].yaml"
+    - Read: "[workflow]/environments/[environment].md"

@@ -1,11 +1,8 @@
 - Global:
-    - Set: workflowPath
-- If: "IsSet(workflowPath)"
-  No:
     - Ask: |
-        Provide the Gotham workflow directory location.
-        Use a local directory path or a GitHub URL including
-        the branch and workflow directory.
+        Where is the Gotham workflow directory?
+        Provide a local directory path or a GitHub URL
+        including the branch and workflow directory.
 
         Example:
         https://github.com/DreigoUndead/Gotham/tree/main/workflow

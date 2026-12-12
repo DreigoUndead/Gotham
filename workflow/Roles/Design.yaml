@@ -1,25 +1,81 @@
-- Set: "role"
-  Value: "Design"
+- Set: role
+  Value: Design
+
+- Execute: SetupRole.yaml
+- Execute: "[workflow]/variables/taskName.yaml"
+- Execute: "[workflow]/Execution/WorkspaceCreate.yaml"
+- Execute: "[workflow]/variables/operating.yaml"
+
 - Print: "Step [step] — [role]"
-- Do: "Identify relevant code elements and their relationships."
-  Options: ["Complete", "Already established", "Fail"]
-- Ask: "Is the cause of the reported problem unknown?"
-  Options: ["Yes", "No"]
+
+- Read: "[operating]/specification.md"
+- If: "Exists([operating]/changes.md)"
+  Yes:
+    - Read: "[operating]/changes.md"
+- If: "Exists([operating]/design.md)"
+  Yes:
+    - Read: "[operating]/design.md"
+
+- Do: Identify relevant code elements and their relationships.
+  Options: [Complete, Already established, Fail]
+
+- Ask: Does the task address a defect whose root cause is not established?
+  Options: [Yes, No]
   Yes:
     - Execute: "[workflow]/Analysis/Debug.yaml"
-- Ask: "Are there unresolved technical questions?"
-  Options: ["Yes", "No"]
+      Set: debugResult
+    - If: "debugResult = Unresolved"
+      Yes:
+        - Ask: Has the owner explicitly authorized proceeding with an unresolved cause?
+          Options: [Yes, No]
+          No:
+            - End
+
+- Ask: Are there unresolved technical questions?
+  Options: [Yes, No]
   Yes:
     - Execute: "[workflow]/Roles/Research.yaml"
-- Do: "Design the required code changes."
-- Ask: "Does the design address a reported problem?"
-  Options: ["Yes", "No"]
+
+- Do: Design the required code changes.
+
+- Ask: Does the task involve correcting a defect in existing behavior?
+  Options: [Yes, No]
   Yes:
-    - Execute: "[workflow]/Wayne/Robin.yaml"
-    - Ask: "Are there confirmed findings?"
-      Options: ["Yes", "No"]
+    - Read: "[workflow]/Wayne/Robin.md"
+
+    - Do: Evaluate the design against the root cause analysis criteria.
+      Options: [Found, Not found, Fail]
+      Found:
+        - Execute: "[workflow]/Wayne/Catwoman.yaml"
+
+- Ask: |
+    Does the task involve existing or new architectural
+    abstractions or changes to component responsibilities?
+  Options: [Yes, No]
+  Yes:
+    - Read: "[workflow]/Wayne/Batman.md"
+
+    - Do: Evaluate the resulting architecture and record findings.
+      Options: [Found, Not found, Fail]
+      Found:
+        - Execute: "[workflow]/Wayne/Catwoman.yaml"
+
+- Ask: Are there confirmed findings requiring design corrections?
+  Options: [Yes, No]
+  Yes:
+    - Ask: |
+        Does resolving any finding require changing agreed
+        requirements or invalidating a previous correction
+        or owner decision?
+      Options: [Yes, No]
       Yes:
-        - Do: "Address confirmed findings."
+        - Execute: "[workflow]/Owner/Escalate.yaml"
+
+    - Do: Address confirmed and authorized findings.
 - Execute: "[workflow]/Documents/Design.yaml"
+
+- Execute: "[workflow]/Repository/Commit.yaml"
+  Arguments: "[taskName]"
+
 - Execute: "[workflow]/Execution/RoleSwitch.yaml"
-  Arguments: "PlanReview"
+  Arguments: PlanReview
