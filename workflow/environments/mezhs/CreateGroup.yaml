@@ -10,7 +10,7 @@
     including any active configuration overrides.
 
     Use:
-      GET /v1/executions/{executionId}
+      GET /v1/executions/{agentExecutionId}
       GET /v1/categories
       POST /v1/categories
         {"name": "<groupName>"}

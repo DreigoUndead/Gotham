@@ -30,7 +30,7 @@
         its effective agent.yaml configuration (server.listen),
         including any active configuration overrides.
         Use:
-          GET /v1/executions/{executionId}
+          GET /v1/executions/{agentExecutionId}
           GET /v1/chats/{chatId}
           GET /v1/policies/{policyId}
           POST /v1/chats
