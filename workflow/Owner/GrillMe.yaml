@@ -1,7 +1,8 @@
 - Ask: |
     Identify unresolved questions, conflicting requirements
     and ambiguous decisions.
-    Resolve what can be resolved using available information.
+    Resolve questions using established requirements and available evidence.
+    Discuss material assumptions with the owner.
 
     Do any questions requiring an owner decision remain?
   Options: [Yes, No]
