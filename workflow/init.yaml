@@ -8,6 +8,7 @@
         - Do: Apply the owner's decision.
 
 - Execute: variables/environment.yaml
+- Execute: Onboarding.yaml
 - Print: Gotham setup complete.
 - Ask: Select workflow file
   Set: entryPoint
