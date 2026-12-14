@@ -26,7 +26,8 @@
     - Print: |
         Create the independent agent in the same
         MEŽS group as the current agent.
-        Establish the running Agent API address from
+        Reuse the established Agent API address, if known.
+        Otherwise, establish it from
         its effective agent.yaml configuration (server.listen),
         including any active configuration overrides.
         Use:
