@@ -1,18 +1,30 @@
-- Execute: variables/workflow.yaml
 - Read: "[workflowPath]/../version.md"
   Set: gothamVersion
+
+- Print: "Gotham version: [gothamVersion]"
 
 - If: "Exists([projectPath]/.gotham/version.md)"
   Yes:
     - Read: "[projectPath]/.gotham/version.md"
       Set: projectVersion
+    - Print: "Project version: [projectVersion]"
+  No:
+    - Print: Project version is not defined.
 
+- Ask: Ask the owner whether to run Gotham onboarding.
+  Options: [Yes, No]
+  No:
+    - If: "Exists([projectPath]/.gotham)"
+      No:
+        - Print: Workflow cannot continue without project onboarding.
+        - End
+    - Return
+
+- If: "IsSet(projectVersion)"
+  Yes:
     - If: "gothamVersion = [projectVersion]"
       Yes:
         - Return
-
-    - Print: "Gotham version: [gothamVersion]"
-    - Print: "Project version: [projectVersion]"
 
     - Ask: Is the project workflow version outdated?
       Options: [Yes, No]
