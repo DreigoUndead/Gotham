@@ -26,11 +26,6 @@
       Yes:
         - Return
 
-    - Ask: Is the project workflow version outdated?
-      Options: [Yes, No]
-      No:
-        - Return
-
 - Read: "[workflow]/Standart.md"
 
 - If: "IsSet(projectVersion)"
