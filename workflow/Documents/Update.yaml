@@ -1,3 +1,11 @@
+- Do: |
+    Determine whether this task needs a project documentation update.
+    Check for changed behavior, outdated guidance or a reusable routine.
+  Options: [Update needed, No update needed, Fail]
+  No update needed:
+    - Return
+
+- Read: "[workflow]/Templates/Document.md"
 - Read: "[workflow]/Documents/Guidelines.md"
 - Do: |
     Identify affected project documentation, update it, and
@@ -23,3 +31,8 @@
   Options: [Yes, No]
   Yes:
     - Execute: "[workflow]/Owner/GrillMe.yaml"
+
+- Do: |
+    Review the changed documents against the template.
+    Remove repeated or unnecessary text.
+    Check affected links and examples.

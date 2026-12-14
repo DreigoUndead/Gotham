@@ -1,10 +1,9 @@
 - Execute: variables/workflow.yaml
+- Read: "[workflowPath]/../version.md"
+  Set: gothamVersion
 
 - If: "Exists([projectPath]/.gotham/version.md)"
   Yes:
-    - Read: "[workflowPath]/../version.md"
-      Set: gothamVersion
-
     - Read: "[projectPath]/.gotham/version.md"
       Set: projectVersion
 
@@ -30,10 +29,11 @@
             Identify project overrides corresponding to added, modified and removed
             files listed in the relevant changelog entries.
             Review project configuration affected by the migration requirements.
-            Prepare the required migration changes. Move any legacy
-            .docs/ directory to .gotham/docs/ when required; preserve
-            task records and update affected references.
+            Find affected documents, including any legacy .docs/ directory.
+            Ask the owner for missing documents or links.
+            Prepare the migration. Preserve task records and update references.
             Ensure existing project override behavior is preserved without regressions.
+            Specify the checks required to verify the migration.
 
             Do the proposed changes introduce conflicts, regressions or unnecessary complexity?
           Options: [Yes, No]
@@ -42,7 +42,11 @@
 
         - Ask: |
             Present the proposed changes to the owner.
-            Does the owner approve the proposed changes?
+            Show the source and proposed destination for each document
+            or group the migration would transfer.
+            Ask the owner to choose Move, Copy or Reference.
+            Record the approved action and the authoritative location.
+            Does the owner approve the resulting proposal?
           Options: [Yes, No]
           No:
             - Execute: "[workflow]/Owner/GrillMe.yaml"
@@ -51,28 +55,42 @@
 
         - Do: |
             Apply the approved migration changes.
-            Update [projectPath]/.gotham/version.md to the current
-            Gotham workflow version after successful migration.
+            Move or copy documents only as approved by the owner.
+            Load the project entry in a separate Gotham console session.
+            Check affected files, overrides and workflow paths.
+            Record verification results and any unavailable checks.
+            Update [projectPath]/.gotham/version.md to [gothamVersion]
+            after the required checks pass.
 
   No:
     - Do: |
-        Investigate the existing project structure, architecture,
-        documentation and development practices.
-        Identify project-specific requirements for development,
-        testing and finalization.
+        Search the repository and its documentation references for
+        existing project guidance and earlier Gotham configuration.
+        Ask the owner for documents or links needed to fill gaps.
+        Review the project structure.
+        Identify the isolated workspace layout, repository dependencies,
+        build commands and verification requirements.
+        Identify the Git base, integration target and finalization requirements.
 
     - Execute: "[workflow]/Owner/GrillMe.yaml"
     - Read: "[workflow]/Documents/Guidelines.md"
+    - Read: "[workflow]/Templates/Document.md"
     - Read: "[workflow]/Standart.md"
 
     - Do: |
-        Prepare the proposed project documentation under
-        [projectPath]/.gotham/docs/, workflow configuration,
-        entry point, finalization and required overrides.
+        Prepare the project entry, configuration, finalization and
+        required overrides.
+        Reuse existing project documentation. Add missing guidance under
+        [projectPath]/.gotham/docs/. Preserve task records and update links.
+        Specify the checks required to verify the onboarding.
 
     - Ask: |
         Present the proposed changes to the owner.
-        Does the owner approve the proposed changes?
+        Show the source and proposed destination for each document
+        or group the onboarding would transfer.
+        Ask the owner to choose Move, Copy or Reference.
+        Record the approved action and the authoritative location.
+        Does the owner approve the resulting proposal?
       Options: [Yes, No]
       No:
         - Execute: "[workflow]/Owner/GrillMe.yaml"
@@ -81,5 +99,10 @@
 
     - Do: |
         Apply the approved onboarding changes.
-        Create [projectPath]/.gotham/version.md with the current
-        Gotham workflow version after successful onboarding.
+        Move or copy documents only as approved by the owner.
+        Load the project entry in a separate Gotham console session.
+        Check that required files and overrides resolve.
+        Run a representative verification check in an isolated workspace.
+        Record verification results and any unavailable checks.
+        Create [projectPath]/.gotham/version.md with [gothamVersion]
+        after the required checks pass.

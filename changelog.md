@@ -1,5 +1,29 @@
 # Gotham workflow changes
 
+## 2.1.0
+
+### Workflow changes
+
+- Onboarding finds existing documentation and asks the owner to supply missing sources.
+- The owner explicitly approves each document move or copy.
+- Onboarding and migration record the workflow version after required checks pass.
+- Documentation updates load the shared template only when a project document needs an update.
+
+### Added or modified files
+
+- .gotham/version.md
+- changelog.md
+- version.md
+- workflow/Documents/Update.yaml
+- workflow/Onboarding.yaml
+- workflow/Templates/Document.md
+
+### Migration requirements
+
+- Review project overrides of onboarding and documentation updates.
+- Keep project-specific checks and use the shared document template.
+- Obtain owner approval before moving or copying project documentation.
+
 ## 2.0.0
 
 ### Interpreter requirements
