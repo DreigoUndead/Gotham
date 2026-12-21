@@ -36,6 +36,9 @@
     Analyze available execution evidence.
     Identify unnecessary work, context consumption, incorrect
     instructions, missing project information and unhelpful handoffs.
+    Rank the largest context contributors, repeated file reads
+    and repeated operations. Estimate avoidable consumption.
+    Distinguish stored output from model-visible context.
     Determine causes and recommend improvements for confirmed findings.
 
 - Ask: Are any findings caused by the workflow?
