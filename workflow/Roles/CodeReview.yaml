@@ -12,19 +12,17 @@
     Update [workspace] if it is not up to date with
     latest main or the owner-specified base branch.
     Preserve existing changes.
-- Read: "[operating]/specification.md"
-- If: "Exists([operating]/plan.md)"
+- If: "Exists([operating]/specification.md)"
   Yes:
-    - Read: "[operating]/plan.md"
+    - Read: "[operating]/specification.md"
   No:
-    - Do: Plan is not present in [operating]. Try to find the plan.
-      Options: [Complete, Fail, Ignore]
+    - Do: Specification is missing. Try to find it. Maybe it is called plan.md?
+
 - If: "Exists([operating]/design.md)"
   Yes:
     - Read: "[operating]/design.md"
   No:
-    - Do: Design is not present in [operating]. Try to find the design.
-      Options: [Complete, Fail, Ignore]
+    - Do: Design is missing. Try to find it. Maybe it is part of the specification?
 - If: "Exists([operating]/changes.md)"
   Yes:
     - Read: "[operating]/changes.md"
