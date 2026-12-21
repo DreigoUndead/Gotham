@@ -15,6 +15,11 @@
   No:
     - Return
 
+- Ask: Does the decision affect the deliverable or its acceptance?
+  Options: [Yes, No]
+  No:
+    - Return
+
 - Execute: "[workflow]/Documents/Changes.yaml"
 
 - If: "arguments = null"
